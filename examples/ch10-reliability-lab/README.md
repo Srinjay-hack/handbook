@@ -12,3 +12,7 @@ Tests cover concurrent duplicate admission, conflicting payload hashes, bounded 
 **Important:** This code uses only process-local ConcurrentHashMap. It is not durable, cluster-aware or Kafka/Artemis-integrated. The retries intentionally omit delays for fast deterministic tests, so they are NOT a complete production retry policy. For real exactly-once business effects, integrate PostgreSQL UNIQUE constraints and database transactions, and use Testcontainers/EmbeddedKafka plus broker crash/replay tests. See chapter test plan.
 
 The files were authored but have not been compiled or tested in this environment.
+
+## SOLID code layout
+
+`inbox/Inbox.java` owns duplicate detection; `retry/RetryPolicy.java` and `TransientFailure.java` own retry classification; `bulkhead/Bulkhead.java` owns concurrency limiting. Each is independently testable and replaceable. They are educational process-local components, not an ACID transaction manager.
