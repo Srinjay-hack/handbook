@@ -13,7 +13,16 @@ The source contains all eight methods. Tests prove the listed cases, not every p
 **Optimized Java 17 solution:**
 
 ```java
-public static int find(int[] a,int x){int l=0,r=a.length-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==x)return m;if(a[m]<x)l=m+1;else r=m-1;}return -1;}
+public static int find(int[] a,int x) {
+    int l=0,r=a.length-1;
+    while(l<=r) {
+        int m=l+(r-l)/2;
+        if(a[m]==x)return m;
+        if(a[m]<x)l=m+1;
+        else r=m-1;
+    }
+    return -1;
+}
 ```
 
 **Correctness invariant and dry run:** [1,3,5,7], target 5: mid index 1 (3) → search right → 5.
@@ -37,7 +46,15 @@ public static int find(int[] a,int x){int l=0,r=a.length-1;while(l<=r){int m=l+(
 **Optimized Java 17 solution:**
 
 ```java
-public static int lowerBound(int[] a,int x){int l=0,r=a.length;while(l<r){int m=l+(r-l)/2;if(a[m]<x)l=m+1;else r=m;}return l;}
+public static int lowerBound(int[] a,int x) {
+    int l=0,r=a.length;
+    while(l<r) {
+        int m=l+(r-l)/2;
+        if(a[m]<x)l=m+1;
+        else r=m;
+    }
+    return l;
+}
 ```
 
 **Correctness invariant and dry run:** [1,2,2,4], x=2 → first index whose value is not less than 2 is 1.
@@ -61,7 +78,23 @@ public static int lowerBound(int[] a,int x){int l=0,r=a.length;while(l<r){int m=
 **Optimized Java 17 solution:**
 
 ```java
-public static int[] range(int[] a,int target){int l=lowerBound(a,target);if(l==a.length||a[l]!=target)return new int[]{-1,-1};int r=l;int lo=l,hi=a.length;while(lo<hi){int m=lo+(hi-lo)/2;if(a[m]<=target)lo=m+1;else hi=m;}r=lo-1;return new int[]{l,r};}
+public static int[] range(int[] a,int target) {
+    int l=lowerBound(a,target);
+    if(l==a.length||a[l]!=target)return new int[] {
+        -1,-1
+    };
+    int r=l;
+    int lo=l,hi=a.length;
+    while(lo<hi) {
+        int m=lo+(hi-lo)/2;
+        if(a[m]<=target)lo=m+1;
+        else hi=m;
+    }
+    r=lo-1;
+    return new int[] {
+        l,r
+    };
+}
 ```
 
 **Correctness invariant and dry run:** First >=8 index 3; first >8 index 5 → [3,4].
@@ -85,7 +118,22 @@ public static int[] range(int[] a,int target){int l=lowerBound(a,target);if(l==a
 **Optimized Java 17 solution:**
 
 ```java
-public static int rotatedIndex(int[] a,int target){int l=0,r=a.length-1;while(l<=r){int m=l+(r-l)/2;if(a[m]==target)return m;if(a[l]<=a[m]){if(a[l]<=target&&target<a[m])r=m-1;else l=m+1;}else{if(a[m]<target&&target<=a[r])l=m+1;else r=m-1;}}return -1;}
+public static int rotatedIndex(int[] a,int target) {
+    int l=0,r=a.length-1;
+    while(l<=r) {
+        int m=l+(r-l)/2;
+        if(a[m]==target)return m;
+        if(a[l]<=a[m]) {
+            if(a[l]<=target&&target<a[m])r=m-1;
+            else l=m+1;
+        }
+        else {
+            if(a[m]<target&&target<=a[r])l=m+1;
+            else r=m-1;
+        }
+    }
+    return -1;
+}
 ```
 
 **Correctness invariant and dry run:** Left half 4..7 sorted, target 0 outside → search right 0..2.
@@ -109,7 +157,16 @@ public static int rotatedIndex(int[] a,int target){int l=0,r=a.length-1;while(l<
 **Optimized Java 17 solution:**
 
 ```java
-public static int rotatedMin(int[] a){if(a.length==0)throw new IllegalArgumentException();int l=0,r=a.length-1;while(l<r){int m=l+(r-l)/2;if(a[m]>a[r])l=m+1;else r=m;}return a[l];}
+public static int rotatedMin(int[] a) {
+    if(a.length==0)throw new IllegalArgumentException();
+    int l=0,r=a.length-1;
+    while(l<r) {
+        int m=l+(r-l)/2;
+        if(a[m]>a[r])l=m+1;
+        else r=m;
+    }
+    return a[l];
+}
 ```
 
 **Correctness invariant and dry run:** [3,4,5,1,2], mid 5 greater than right 2 → minimum right.
@@ -133,7 +190,17 @@ public static int rotatedMin(int[] a){if(a.length==0)throw new IllegalArgumentEx
 **Optimized Java 17 solution:**
 
 ```java
-public static int sqrtFloor(int x){if(x<0)throw new IllegalArgumentException();int l=0,r=Math.min(x,46340);while(l<=r){int m=l+(r-l)/2;long sq=(long)m*m;if(sq<=x)l=m+1;else r=m-1;}return r;}
+public static int sqrtFloor(int x) {
+    if(x<0)throw new IllegalArgumentException();
+    int l=0,r=Math.min(x,46340);
+    while(l<=r) {
+        int m=l+(r-l)/2;
+        long sq=(long)m*m;
+        if(sq<=x)l=m+1;
+        else r=m-1;
+    }
+    return r;
+}
 ```
 
 **Correctness invariant and dry run:** sqrt(8): 2²≤8, 3²>8 → 2.
@@ -157,7 +224,16 @@ public static int sqrtFloor(int x){if(x<0)throw new IllegalArgumentException();i
 **Optimized Java 17 solution:**
 
 ```java
-public static int peak(int[] a){if(a.length==0)throw new IllegalArgumentException();int l=0,r=a.length-1;while(l<r){int m=l+(r-l)/2;if(a[m]<a[m+1])l=m+1;else r=m;}return l;}
+public static int peak(int[] a) {
+    if(a.length==0)throw new IllegalArgumentException();
+    int l=0,r=a.length-1;
+    while(l<r) {
+        int m=l+(r-l)/2;
+        if(a[m]<a[m+1])l=m+1;
+        else r=m;
+    }
+    return l;
+}
 ```
 
 **Correctness invariant and dry run:** 1,2,3,1: climb if mid<next until peak index 2.
@@ -181,7 +257,30 @@ public static int peak(int[] a){if(a.length==0)throw new IllegalArgumentExceptio
 **Optimized Java 17 solution:**
 
 ```java
-public static int shipCapacity(int[] weights,int days){if(days<=0||weights.length==0)throw new IllegalArgumentException();long low=0,high=0;for(int w:weights){if(w<0)throw new IllegalArgumentException();low=Math.max(low,w);high+=w;}while(low<high){long mid=low+(high-low)/2;int used=1;long load=0;for(int w:weights){if(load+w>mid){used++;load=0;}load+=w;}if(used<=days)high=mid;else low=mid+1;}return Math.toIntExact(low);}
+public static int shipCapacity(int[] weights,int days) {
+    if(days<=0||weights.length==0)throw new IllegalArgumentException();
+    long low=0,high=0;
+    for(int w:weights) {
+        if(w<0)throw new IllegalArgumentException();
+        low=Math.max(low,w);
+        high+=w;
+    }
+    while(low<high) {
+        long mid=low+(high-low)/2;
+        int used=1;
+        long load=0;
+        for(int w:weights) {
+            if(load+w>mid) {
+                used++;
+                load=0;
+            }
+            load+=w;
+        }
+        if(used<=days)high=mid;
+        else low=mid+1;
+    }
+    return Math.toIntExact(low);
+}
 ```
 
 **Correctness invariant and dry run:** Capacity 3 → [1,2],[3],[1,1] uses 3≤4 days.
