@@ -3,7 +3,7 @@ import java.util.*;
 /** Eight Java 17 DSA problems. */
 public final class TreesProblems{
  private TreesProblems(){}
- public static final class Node {public int val;public Node left,right;public Node(int v){val=v;}}public static Node tree(){Node r=new Node(3);r.left=new Node(9);r.right=new Node(20);r.right.left=new Node(15);r.right.right=new Node(7);return r;}public static Node bst(){Node r=new Node(6);r.left=new Node(2);r.right=new Node(8);return r;}private static boolean invertedCheck(){Node r=tree();invert(r);return r.left.val==20&&r.right.val==9&&r.left.left.val==7;}
+ public static final class Node {public int val;public Node left,right;public Node(int v){val=v;}}public static Node tree(){Node r=new Node(3);r.left=new Node(9);r.right=new Node(20);r.right.left=new Node(15);r.right.right=new Node(7);return r;}public static Node bst(){Node r=new Node(6);r.left=new Node(2);r.right=new Node(8);return r;}public static boolean invertedCheck(){Node r=tree();invert(r);return r.left.val==20&&r.right.val==9&&r.left.left.val==7;}
 // Q343: Binary tree maximum depth
 public static int maxDepth(Node r){return r==null?0:1+Math.max(maxDepth(r.left),maxDepth(r.right));}
 
