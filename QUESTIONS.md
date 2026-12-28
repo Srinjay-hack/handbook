@@ -1,0 +1,583 @@
+# 10. Granular SDE II Java interview question bank
+
+263 numbered questions and exercises across 12 categories. Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
+
+## Core Java: OOP and dispatch (P0)
+
+- [ ] Q001. How does JVM dynamic dispatch select an implementation?
+
+- [ ] Q002. Can an override omit @Override, and what bug does the annotation catch?
+
+- [ ] Q003. Can a subclass overload rather than override an inherited method accidentally?
+
+- [ ] Q004. How do declared and runtime types affect overloaded calls?
+
+- [ ] Q005. Can an override change return type, visibility or checked exceptions?
+
+- [ ] Q006. Why are static methods hidden rather than overridden?
+
+- [ ] Q007. Can private methods be overridden? What about package-private methods across packages?
+
+- [ ] Q008. What happens if a superclass constructor invokes an overridable method?
+
+- [ ] Q009. How do interface default methods resolve a diamond conflict?
+
+- [ ] Q010. When should an abstract class be preferred over an interface?
+
+- [ ] Q011. Can an interface contain private, static and default methods?
+
+- [ ] Q012. How does composition improve testability compared with inheritance?
+
+- [ ] Q013. Explain LSP using an example where inheritance violates it.
+
+- [ ] Q014. How do final classes, sealed classes and records constrain inheritance?
+
+- [ ] Q015. What is the initialization order of static blocks, instance blocks and constructors?
+
+## Object model, strings, exceptions and generics (P0)
+
+- [ ] Q016. What is Java pass-by-value when the argument is an object reference?
+
+- [ ] Q017. How do ==, equals and identityHashCode differ?
+
+- [ ] Q018. What properties must equals satisfy, and how can inheritance break symmetry?
+
+- [ ] Q019. Why must equal objects have equal hash codes but not vice versa?
+
+- [ ] Q020. How would you implement an immutable class containing a mutable List?
+
+- [ ] Q021. What is the string pool and how does intern work?
+
+- [ ] Q022. When do string concatenation and StringBuilder differ in allocation cost?
+
+- [ ] Q023. Why is String immutable, and what benefits does that provide?
+
+- [ ] Q024. How do boxing, unboxing and Integer caching affect equality?
+
+- [ ] Q025. When can unboxing throw NullPointerException?
+
+- [ ] Q026. How do BigDecimal.equals and compareTo differ for monetary amounts?
+
+- [ ] Q027. What happens when finally returns or throws?
+
+- [ ] Q028. How does try-with-resources order resource closure and suppressed exceptions?
+
+- [ ] Q029. When should an exception be checked versus unchecked?
+
+- [ ] Q030. How does type erasure affect runtime generic types?
+
+- [ ] Q031. Why is List<Integer> not a subtype of List<Number>?
+
+- [ ] Q032. Explain PECS with a method that copies elements between collections.
+
+- [ ] Q033. What is heap pollution and why are generic varargs risky?
+
+- [ ] Q034. How do reflection, annotations and dynamic proxies work?
+
+- [ ] Q035. How do shallow and deep copies differ for nested objects?
+
+## Collections internals (P0)
+
+- [ ] Q036. Trace HashMap put from hash calculation through bucket selection and insertion.
+
+- [ ] Q037. Why does HashMap use power-of-two capacities in common OpenJDK implementations?
+
+- [ ] Q038. How do load factor, threshold and resizing interact?
+
+- [ ] Q039. When can a collision chain become a tree bin, and why does capacity matter?
+
+- [ ] Q040. What happens when a key's hash-relevant field changes after insertion?
+
+- [ ] Q041. How does HashSet use hashing to enforce uniqueness?
+
+- [ ] Q042. Why does TreeSet treat compare(a,b)==0 as duplicate?
+
+- [ ] Q043. How does LinkedHashMap maintain insertion or access order?
+
+- [ ] Q044. Compare ArrayList growth and LinkedList traversal costs.
+
+- [ ] Q045. Why is ArrayDeque generally preferred to Stack for LIFO operations?
+
+- [ ] Q046. How does PriorityQueue maintain heap order, and is iteration sorted?
+
+- [ ] Q047. What is the difference between Iterator.remove and collection.remove during iteration?
+
+- [ ] Q048. Why is fail-fast detection not a concurrency guarantee?
+
+- [ ] Q049. Compare unmodifiable views, immutable copies and fixed-size Arrays.asList.
+
+- [ ] Q050. How does ConcurrentHashMap differ from synchronizedMap?
+
+- [ ] Q051. How did ConcurrentHashMap change between Java 7 and Java 8?
+
+- [ ] Q052. How do computeIfAbsent and putIfAbsent support atomic per-key operations?
+
+- [ ] Q053. Why does ConcurrentHashMap reject null keys and values?
+
+- [ ] Q054. What is weakly consistent iteration?
+
+- [ ] Q055. When is CopyOnWriteArrayList appropriate?
+
+- [ ] Q056. Compare blocking, concurrent and ordinary queues.
+
+- [ ] Q057. How would you implement a bounded LRU cache with eviction?
+
+- [ ] Q058. When is WeakHashMap useful, and what can prevent key collection?
+
+- [ ] Q059. How would you choose between HashMap, TreeMap and EnumMap?
+
+## Java 8 functional programming (P0)
+
+- [ ] Q060. What makes an interface functional?
+
+- [ ] Q061. How do Predicate, Function, Consumer and Supplier differ?
+
+- [ ] Q062. What does effectively final mean for lambda capture?
+
+- [ ] Q063. How do lambda this and anonymous-class this differ?
+
+- [ ] Q064. How do method references resolve overloaded methods?
+
+- [ ] Q065. Why are streams lazy and single-use?
+
+- [ ] Q066. How do map, flatMap and mapMulti differ?
+
+- [ ] Q067. What is short-circuiting and why can peek be unreliable for side effects?
+
+- [ ] Q068. How do encounter order and forEachOrdered differ?
+
+- [ ] Q069. What makes a reduction associative and safe in parallel?
+
+- [ ] Q070. How do collector supplier, accumulator, combiner and finisher work?
+
+- [ ] Q071. How does groupingBy differ from groupingByConcurrent?
+
+- [ ] Q072. How do you resolve duplicate keys with Collectors.toMap?
+
+- [ ] Q073. Compare reduce and collect for mutable accumulation.
+
+- [ ] Q074. When can parallel streams be slower or unsafe?
+
+- [ ] Q075. What happens if you modify a stream source during traversal?
+
+- [ ] Q076. Compare Optional.orElse and orElseGet.
+
+- [ ] Q077. Why should Optional generally not be used as an entity field?
+
+- [ ] Q078. How do primitive streams reduce boxing?
+
+- [ ] Q079. Compare Collectors.toList, toUnmodifiableList and Stream.toList.
+
+## Concurrency and Java Memory Model (P0)
+
+- [ ] Q080. What is a happens-before relationship and how does it establish visibility?
+
+- [ ] Q081. Distinguish atomicity, visibility and ordering.
+
+- [ ] Q082. Why is volatile increment not atomic?
+
+- [ ] Q083. How does synchronized establish mutual exclusion and visibility?
+
+- [ ] Q084. What differs between locking an instance and locking its Class?
+
+- [ ] Q085. What is reentrancy and why does it matter?
+
+- [ ] Q086. Compare synchronized, ReentrantLock and StampedLock.
+
+- [ ] Q087. What are the risks of optimistic reads with StampedLock?
+
+- [ ] Q088. How do wait, notify and notifyAll interact with monitor ownership?
+
+- [ ] Q089. Why should wait be used inside a condition loop?
+
+- [ ] Q090. Compare sleep, wait, join and park.
+
+- [ ] Q091. How do you handle InterruptedException correctly?
+
+- [ ] Q092. What are deadlock, livelock and starvation?
+
+- [ ] Q093. How do you prevent lock-order inversion?
+
+- [ ] Q094. How do CAS and AtomicInteger work? What is the ABA problem?
+
+- [ ] Q095. When is LongAdder preferable to AtomicLong?
+
+- [ ] Q096. What makes double-checked locking safe with volatile?
+
+- [ ] Q097. How do final fields contribute to safe publication?
+
+- [ ] Q098. What is false sharing?
+
+- [ ] Q099. How do ThreadLocal values leak in pooled threads?
+
+- [ ] Q100. How do CountDownLatch, CyclicBarrier, Phaser and Semaphore differ?
+
+- [ ] Q101. How do BlockingQueue implementations differ in capacity and ordering?
+
+- [ ] Q102. How does ThreadPoolExecutor decide whether to queue or create a worker?
+
+- [ ] Q103. What happens with an unbounded queue and maximumPoolSize?
+
+- [ ] Q104. Compare AbortPolicy and CallerRunsPolicy.
+
+- [ ] Q105. How do you size pools for CPU work versus blocking I/O?
+
+- [ ] Q106. How do Future.get and CompletableFuture.join differ?
+
+- [ ] Q107. Compare thenApply, thenCompose and thenCombine.
+
+- [ ] Q108. Compare handle, exceptionally and whenComplete.
+
+- [ ] Q109. How do you add deadlines and cancel work safely?
+
+- [ ] Q110. Which executor runs async CompletableFuture stages by default?
+
+- [ ] Q111. How do ForkJoinPool work stealing and managed blocking work?
+
+- [ ] Q112. How do virtual threads differ from platform threads?
+
+- [ ] Q113. Why should virtual threads not be pooled for reuse?
+
+- [ ] Q114. How would you limit concurrent database requests with virtual threads?
+
+## JVM, GC and performance (P0)
+
+- [ ] Q115. Explain JVM, JRE, JDK and bytecode execution.
+
+- [ ] Q116. What are heap, thread stacks, metaspace and native memory?
+
+- [ ] Q117. What are loading, linking and initialization?
+
+- [ ] Q118. How does parent delegation work and when can it differ?
+
+- [ ] Q119. What causes ClassNotFoundException versus NoClassDefFoundError?
+
+- [ ] Q120. How do JIT compilation, inlining and escape analysis affect performance?
+
+- [ ] Q121. What is a safepoint?
+
+- [ ] Q122. What are GC roots and how is reachability determined?
+
+- [ ] Q123. Compare strong, soft, weak and phantom references.
+
+- [ ] Q124. How do generational collectors exploit object lifetime?
+
+- [ ] Q125. Compare Serial, Parallel, G1 and ZGC trade-offs.
+
+- [ ] Q126. What is a stop-the-world pause?
+
+- [ ] Q127. How can a Java program leak memory despite GC?
+
+- [ ] Q128. How do OutOfMemoryError and StackOverflowError differ?
+
+- [ ] Q129. Why can container RSS exceed Java heap usage?
+
+- [ ] Q130. How do you investigate sudden memory growth without existing dashboards?
+
+- [ ] Q131. How do jcmd, JFR, heap dumps and thread dumps complement each other?
+
+- [ ] Q132. How do you distinguish blocked, waiting and runnable threads in a dump?
+
+- [ ] Q133. What would cause excessive allocation and GC pressure?
+
+- [ ] Q134. How would you validate a latency optimization without misleading microbenchmarks?
+
+## Modern Java 9–25 (P1)
+
+- [ ] Q135. Java 9: how do module exports and opens differ?
+
+- [ ] Q136. Java 9: how do List.of and Arrays.asList differ for nulls and mutability?
+
+- [ ] Q137. Java 10: what are the limits of local var inference?
+
+- [ ] Q138. Java 11: how does HttpClient support synchronous and asynchronous calls?
+
+- [ ] Q139. Java 12: what does Collectors.teeing combine?
+
+- [ ] Q140. Java 13–14: how did switch expressions evolve, and when is yield needed?
+
+- [ ] Q141. Java 15: how do text blocks handle indentation?
+
+- [ ] Q142. Java 16: when are records unsuitable, and are they deeply immutable?
+
+- [ ] Q143. Java 16: what is flow scoping for instanceof pattern variables?
+
+- [ ] Q144. Java 17: how do sealed, non-sealed and final subclasses interact?
+
+- [ ] Q145. Java 18: what changes when UTF-8 becomes the default charset?
+
+- [ ] Q146. Java 19–21: how did virtual threads progress from preview to final?
+
+- [ ] Q147. Java 20–25: how do scoped values evolve, and how do they differ from ThreadLocal?
+
+- [ ] Q148. Java 21: how does exhaustive pattern matching for switch work?
+
+- [ ] Q149. Java 21: what are sequenced collections?
+
+- [ ] Q150. Java 22: what are unnamed variables and patterns?
+
+- [ ] Q151. Java 22: how does the Foreign Function & Memory API differ from JNI?
+
+- [ ] Q152. Java 23–24: what problem do stream gatherers solve?
+
+- [ ] Q153. Java 24: how did monitor synchronization change virtual-thread pinning?
+
+- [ ] Q154. Java 25: what are flexible constructor bodies and their restrictions?
+
+- [ ] Q155. Java 25: what are compact source files and instance main methods?
+
+- [ ] Q156. Java 25: what are module import declarations?
+
+- [ ] Q157. Java 25: why is structured concurrency still a preview feature?
+
+- [ ] Q158. How would you migrate a Spring service from Java 8 to 17 or 21 safely?
+
+## Spring Core and Boot (P0)
+
+- [ ] Q159. What happens from SpringApplication.run to application readiness?
+
+- [ ] Q160. How do BeanFactory and ApplicationContext differ?
+
+- [ ] Q161. How are bean definitions discovered and instantiated?
+
+- [ ] Q162. Explain bean lifecycle callbacks and BeanPostProcessor.
+
+- [ ] Q163. How do constructor, setter and field injection differ?
+
+- [ ] Q164. How do @Primary and @Qualifier resolve ambiguity?
+
+- [ ] Q165. How do singleton and prototype scopes interact?
+
+- [ ] Q166. How do request-scoped beans work inside singleton services?
+
+- [ ] Q167. How do circular dependencies arise and how would you remove them?
+
+- [ ] Q168. What distinguishes @Component, @Service and @Repository?
+
+- [ ] Q169. What does @Configuration proxying change for @Bean method calls?
+
+- [ ] Q170. How do JDK proxies and subclass proxies differ?
+
+- [ ] Q171. Why can self-invocation bypass Spring AOP?
+
+- [ ] Q172. What does @SpringBootApplication combine?
+
+- [ ] Q173. How do auto-configuration imports and conditional annotations work?
+
+- [ ] Q174. How do you debug why an auto-configured bean was not created?
+
+- [ ] Q175. How do profiles and property-source precedence work?
+
+- [ ] Q176. Compare @Value and @ConfigurationProperties.
+
+- [ ] Q177. Trace an HTTP request through DispatcherServlet to a controller.
+
+- [ ] Q178. Compare servlet filters, interceptors and controller advice.
+
+- [ ] Q179. How do @Valid and @Validated differ?
+
+- [ ] Q180. How do you return consistent API errors without exposing internals?
+
+- [ ] Q181. How does Jackson map JSON to immutable DTOs?
+
+- [ ] Q182. How do you secure Actuator endpoints and implement readiness checks?
+
+- [ ] Q183. What is the difference between @WebMvcTest, @DataJpaTest and @SpringBootTest?
+
+- [ ] Q184. When should you use Testcontainers rather than mocks?
+
+- [ ] Q185. How do Spring MVC and WebFlux differ, and why is blocking on an event loop harmful?
+
+- [ ] Q186. What is reactive backpressure?
+
+- [ ] Q187. How would you diagnose a suddenly slow Spring Boot endpoint?
+
+## Transactions, SQL and persistence (P0)
+
+- [ ] Q188. What are ACID properties and which failures do they address?
+
+- [ ] Q189. Compare dirty reads, non-repeatable reads and phantom reads.
+
+- [ ] Q190. How do isolation levels differ across database engines?
+
+- [ ] Q191. How do REQUIRED, REQUIRES_NEW and NESTED propagation differ?
+
+- [ ] Q192. When does Spring roll back checked and unchecked exceptions?
+
+- [ ] Q193. Why can @Transactional on self-invocation fail?
+
+- [ ] Q194. What happens if a transactional method catches an exception?
+
+- [ ] Q195. Why should external network calls usually not hold a DB transaction open?
+
+- [ ] Q196. How do optimistic and pessimistic locks differ?
+
+- [ ] Q197. How do you detect and resolve database row-lock contention?
+
+- [ ] Q198. How does JPA dirty checking work?
+
+- [ ] Q199. What are transient, managed, detached and removed entity states?
+
+- [ ] Q200. How do flush and commit differ?
+
+- [ ] Q201. How does lazy loading cause N+1 queries?
+
+- [ ] Q202. Compare fetch joins, entity graphs and batch fetching.
+
+- [ ] Q203. How do cascade and orphanRemoval differ?
+
+- [ ] Q204. How do composite indexes and leftmost-prefix rules work?
+
+- [ ] Q205. How would you read an execution plan for a slow query?
+
+- [ ] Q206. Compare offset and keyset pagination.
+
+- [ ] Q207. Write SQL for the second distinct highest salary, including ties.
+
+- [ ] Q208. How do unique constraints support idempotent inserts?
+
+## Messaging, distributed systems and security (P0)
+
+- [ ] Q209. Compare a queue and a topic in JMS.
+
+- [ ] Q210. How do Kafka topics, partitions, offsets and consumer groups interact?
+
+- [ ] Q211. What ordering guarantees exist within and across partitions?
+
+- [ ] Q212. How do rebalances affect consumer processing?
+
+- [ ] Q213. What happens if processing succeeds but offset commit fails?
+
+- [ ] Q214. How do at-most-once, at-least-once and exactly-once semantics differ?
+
+- [ ] Q215. What can Kafka transactions guarantee and what external effects remain outside them?
+
+- [ ] Q216. How do retries, exponential backoff, jitter and DLQs interact?
+
+- [ ] Q217. How do you design an idempotent payment or invoice consumer?
+
+- [ ] Q218. How does the transactional outbox prevent dual-write inconsistency?
+
+- [ ] Q219. Compare choreography and orchestration in Saga.
+
+- [ ] Q220. How do timeouts, circuit breakers and bulkheads prevent cascading failure?
+
+- [ ] Q221. How do you diagnose rising Kafka consumer lag?
+
+- [ ] Q222. How would you investigate an ActiveMQ consumer blocked on a large file?
+
+- [ ] Q223. What are cache-aside, write-through and cache invalidation trade-offs?
+
+- [ ] Q224. How do you prevent a cache stampede?
+
+- [ ] Q225. How do API gateway rate limits differ from application concurrency limits?
+
+- [ ] Q226. Compare authentication and authorization.
+
+- [ ] Q227. How do OAuth2 client credentials, scopes and JWT validation work?
+
+- [ ] Q228. How do you handle key rotation and token expiry?
+
+## Code-output and hands-on drills (P0)
+
+- [ ] Q229. Predict dispatch for Parent p = new Child() when both declare instance and static methods with identical signatures.
+
+- [ ] Q230. Predict overload selection for f(Object), f(String) and f(null).
+
+- [ ] Q231. Predict whether an override declaring a broader checked exception compiles.
+
+- [ ] Q232. Predict equality for two new String objects and their interned values.
+
+- [ ] Q233. Predict equality for boxed 127 and 128; explain why relying on identity is wrong.
+
+- [ ] Q234. Predict the result when a mutable HashMap key is modified after put.
+
+- [ ] Q235. Predict what happens when Arrays.asList receives add versus set.
+
+- [ ] Q236. Predict what happens when a stream is consumed twice.
+
+- [ ] Q237. Predict when Optional.orElse invokes an expensive fallback.
+
+- [ ] Q238. Predict the return value when try returns 1 and finally returns 2.
+
+- [ ] Q239. Implement a generic linked list with insert and delete by position.
+
+- [ ] Q240. Implement an immutable invoice DTO with defensive copies.
+
+- [ ] Q241. Implement a thread-safe TTL cache and discuss cleanup.
+
+- [ ] Q242. Implement alternating odd/even printing with two threads.
+
+- [ ] Q243. Implement a bounded producer-consumer queue with graceful shutdown.
+
+- [ ] Q244. Implement an atomic inventory reservation and test concurrent requests.
+
+- [ ] Q245. Use streams to find first unique character, group employees by department and find second distinct salary.
+
+- [ ] Q246. Implement a custom collector or gatherer and explain its constraints.
+
+- [ ] Q247. Build a Spring REST endpoint with validation, exception mapping and integration tests.
+
+- [ ] Q248. Implement an idempotent consumer and test duplicate delivery.
+
+## LLD and system-design follow-ups (P0)
+
+- [ ] Q249. Design a payment strategy registry supporting multiple payment providers.
+
+- [ ] Q250. Design a parking lot with extensible allocation and pricing.
+
+- [ ] Q251. Design a workflow engine with sequential and parallel task execution.
+
+- [ ] Q252. Design a snapshot-aware key-value store with historical reads.
+
+- [ ] Q253. Design a job scheduler with timeout and eviction.
+
+- [ ] Q254. Design a database-backed service with a strict concurrent-read quota.
+
+- [ ] Q255. Design a ticket booking service that prevents double booking.
+
+- [ ] Q256. Design a multi-store food ordering system with consistent stock reservations.
+
+- [ ] Q257. Design a notification service with retry and channel adapters.
+
+- [ ] Q258. Design a music player with shuffle without repeats and playback history.
+
+- [ ] Q259. Design a distributed pub-sub service with subscription and delivery semantics.
+
+- [ ] Q260. Design an invoice submission pipeline with audit history and deduplication.
+
+- [ ] Q261. Design a rate limiter and explain local versus distributed state.
+
+- [ ] Q262. Design an LRU/TTL cache and explain synchronization choices.
+
+- [ ] Q263. For each design, identify invariants, interfaces, data model, concurrency hazards, failure recovery and test cases.
+
+# 11. Internet research and company interview patterns
+
+Candidate reports are anecdotal, role-specific and not official question banks. The questions above are original practice prompts synthesized from reported themes and expanded into follow-ups; they are not verbatim transcripts or claims that every question was asked at every company.
+
+- [Trip Jack, SDE II Java backend, March 2026](https://leetcode.com/discuss/post/7651537/trip-jack-sde-2-interview-experience-mar-4vnz/): map concurrency, equality, garbage collection, SQL locking, messaging and thread coordination.
+
+- [Walmart, Software Engineer 3, March 2025](https://leetcode.com/discuss/post/6492160/Walmart-or-Software-Engineer-3-or-Bengaluru-or-Offer/): functional Java, asynchronous execution, workflow design and Kafka.
+
+- [Walmart, SDE II, 4+ years](https://interviewexperiences.in/experience/walmart/walmart-sde-2-4-yoe): JVM troubleshooting and concurrent programming.
+
+- [Microsoft, SDE II, Bengaluru, 2021](https://leetcode.com/discuss/post/1446570/microsoft-sde2-bengaluru-august-2021/): concurrent service design, historical state and scheduling.
+
+- [Oracle, SMTS / SDE II-level](https://leetcode.com/discuss/post/7348868/): Java/Spring, algorithms, SQL and booking concurrency.
+
+- [Intuit, SDE II, 2022](https://leetcode.com/discuss/post/2004534/): abstraction, collection internals and generic data structures.
+
+- [EPAM, senior engineer, 5 years, 2024](https://leetcode.com/discuss/post/6203677/EPAM-or-Senior-Software-Engineer-or-5-YOE-or-Bangalore-or-27th-Dec-2024/): stream exercises, cache design, JVM and concurrent collections.
+
+- [Tekion, SDE II, March 2026](https://leetcode.com/discuss/post/7774031/): messaging diagnosis, duplicate-payment prevention and data modeling.
+
+- [Nykaa, SDE II, March 2026](https://leetcode.com/discuss/post/7773726/): implementation-oriented design and concurrent inventory.
+
+- [Yes Madam, SDE II, January 2026](https://leetcode.com/discuss/post/7649722/yes-madam-interview-experience-sde-2-jan-6bvb/): Spring lifecycle, Java internals, latency and LLD.
+
+- [Syfe, SDE II, January 2026](https://leetcode.com/discuss/post/7592843/): algorithms and concurrent object-oriented design.
+
+For Google/Amazon and other generalist SDE II loops, use this bank alongside timed DSA, system design and behavioral preparation; Java framework trivia is not necessarily tested. No public sample can establish coverage of every company.
+
+Technical verification references: [Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/), [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se25/html/index.html), [OpenJDK JEP index](https://openjdk.org/jeps/0), [Spring Framework reference](https://docs.spring.io/spring-framework/reference/), [Spring Boot reference](https://docs.spring.io/spring-boot/reference/), [Kafka documentation](https://kafka.apache.org/documentation/).
