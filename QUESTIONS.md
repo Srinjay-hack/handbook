@@ -1,6 +1,6 @@
 # 10. Granular SDE II Java interview question bank
 
-278 numbered questions and exercises across 13 categories. Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
+398 numbered questions and exercises across 14 chapters (278 original Java/LLD/HLD + 120 DSA). Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
 
 ## Core Java: OOP and dispatch (P0)
 
@@ -616,3 +616,279 @@ Original questions Q001–Q263 are supplemented by 15 HLD deep dives. Follow the
 - [ ] Q277. Design Distributed Job Scheduler: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/14-distributed-job-scheduler.md)
 
 - [ ] Q278. Design Kafka-like Distributed Messaging Broker: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/15-kafka-like-broker.md)
+
+
+## Java Data Structures and Algorithms — 120 coding problems (P0)
+
+**Q279–Q398:** 15 curated patterns with code, baseline and optimized reasoning, dry runs, complexity, edge cases, follow-ups and Java 17/JUnit implementations. [Chapter 14 index](chapters/14-dsa/README.md).
+
+### Arrays
+
+- [ ] Q279. Solve Maximum subarray sum in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/01-arrays.md)
+
+- [ ] Q280. Solve Product except self in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/01-arrays.md)
+
+- [ ] Q281. Solve Rotate array right in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/01-arrays.md)
+
+- [ ] Q282. Solve Merge sorted arrays in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/01-arrays.md)
+
+- [ ] Q283. Solve Find missing number in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/01-arrays.md)
+
+- [ ] Q284. Solve Move zeros to end in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/01-arrays.md)
+
+- [ ] Q285. Solve First duplicate value in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/01-arrays.md)
+
+- [ ] Q286. Solve Majority element in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/01-arrays.md)
+
+### Strings
+
+- [ ] Q287. Solve Reverse string by code points in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/02-strings.md)
+
+- [ ] Q288. Solve Valid palindrome ignoring punctuation in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/02-strings.md)
+
+- [ ] Q289. Solve Longest common prefix in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/02-strings.md)
+
+- [ ] Q290. Solve String compression in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/02-strings.md)
+
+- [ ] Q291. Solve Longest substring without repeating characters in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/02-strings.md)
+
+- [ ] Q292. Solve Remove adjacent duplicates in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/02-strings.md)
+
+- [ ] Q293. Solve Parse integer with overflow detection in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/02-strings.md)
+
+- [ ] Q294. Solve Check rotation in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/02-strings.md)
+
+### Hashing
+
+- [ ] Q295. Solve Two sum indices in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/03-hashing.md)
+
+- [ ] Q296. Solve Valid anagram in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/03-hashing.md)
+
+- [ ] Q297. Solve Group anagrams in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/03-hashing.md)
+
+- [ ] Q298. Solve Longest consecutive sequence in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/03-hashing.md)
+
+- [ ] Q299. Solve Subarray sum equals K in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/03-hashing.md)
+
+- [ ] Q300. Solve First unique character index in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/03-hashing.md)
+
+- [ ] Q301. Solve Contains duplicate within K in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/03-hashing.md)
+
+- [ ] Q302. Solve Set intersection sorted in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/03-hashing.md)
+
+### Sliding Window
+
+- [ ] Q303. Solve Maximum sum fixed window in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/04-sliding-window.md)
+
+- [ ] Q304. Solve Minimum length sum at least target in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/04-sliding-window.md)
+
+- [ ] Q305. Solve Longest at most K distinct in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/04-sliding-window.md)
+
+- [ ] Q306. Solve Minimum window containing characters in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/04-sliding-window.md)
+
+- [ ] Q307. Solve Longest ones after K flips in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/04-sliding-window.md)
+
+- [ ] Q308. Solve Find anagram start indices in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/04-sliding-window.md)
+
+- [ ] Q309. Solve Maximum consecutive fruits in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/04-sliding-window.md)
+
+- [ ] Q310. Solve Longest repeating char replacement in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/04-sliding-window.md)
+
+### Two Pointers
+
+- [ ] Q311. Solve Sorted two sum in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/05-two-pointers.md)
+
+- [ ] Q312. Solve Three sum unique triplets in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/05-two-pointers.md)
+
+- [ ] Q313. Solve Container with most water in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/05-two-pointers.md)
+
+- [ ] Q314. Solve Remove duplicates sorted array in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/05-two-pointers.md)
+
+- [ ] Q315. Solve Sort colors in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/05-two-pointers.md)
+
+- [ ] Q316. Solve Trapping rain water in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/05-two-pointers.md)
+
+- [ ] Q317. Solve Valid palindrome after one deletion in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/05-two-pointers.md)
+
+- [ ] Q318. Solve Squares of sorted array in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/05-two-pointers.md)
+
+### Binary Search
+
+- [ ] Q319. Solve Classic binary search in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/06-binary-search.md)
+
+- [ ] Q320. Solve Lower bound in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/06-binary-search.md)
+
+- [ ] Q321. Solve First and last occurrence in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/06-binary-search.md)
+
+- [ ] Q322. Solve Search rotated sorted array in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/06-binary-search.md)
+
+- [ ] Q323. Solve Minimum rotated array in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/06-binary-search.md)
+
+- [ ] Q324. Solve Integer square root in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/06-binary-search.md)
+
+- [ ] Q325. Solve Peak element index in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/06-binary-search.md)
+
+- [ ] Q326. Solve Ship packages within D days in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/06-binary-search.md)
+
+### Stacks & Queues
+
+- [ ] Q327. Solve Valid parentheses in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/07-stacks-queues.md)
+
+- [ ] Q328. Solve Next greater element to right in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/07-stacks-queues.md)
+
+- [ ] Q329. Solve Daily temperatures in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/07-stacks-queues.md)
+
+- [ ] Q330. Solve Evaluate reverse Polish notation in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/07-stacks-queues.md)
+
+- [ ] Q331. Solve Largest rectangle histogram in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/07-stacks-queues.md)
+
+- [ ] Q332. Solve Min stack in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/07-stacks-queues.md)
+
+- [ ] Q333. Solve Queue using two stacks in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/07-stacks-queues.md)
+
+- [ ] Q334. Solve Sliding window maximum in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/07-stacks-queues.md)
+
+### Linked Lists
+
+- [ ] Q335. Solve Reverse singly linked list in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/08-linked-lists.md)
+
+- [ ] Q336. Solve Detect cycle Floyd in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/08-linked-lists.md)
+
+- [ ] Q337. Solve Middle node in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/08-linked-lists.md)
+
+- [ ] Q338. Solve Merge two sorted lists in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/08-linked-lists.md)
+
+- [ ] Q339. Solve Remove nth node from end in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/08-linked-lists.md)
+
+- [ ] Q340. Solve Palindrome linked list in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/08-linked-lists.md)
+
+- [ ] Q341. Solve Intersection of linked lists in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/08-linked-lists.md)
+
+- [ ] Q342. Solve Add two numbers reversed digits in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/08-linked-lists.md)
+
+### Trees
+
+- [ ] Q343. Solve Binary tree maximum depth in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/09-trees.md)
+
+- [ ] Q344. Solve Inorder traversal iterative in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/09-trees.md)
+
+- [ ] Q345. Solve Binary tree level order in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/09-trees.md)
+
+- [ ] Q346. Solve Validate BST range in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/09-trees.md)
+
+- [ ] Q347. Solve Lowest common ancestor BST in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/09-trees.md)
+
+- [ ] Q348. Solve Diameter of binary tree in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/09-trees.md)
+
+- [ ] Q349. Solve Invert binary tree in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/09-trees.md)
+
+- [ ] Q350. Solve Path sum root-to-leaf in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/09-trees.md)
+
+### Heaps
+
+- [ ] Q351. Solve Kth largest element in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/10-heaps.md)
+
+- [ ] Q352. Solve Top K frequent numbers in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/10-heaps.md)
+
+- [ ] Q353. Solve Merge K sorted arrays in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/10-heaps.md)
+
+- [ ] Q354. Solve Median from data stream in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/10-heaps.md)
+
+- [ ] Q355. Solve K closest points to origin in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/10-heaps.md)
+
+- [ ] Q356. Solve Connect ropes minimum cost in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/10-heaps.md)
+
+- [ ] Q357. Solve Last stone weight in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/10-heaps.md)
+
+- [ ] Q358. Solve Smallest range across K lists in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/10-heaps.md)
+
+### Tries
+
+- [ ] Q359. Solve Insert and search word in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/11-tries.md)
+
+- [ ] Q360. Solve Longest common prefix via trie in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/11-tries.md)
+
+- [ ] Q361. Solve Wildcard dictionary dot matches one in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/11-tries.md)
+
+- [ ] Q362. Solve Find words on board in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/11-tries.md)
+
+- [ ] Q363. Solve Replace words by shortest root in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/11-tries.md)
+
+- [ ] Q364. Solve Autocomplete prefix suggestions in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/11-tries.md)
+
+- [ ] Q365. Solve Count distinct substrings in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/11-tries.md)
+
+- [ ] Q366. Solve Longest word with all prefixes in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/11-tries.md)
+
+### Graphs
+
+- [ ] Q367. Solve BFS shortest path unweighted in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/12-graphs.md)
+
+- [ ] Q368. Solve DFS count components in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/12-graphs.md)
+
+- [ ] Q369. Solve Course schedule topological order possible in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/12-graphs.md)
+
+- [ ] Q370. Solve Bipartite graph in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/12-graphs.md)
+
+- [ ] Q371. Solve Dijkstra shortest distance in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/12-graphs.md)
+
+- [ ] Q372. Solve Union-find cycle undirected in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/12-graphs.md)
+
+- [ ] Q373. Solve Number of islands in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/12-graphs.md)
+
+- [ ] Q374. Solve Flood fill in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/12-graphs.md)
+
+### Dynamic Programming
+
+- [ ] Q375. Solve Climbing stairs in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/13-dynamic-programming.md)
+
+- [ ] Q376. Solve House robber in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/13-dynamic-programming.md)
+
+- [ ] Q377. Solve Coin change min coins in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/13-dynamic-programming.md)
+
+- [ ] Q378. Solve Longest increasing subsequence in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/13-dynamic-programming.md)
+
+- [ ] Q379. Solve Longest common subsequence in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/13-dynamic-programming.md)
+
+- [ ] Q380. Solve Unique paths grid in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/13-dynamic-programming.md)
+
+- [ ] Q381. Solve 0/1 knapsack value in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/13-dynamic-programming.md)
+
+- [ ] Q382. Solve Edit distance in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/13-dynamic-programming.md)
+
+### Greedy & Backtracking
+
+- [ ] Q383. Solve Jump game reachability in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/14-greedy-backtracking.md)
+
+- [ ] Q384. Solve Minimum jumps in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/14-greedy-backtracking.md)
+
+- [ ] Q385. Solve Non-overlapping intervals deletions in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/14-greedy-backtracking.md)
+
+- [ ] Q386. Solve Merge overlapping intervals in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/14-greedy-backtracking.md)
+
+- [ ] Q387. Solve Subsets power set in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/14-greedy-backtracking.md)
+
+- [ ] Q388. Solve Generate balanced parentheses in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/14-greedy-backtracking.md)
+
+- [ ] Q389. Solve Permutations of distinct values in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/14-greedy-backtracking.md)
+
+- [ ] Q390. Solve Combination sum reusable choices in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/14-greedy-backtracking.md)
+
+### Bit Manipulation
+
+- [ ] Q391. Solve Single number among pairs in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
+- [ ] Q392. Solve Count set bits in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
+- [ ] Q393. Solve Is power of two in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
+- [ ] Q394. Solve Missing number via XOR in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
+- [ ] Q395. Solve Reverse 32 bits in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
+- [ ] Q396. Solve Hamming distance in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
+- [ ] Q397. Solve Subset masks in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
+- [ ] Q398. Solve Sum without plus in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
