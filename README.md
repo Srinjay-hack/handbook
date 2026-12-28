@@ -27,6 +27,7 @@ A practical Java backend interview preparation repository for developers with ab
 17. [Chapter 11 Java/JUnit coding lab](examples/ch11-java-coding/README.md) — executable Java implementations and focused tests; Spring REST tests are in Chapter 08.
 18. [Chapter 12: Low-Level Design & System Design — Q249–Q263](chapters/12-low-level-system-design.md) — 15 designs with diagrams, invariants, concurrency and failure recovery.
 19. [Chapter 12 runnable Java/JUnit design lab](examples/ch12-system-design/README.md) — single-JVM reference implementations and 15 focused JUnit tests.
+20. [GitHub Actions Maven CI](.github/workflows/maven-ci.yml) — 5 projects × Java 17/21/25, Maven verify and downloadable JUnit reports. [CI guide](CI.md).
 
 ## Chapter roadmap
 
