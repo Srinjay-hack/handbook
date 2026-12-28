@@ -6,6 +6,31 @@
 
 > **Chapter status:** All 15 HLD case studies are authored. Figures are **explicit interview assumptions**, not real traffic/capacity measurements. Mermaid diagrams and code boundaries are conceptual until implemented and load-tested. The Spring Boot sample implements a small local SQL transaction and does **not** claim a deployed Kafka/Artemis/outbox relay or cross-system ACID transaction. The 263-question original core handbook is unchanged in numbering; these 15 extend it as **Q264–Q278**.
 
+## How to read the expanded diagrams
+
+Every HLD case study now contains **four distinct Mermaid diagrams**, with domain-specific services, data, state transitions and failure modes rather than an identical API → DB → broker picture.
+
+| Diagram | What to look for | Interview explanation |
+| --- | --- | --- |
+| **1. Component architecture** | Actual actors, load balancers, caches, storage, brokers, worker pools, provider-specific services and control planes. | Which component owns each responsibility, where scaling happens, and what can fail independently. |
+| **2. Request/sequence flow** | Who calls whom, ordering of durable commits, ACK/202 boundaries, optimistic conflicts, alternative branches and retries. | Walk one real request end-to-end, including the timeout path and whether an action can repeat. |
+| **3. Data relationship / ER diagram** | Entities, child records, IDs, uniqueness, cursors, ledger entries, versions or leases. | Which consistency invariants the source-of-truth storage must enforce. |
+| **4. Failure/state diagram** | Retry and DLQ, timeout ambiguity, stale leaders, booking expiration, provider reconciliation, recovery and terminal states. | What the system does when a process crashes *after* a durable side effect but *before* ACK/response. |
+
+### Quick visual study route
+
+Start with [Invoice Processing](05-invoice-processing.md) for the separation of object storage, SQL, Kafka, Artemis, government integration and reconciliation. Compare it with [Order Management](04-order-management.md), where supplier acknowledgements and amendment ordering dominate. Then study [Ticket Booking](07-ticket-booking.md) to see a conditional seat claim and hold expiry; [Payment](06-payment-platform.md) for ledger versus PSP side effects; and [Kafka-like Broker](15-kafka-like-broker.md) for leader/replica/ISR architecture that **does not** belong inside a generic Spring service topology.
+
+**Diagram notation:** Rectangles represent processes/services, cylinders indicate authoritative or derived stores, solid arrows show control/data flow, dashed arrows indicate miss/fallback where drawn. A conceptual relationship line in an ER diagram does not automatically define a foreign-key constraint; the associated schema and constraints must be implemented explicitly. Architecture sketches are illustrative designs, not screenshots of deployed production systems.
+
+### Five-step HLD explanation practice
+
+1. Point to the **source of truth** and name the consistency invariant.
+2. Trace the **success path** through every network and persistence boundary.
+3. Mark the **durable ACK point**, then crash the caller or worker immediately after that point.
+4. Trace the **retry/recovery path** and show how idempotency, fencing or reconciliation makes duplicates safe.
+5. Recompute peak RPS/storage from the assumptions and explain which component or shard becomes hot first.
+
 ## HLD interview questions and design walkthroughs
 
 | Question | System design problem | Primary interview challenge |
