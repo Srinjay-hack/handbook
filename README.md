@@ -1,18 +1,18 @@
 # Java Interview Questions and Answers — SDE 2 / Backend Interview Handbook
 
-**263 Java interview questions with detailed answers, code examples, and practical labs** for software engineers with **3–5 years of experience** preparing for **SDE 2 / SDE II, Java backend developer, and senior software engineer interviews**.
+**278 Java and system design interview questions with detailed answers, architecture diagrams, and practical labs** for software engineers with **3–5 years of experience** preparing for **SDE 2 / SDE II, Java backend developer, and senior software engineer interviews**.
 
-Covering **Core Java 8–25, OOP, Java Collections, Java 8 Streams, multithreading, Java Memory Model, JVM and garbage collection, Spring Boot, Spring transactions, Hibernate/JPA, SQL, Kafka, ActiveMQ, microservices, low-level design (LLD), and system design**.
+Covering **Core Java 8–25, OOP, Java Collections, Streams, multithreading, JVM and garbage collection, Spring Boot, Spring transactions, Hibernate/JPA, SQL, Kafka, ActiveMQ, microservices, low-level design (LLD), and high-level system design (HLD)**.
 
-[**Explore all 263 Java interview questions**](QUESTIONS.md) · [**Follow the 8-week preparation roadmap**](ROADMAP.md) · [**Browse detailed chapters**](#java-interview-topics-and-chapters) · [**Run Java projects and JUnit tests**](#hands-on-java-spring-boot-projects) · [**View CI results**](https://github.com/Srinjay-hack/handbook/actions/workflows/maven-ci.yml)
+[**Explore all 278 interview questions**](QUESTIONS.md) · [**Follow the 8-week preparation roadmap**](ROADMAP.md) · [**Browse detailed chapters**](#java-interview-topics-and-chapters) · [**Run Java projects and JUnit tests**](#hands-on-java-spring-boot-projects) · [**View CI results**](https://github.com/Srinjay-hack/handbook/actions/workflows/maven-ci.yml)
 
-> **Status:** 263/263 interview answers have been authored across 12 chapters. Runnable Maven projects cover Chapters 08–12; [GitHub Actions](.github/workflows/maven-ci.yml) checks sample builds on Java 17, 21, and 25. The handbook's standalone Markdown snippets and distributed integration scenarios are not all compiled or production-tested.
+> **Status:** 278/278 interview answers have been authored across 13 chapters (263 original Java/LLD + 15 HLD system designs). Runnable Maven projects cover Chapters 08–13; [GitHub Actions](.github/workflows/maven-ci.yml) checks sample builds on Java 17, 21, and 25. The handbook's standalone Markdown snippets and distributed integration scenarios are not all compiled or production-tested.
 
 ## Who should use this Java interview handbook?
 
 This is a structured learning resource for developers preparing for **Java developer interviews (3–5 years experience)**, **Spring Boot microservices interviews**, or **SDE 2 backend interviews**. Each chapter emphasizes *why the feature exists*, *how it works internally*, *what breaks in production*, and *how to explain trade-offs in an interview*.
 
-**What you'll find:** 263 organized prompts, detailed explanations, interview traps and follow-ups, Java code/output walkthroughs, real-world invoice/order-processing scenarios, LLD diagrams, Maven/JUnit examples and a practical study plan.
+**What you'll find:** 278 organized prompts, detailed explanations, interview traps and follow-ups, Java code/output walkthroughs, real-world invoice/order-processing scenarios, HLD and LLD diagrams, Maven/JUnit examples and a practical study plan.
 
 ## Java interview topics and chapters
 
@@ -30,17 +30,18 @@ This is a structured learning resource for developers preparing for **Java devel
 | 10 | [Kafka, ActiveMQ, distributed systems, OAuth2 and JWT](chapters/10-messaging-distributed-security.md) | Q209–Q228 | 20 |
 | 11 | [Java coding interview questions and output-based exercises](chapters/11-java-coding-output-drills.md) | Q229–Q248 | 20 |
 | 12 | [Low-level design (LLD) and system design interview questions](chapters/12-low-level-system-design.md) | Q249–Q263 | 15 |
+| 13 | [High-Level Design (HLD) — 15 scalable distributed systems](chapters/13-hld/README.md) | Q264–Q278 | 15 |
 
 ## Project architecture: SOLID and ACID
 
-The sample applications are now **split into controllers, services, repository interfaces, JPA entities, and focused implementation classes** rather than putting every concern into one large Java file. See the [SOLID + ACID architecture guide](SOLID_ACID_ARCHITECTURE.md) for the package trees, dependency boundaries, and a transactional invoice/outbox example that demonstrates atomic commit/rollback. Note that in-memory exercises are not ACID databases.
+The sample applications are **split into controllers, services, domain models, ports/adapters, repository interfaces, and focused JPA entities** rather than putting every concern into one large Java file. Chapter 13 adds a [Spring Boot Order/Invoice SOLID example](examples/ch13-hld-order-invoice/README.md) with ACID tests. See the [SOLID + ACID architecture guide](SOLID_ACID_ARCHITECTURE.md) for the package trees, dependency boundaries, and a transactional invoice/outbox example that demonstrates atomic commit/rollback. Note that in-memory exercises are not ACID databases.
 
 ## How to prepare for Java SDE 2 interviews
 
 1. **Start with fundamentals:** Java OOP, collections, strings, exceptions, streams and JVM execution (Chapters 01–04 and 06).
 2. **Build backend depth:** concurrency, Spring Boot, transactions, SQL, Kafka, distributed resilience and security (Chapters 05 and 08–10).
-3. **Practice coding and design:** solve output-based questions, implement data structures and explain LLD invariants (Chapters 11–12).
-4. **Test your knowledge:** use the [263-question checklist](QUESTIONS.md), [8-week roadmap](ROADMAP.md), and runnable labs below.
+3. **Practice coding and design:** solve output-based questions, implement data structures and explain LLD invariants and HLD trade-offs (Chapters 11–13).
+4. **Test your knowledge:** use the [278-question checklist](QUESTIONS.md), [8-week roadmap](ROADMAP.md), and runnable labs below.
 5. **Prepare interview explanations:** for each problem, state what/why/how, time-space complexity, failure cases, production relevance and trade-offs.
 
 ## Hands-on Java / Spring Boot projects
@@ -52,6 +53,7 @@ The sample applications are now **split into controllers, services, repository i
 | [Messaging reliability lab](examples/ch10-reliability-lab/README.md) | Idempotency, retry classification, bulkheads | `mvn -f examples/ch10-reliability-lab/pom.xml test` |
 | [Java coding + JUnit](examples/ch11-java-coding/README.md) | Data structures, streams, concurrency, Java output | `mvn -f examples/ch11-java-coding/pom.xml test` |
 | [LLD and system design lab](examples/ch12-system-design/README.md) | Booking, inventory, scheduler, caching, rate limits | `mvn -f examples/ch12-system-design/pom.xml test` |
+| [HLD Order/Invoice SOLID architecture lab](examples/ch13-hld-order-invoice/README.md) | Ports/adapters, API, JPA, transactional order+invoice+outbox, uniqueness | `mvn -f examples/ch13-hld-order-invoice/pom.xml test` |
 
 Projects target Java 17 source compatibility and are checked by a [Java 17 / 21 / 25 GitHub Actions matrix](.github/workflows/maven-ci.yml). Some chapter-only Java 21–25 language feature snippets require newer JDKs. The local reliability and system design examples do **not** replace production PostgreSQL/Kafka/Artemis integration tests.
 
@@ -63,6 +65,9 @@ Yes. It prioritizes Java internals, Spring Boot services, transactions, concurre
 ### Does it include Java 8 and modern Java 17, 21 and 25?
 Yes. The chapters discuss Java 8–25 concepts, but **individual snippets have different minimum versions**. Chapter 07 marks version-specific features, including Java 25 preview APIs.
 
+### Does the handbook include HLD interview questions?
+Yes. [Chapter 13](chapters/13-hld/README.md) covers 15 end-to-end high-level system designs with sizing assumptions, architecture and sequence diagrams, APIs, data schemas, caching, load balancing, sharding, failure recovery, security and interview follow-ups. The original 263 questions remain in order; HLD adds Q264–Q278.
+
 ### Does the handbook include Spring Boot and Kafka interview questions?
 Yes. See [Spring Boot Q159–Q187](chapters/08-spring-core-spring-boot.md), [transactions and JPA Q188–Q208](chapters/09-transactions-jpa-sql.md), and [Kafka, ActiveMQ and security Q209–Q228](chapters/10-messaging-distributed-security.md).
 
@@ -71,7 +76,7 @@ The questions are an interview-preparation synthesis based on engineering concep
 
 ## Repository navigation and maintenance
 
-- [263-question bank](QUESTIONS.md) · [Study roadmap](ROADMAP.md) · [SOLID and ACID architecture](SOLID_ACID_ARCHITECTURE.md) · [GitHub Actions CI](.github/workflows/maven-ci.yml) · [CI guide](CI.md)
+- [278-question bank](QUESTIONS.md) · [Study roadmap](ROADMAP.md) · [SOLID and ACID architecture](SOLID_ACID_ARCHITECTURE.md) · [GitHub Actions CI](.github/workflows/maven-ci.yml) · [CI guide](CI.md)
 - [Discoverability and SEO maintenance](DISCOVERABILITY.md) — repository metadata, search-friendly titles and measurement.
 - **Contributions:** suggest corrected explanations, additional tests or interview follow-up cases through GitHub issues and pull requests. Keep code and guarantees version-specific and testable.
 
