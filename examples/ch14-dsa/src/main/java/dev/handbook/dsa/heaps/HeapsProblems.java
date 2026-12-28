@@ -4,7 +4,7 @@ import java.util.stream.*;
 /** Java 17 algorithms, 8 numbered exercises. */
 public final class HeapsProblems{
 private HeapsProblems(){}
-private static boolean medianCheck(){MedianFinder f=new MedianFinder();f.add(1);f.add(2);if(f.median()!=1.5)return false;f.add(3);return f.median()==2.0;}
+public static boolean medianCheck(){MedianFinder f=new MedianFinder();f.add(1);f.add(2);if(f.median()!=1.5)return false;f.add(3);return f.median()==2.0;}
 // Q351: Kth largest element
 public static int kthLargest(int[] a,int k){if(k<1||k>a.length)throw new IllegalArgumentException();PriorityQueue<Integer> pq=new PriorityQueue<>();for(int x:a){pq.add(x);if(pq.size()>k)pq.poll();}return pq.peek();}
 
