@@ -14,42 +14,83 @@
 
 Assume 5,000,000 daily active clients × 6 primary operations/day → **30,000,000 operations/day** or **347.2 average ops/s**. Model 16× peak → **5555.6 peak writes/operations per second**. Assume payload 1,500 bytes → **41.91 GiB/day ingress**, **82.13 TB raw for 1825-day retention**. If reads outnumber writes by 30:1, provision to model **166666.7 peak reads/s**. These are interview examples, not measured facts. Raw calculations exclude compression, indexes, replication, backups, binary blobs and tiering; revise if logs/objects have different sizes.
 
-## High-level architecture diagram
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Clients[Clients / agents] --> Edge[WAF + Global / L7 load balancer]
-  Edge --> Api[Stateless Spring Boot services]
-  Api --> Cache[(Distributed cache / read model)]
-  Api --> DB[(Authoritative database)]
-  DB --> Relay[Outbox relay / CDC]
-  Relay --> Queue[(Kafka / ActiveMQ or queue)]
-  Queue --> Worker[Bounded worker group]
-  Worker --> External[Downstream adapter / storage]
-  Worker --> DB
-  DB --> Backup[(Replicas, PITR backups)]
+  Shopper --> CDN[CDN catalog]
+  CDN --> Search[Catalog/search service]
+  Shopper --> Cart[Cart service] --> Redis[(Redis cart)]
+  Shopper --> Checkout[Checkout orchestration]
+  Checkout --> Inventory[Inventory reservation service]
+  Inventory --> Stock[(Authoritative stock SQL)]
+  Checkout --> Orders[(Order DB and outbox)]
+  Orders --> Kafka[(Order state events)]
+  Kafka --> Pay[Payment worker]
+  Pay --> PSP[Payment provider]
+  Kafka --> Ship[Shipping worker]
+  Kafka --> SearchProjection[Catalog / stock projection]
+  SearchProjection --> Search
 ```
 
-**Domain-specific components:** CDN / WAF → Catalog/search service → Redis cart cache → Order and inventory services → Transactional SQL → Kafka order state → Payment/shipping adapters. The diagram is a conceptual reference, not a recommendation to run every box even for a small MVP.
+**Design walkthrough.** Product discovery may be eventually consistent and aggressively cached, but the final inventory reservation is an authoritative conditional write. Payment and shipment are separate Saga steps.
 
-### Core command flow
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
- participant C as Client
- participant A as Spring API
- participant DB as Source of truth
- participant K as Message broker
- participant W as Worker
- C->>A: Authenticated command + idempotency key
- A->>DB: Atomic state/constraint + outbox
- DB-->>A: Commit or conflict
- A-->>C: 2xx/409 with stable resource ID
- DB-->>K: Outbox relay event (may duplicate)
- K->>W: At least once delivery
- W->>DB: Dedup + conditional state transition
- W-->>K: Ack only after durable processing
+  participant U as Buyer
+  participant C as Checkout service
+  participant I as Inventory DB
+  participant O as Order DB
+  participant P as Payment provider
+  U->>C: Checkout cart with idempotency key
+  C->>C: Validate price snapshot and cart version
+  C->>I: Conditional stock reservation
+  alt Available
+    I-->>C: Reservation ID
+    C->>O: Create order PENDING and outbox
+    O-->>U: 202 order pending payment
+    C->>P: Authorize payment via saga worker
+    alt Payment success
+      P-->>C: Authorized
+      C->>O: Mark paid and start shipping
+    else Payment fails
+      C->>I: Compensate release reservation
+    end
+  else Sold out
+    I-->>C: Conflict
+    C-->>U: 409 unavailable
+  end
 ```
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  CUSTOMER ||--o{ CART : owns
+  CUSTOMER ||--o{ CUSTOMER_ORDER : places
+  CUSTOMER_ORDER ||--|{ ORDER_LINE : contains
+  PRODUCT ||--o{ INVENTORY : stocked_as
+  CUSTOMER_ORDER ||--o{ INVENTORY_RESERVATION : reserves
+  CUSTOMER_ORDER {
+    string order_id PK
+    string customer_id FK
+    string payment_state
+  }
+  INVENTORY {
+    string sku PK
+    string warehouse_id
+    int available
+  }
+  INVENTORY_RESERVATION {
+    string reservation_id PK
+    string order_id FK
+    string state
+  }
+```
+
+**Interpretation:** These are the actual domain records, ownership relationships and consistency keys; compare them with the schema below.
 
 ## APIs and contracts
 
@@ -83,6 +124,25 @@ A local Spring `@Transactional` covers a participating database transaction, **n
 **Partitioning / hotspots.** Catalog search distributed by product index; order and cart partition by buyer/order; inventory hottest SKU isolated per warehouse.
 
 **Caching.** CDN products and Redis cart; never treat cached stock as authoritative at checkout, invalidate price changes.
+
+### Failure handling and state evolution
+
+```mermaid
+stateDiagram-v2
+  [*] --> CART_VALIDATED
+  CART_VALIDATED --> STOCK_RESERVED: conditional inventory update
+  CART_VALIDATED --> REJECTED: out of stock
+  STOCK_RESERVED --> PAYMENT_PENDING: order committed
+  PAYMENT_PENDING --> PAID: authorization success
+  PAYMENT_PENDING --> PAYMENT_UNKNOWN: provider timeout
+  PAYMENT_UNKNOWN --> PAID: reconcile accepted
+  PAYMENT_UNKNOWN --> CANCELLED: reconcile declined
+  PAYMENT_PENDING --> CANCELLED: definitive failure
+  CANCELLED --> STOCK_RELEASED: compensate reservation
+  PAID --> FULFILLMENT: shipment planned
+```
+
+**Recovery walkthrough:** Product discovery may be eventually consistent and aggressively cached, but the final inventory reservation is an authoritative conditional write. Payment and shipment are separate Saga steps.
 
 ## Availability, disaster recovery and fault tolerance
 
