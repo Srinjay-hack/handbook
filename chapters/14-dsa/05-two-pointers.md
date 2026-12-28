@@ -13,7 +13,18 @@ The source contains all eight methods. Tests prove the listed cases, not every p
 **Optimized Java 17 solution:**
 
 ```java
-public static int[] sortedTwoSum(int[] a,int target){int l=0,r=a.length-1;while(l<r){long sum=(long)a[l]+a[r];if(sum==target)return new int[]{l,r};if(sum<target)l++;else r--;}return new int[0];}
+public static int[] sortedTwoSum(int[] a,int target) {
+    int l=0,r=a.length-1;
+    while(l<r) {
+        long sum=(long)a[l]+a[r];
+        if(sum==target)return new int[] {
+            l,r
+        };
+        if(sum<target)l++;
+        else r--;
+    }
+    return new int[0];
+}
 ```
 
 **Correctness invariant and dry run:** 2+15 too high; move right until 2+7=9.
@@ -37,7 +48,27 @@ public static int[] sortedTwoSum(int[] a,int target){int l=0,r=a.length-1;while(
 **Optimized Java 17 solution:**
 
 ```java
-public static List<List<Integer>> threeSum(int[] a){int[] b=a.clone();Arrays.sort(b);List<List<Integer>> out=new ArrayList<>();for(int i=0;i<b.length-2;i++){if(i>0&&b[i]==b[i-1])continue;int l=i+1,r=b.length-1;while(l<r){long sum=(long)b[i]+b[l]+b[r];if(sum==0){out.add(List.of(b[i],b[l],b[r]));int lv=b[l],rv=b[r];while(l<r&&b[l]==lv)l++;while(l<r&&b[r]==rv)r--;}else if(sum<0)l++;else r--;}}return out;}
+public static List<List<Integer>> threeSum(int[] a) {
+    int[] b=a.clone();
+    Arrays.sort(b);
+    List<List<Integer>> out=new ArrayList<>();
+    for(int i=0;i<b.length-2;i++) {
+        if(i>0&&b[i]==b[i-1])continue;
+        int l=i+1,r=b.length-1;
+        while(l<r) {
+            long sum=(long)b[i]+b[l]+b[r];
+            if(sum==0) {
+                out.add(List.of(b[i],b[l],b[r]));
+                int lv=b[l],rv=b[r];
+                while(l<r&&b[l]==lv)l++;
+                while(l<r&&b[r]==rv)r--;
+            }
+            else if(sum<0)l++;
+            else r--;
+        }
+    }
+    return out;
+}
 ```
 
 **Correctness invariant and dry run:** Sorted [-4,-1,-1,0,1,2] → [-1,-1,2] and [-1,0,1].
@@ -61,7 +92,16 @@ public static List<List<Integer>> threeSum(int[] a){int[] b=a.clone();Arrays.sor
 **Optimized Java 17 solution:**
 
 ```java
-public static long maxWater(int[] h){int l=0,r=h.length-1;long best=0;while(l<r){best=Math.max(best,(long)(r-l)*Math.min(h[l],h[r]));if(h[l]<=h[r])l++;else r--;}return best;}
+public static long maxWater(int[] h) {
+    int l=0,r=h.length-1;
+    long best=0;
+    while(l<r) {
+        best=Math.max(best,(long)(r-l)*Math.min(h[l],h[r]));
+        if(h[l]<=h[r])l++;
+        else r--;
+    }
+    return best;
+}
 ```
 
 **Correctness invariant and dry run:** Heights 8 at index 1 and 7 at index 8 → 7*7=49.
@@ -85,7 +125,12 @@ public static long maxWater(int[] h){int l=0,r=h.length-1;long best=0;while(l<r)
 **Optimized Java 17 solution:**
 
 ```java
-public static int removeDuplicates(int[] a){if(a.length==0)return 0;int w=1;for(int r=1;r<a.length;r++)if(a[r]!=a[w-1])a[w++]=a[r];return w;}
+public static int removeDuplicates(int[] a) {
+    if(a.length==0)return 0;
+    int w=1;
+    for(int r=1;r<a.length;r++)if(a[r]!=a[w-1])a[w++]=a[r];
+    return w;
+}
 ```
 
 **Correctness invariant and dry run:** [1,1,2,2,3] → overwrite prefix [1,2,3], length 3.
@@ -109,7 +154,22 @@ public static int removeDuplicates(int[] a){if(a.length==0)return 0;int w=1;for(
 **Optimized Java 17 solution:**
 
 ```java
-public static void sortColors(int[] a){int l=0,i=0,r=a.length-1;while(i<=r){if(a[i]==0){swap(a,l++,i++);}else if(a[i]==1)i++;else if(a[i]==2)swap(a,i,r--);else throw new IllegalArgumentException("0,1,2 only");}}private static void swap(int[] a,int i,int j){int t=a[i];a[i]=a[j];a[j]=t;}
+public static void sortColors(int[] a) {
+    int l=0,i=0,r=a.length-1;
+    while(i<=r) {
+        if(a[i]==0) {
+            swap(a,l++,i++);
+        }
+        else if(a[i]==1)i++;
+        else if(a[i]==2)swap(a,i,r--);
+        else throw new IllegalArgumentException("0,1,2 only");
+    }
+}
+private static void swap(int[] a,int i,int j) {
+    int t=a[i];
+    a[i]=a[j];
+    a[j]=t;
+}
 ```
 
 **Correctness invariant and dry run:** [2,0,2,1,1,0] → partition 0s at left, 2s at right, 1s middle.
@@ -133,7 +193,21 @@ public static void sortColors(int[] a){int l=0,i=0,r=a.length-1;while(i<=r){if(a
 **Optimized Java 17 solution:**
 
 ```java
-public static long trappedWater(int[] h){int l=0,r=h.length-1,leftMax=0,rightMax=0;long sum=0;while(l<r){if(h[l]<=h[r]){leftMax=Math.max(leftMax,h[l]);sum+=leftMax-h[l++];}else{rightMax=Math.max(rightMax,h[r]);sum+=rightMax-h[r--];}}return sum;}
+public static long trappedWater(int[] h) {
+    int l=0,r=h.length-1,leftMax=0,rightMax=0;
+    long sum=0;
+    while(l<r) {
+        if(h[l]<=h[r]) {
+            leftMax=Math.max(leftMax,h[l]);
+            sum+=leftMax-h[l++];
+        }
+        else {
+            rightMax=Math.max(rightMax,h[r]);
+            sum+=rightMax-h[r--];
+        }
+    }
+    return sum;
+}
 ```
 
 **Correctness invariant and dry run:** At low valleys between walls, accumulate min(boundaries)-height → 6.
@@ -157,7 +231,19 @@ public static long trappedWater(int[] h){int l=0,r=h.length-1,leftMax=0,rightMax
 **Optimized Java 17 solution:**
 
 ```java
-public static boolean validOneRemoval(String s){int l=0,r=s.length()-1;while(l<r){if(s.charAt(l)!=s.charAt(r))return palRange(s,l+1,r)||palRange(s,l,r-1);l++;r--;}return true;}private static boolean palRange(String s,int l,int r){while(l<r)if(s.charAt(l++)!=s.charAt(r--))return false;return true;}
+public static boolean validOneRemoval(String s) {
+    int l=0,r=s.length()-1;
+    while(l<r) {
+        if(s.charAt(l)!=s.charAt(r))return palRange(s,l+1,r)||palRange(s,l,r-1);
+        l++;
+        r--;
+    }
+    return true;
+}
+private static boolean palRange(String s,int l,int r) {
+    while(l<r)if(s.charAt(l++)!=s.charAt(r--))return false;
+    return true;
+}
 ```
 
 **Correctness invariant and dry run:** abca mismatches b vs c; remove b or c → aca/aba.
@@ -181,7 +267,17 @@ public static boolean validOneRemoval(String s){int l=0,r=s.length()-1;while(l<r
 **Optimized Java 17 solution:**
 
 ```java
-public static int[] sortedSquares(int[] a){int[] out=new int[a.length];int l=0,r=a.length-1;for(int w=a.length-1;w>=0;w--){long lv=(long)a[l]*a[l],rv=(long)a[r]*a[r];out[w]=(int)Math.max(lv,rv);if(lv>rv)l++;else r--;}return out;}
+public static int[] sortedSquares(int[] a) {
+    int[] out=new int[a.length];
+    int l=0,r=a.length-1;
+    for(int w=a.length-1;w>=0;w--) {
+        long lv=(long)a[l]*a[l],rv=(long)a[r]*a[r];
+        out[w]=(int)Math.max(lv,rv);
+        if(lv>rv)l++;
+        else r--;
+    }
+    return out;
+}
 ```
 
 **Correctness invariant and dry run:** -4²=16, 10²=100 → write 100 at end, then 16.
