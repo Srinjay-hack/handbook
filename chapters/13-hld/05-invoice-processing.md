@@ -12,40 +12,52 @@
 
 **Explicit illustrative sizing — not observed traffic:** 80,000 daily active clients × 40 *writes or primary actions per client per day* = **3,200,000 actions/day**. Mean ingress = 37.0 writes/s; peak multiplier 10× gives **370.4 peak writes/s**. Assumed per-record payload = 524,288 bytes → **1562.50 GiB/day raw ingress**, **4286.58 TB raw over 2555 days** before replication, indexes, protocol overhead, compression, backups and deletion. Illustrative read-to-write ratio 3:1 → **1111.1 peak reads/s** if traffic spikes together. Recalculate all assumptions with interviewer; storage numbers for file/document cases must distinguish objects from metadata and event payloads.
 
-## High-level architecture
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Client[Clients] --> Edge[Edge or WAF and load balancer]
-  Edge --> API[Stateless Spring Boot API replicas]
-  API --> Cache[(Redis or CDN cache)]
-  API --> Store[(Primary database)]
-  Store --> Relay[Transactional outbox relay]
-  Relay --> Kafka[(Kafka or Artemis broker)]
-  Kafka --> Workers[Bounded async worker replicas]
-  Workers --> External[External service or processing]
-  Workers --> Store
-  Store --> Replica[(Read replica / backup)]
+  Uploader --> Signed[Signed upload] --> Blob[(Encrypted object store)]
+  Uploader --> Intake[Spring intake API]
+  Intake --> Verify[Hash and schema validation]
+  Verify --> DB[(Invoice inbox outbox SQL)]
+  DB --> Relay --> Kafka[(Invoice events)]
+  Kafka --> Worker[Country worker pool]
+  Worker --> Adapter[Country gateway adapter] --> Gov[Government API]
+  Worker --> Retry[(Retry and DLQ)]
+  Legacy[Legacy partner] --> Artemis[(Artemis JMS)]
+  Artemis --> Bridge[JMS adapter] --> Intake
+  Gov --> Reconcile[Status lookup] --> DB
 ```
 
 **Responsibility map.** WAF/API + signed upload → Object storage for 5 MB payloads → Spring Boot validation service → PostgreSQL + ACID inbox/outbox → Kafka invoice events → ActiveMQ Artemis large-message adapter → Country gateway worker pool → DLQ + reconciliation UI. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
 
-### Command-to-event sequence
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
   participant C as Client
-  participant G as Gateway
-  participant S as Spring Service
-  participant DB as SQL / KV
-  participant B as Async Broker
-  C->>G: Authenticated command
-  G->>S: Validated request and request ID
-  S->>DB: Local transaction / conditional write
-  DB-->>S: Commit / conflict
-  S-->>C: 2xx / conflict with stable ID
-  S-->>B: Publish via outbox relay
-  B-->>S: Redelivery possible; dedupe on consume
+  participant S as Object store
+  participant I as Intake
+  participant D as Invoice DB
+  participant K as Kafka
+  participant W as Worker
+  participant G as Government
+  C->>S: Upload file with checksum
+  C->>I: Submit immutable file reference
+  I->>S: Verify hash and size
+  I->>D: TX unique key pending outbox
+  I-->>C: 202 pending
+  D-->>K: Relay event
+  K->>W: Replayable invoice event
+  W->>D: Inbox claim
+  W->>G: Submit with provider idempotency ID
+  alt Confirmed
+    G-->>W: Government reference
+    W->>D: Save accepted and audit
+  else Timeout
+    W->>D: Mark UNKNOWN
+    W->>G: Query prior status
+  end
 ```
 
 ### API design, validation and versioning
@@ -55,6 +67,29 @@ sequenceDiagram
 - `POST /v1/invoices/{id}/reconcile → 202 (admin scope)`
 
 Use tenant-scoped identity, stable `Idempotency-Key` on mutating requests, a correlation ID, API versioning, bounded payload sizes, and an explicit 400/401/403/404/409/429/5xx error contract. Return **202 Accepted** only after durable acceptance when processing is asynchronous; a 202 does not mean the downstream task completed.
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  TENANT ||--o{ INVOICE : owns
+  INVOICE ||--o{ SUBMISSION_ATTEMPT : retries
+  INVOICE ||--o{ INVOICE_AUDIT : tracks
+  INVOICE ||--o{ OUTBOX_EVENT : emits
+  INVOICE {
+    string invoice_id PK
+    string document_uri
+    string hash
+    string state
+  }
+  SUBMISSION_ATTEMPT {
+    string attempt_id PK
+    string provider
+    string outcome
+  }
+```
+
+**Interpretation:** The authoritative record and its child records have explicit relationships; enforce unique business keys with the database, not only application checks.
 
 ### Data model and indexing
 
@@ -79,6 +114,26 @@ Accept invoice metadata and outbox atomically with unique tenant+idempotency key
 **Partition / shard key.** Partition Kafka events by invoiceId; isolate countries/providers into bounded worker pools; DB shards by tenantId only when necessary. Use stable routing and a migration plan for re-sharding; inspect hot keys, cross-shard queries, tenant isolation and replication lag before adding shards.
 
 **Cache behavior.** Cache country rules/version and static onboarding JSON; do NOT cache authoritative submission state without version/TTL policy. Track hit rate, staleness budget, negative caching and stampede protection. Cache state is never a replacement for a DB uniqueness invariant.
+
+### Failure handling and state evolution
+
+```mermaid
+stateDiagram-v2
+  [*] --> UPLOADED
+  UPLOADED --> VALIDATED: checksum pass
+  UPLOADED --> REJECTED: invalid
+  VALIDATED --> PENDING: DB commit
+  PENDING --> SUBMITTING: worker claim
+  SUBMITTING --> ACCEPTED: provider confirms
+  SUBMITTING --> RETRY_WAIT: confirmed transient
+  RETRY_WAIT --> SUBMITTING: retry
+  SUBMITTING --> UNKNOWN: ambiguous timeout
+  UNKNOWN --> ACCEPTED: status confirms
+  UNKNOWN --> RECONCILE: unresolved
+  RECONCILE --> REJECTED: confirmed rejection
+```
+
+**Recovery walkthrough:** The file lives in object storage, transaction metadata in SQL, internal delivery in Kafka and optional legacy integration in Artemis. Unknown government outcomes require reconciliation, not blind retry.
 
 ## Availability, fault tolerance and disaster recovery
 
