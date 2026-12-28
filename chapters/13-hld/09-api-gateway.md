@@ -14,42 +14,67 @@
 
 Assume 2,500,000 daily active clients × 80 primary operations/day → **200,000,000 operations/day** or **2314.8 average ops/s**. Model 12× peak → **27777.8 peak writes/operations per second**. Assume payload 900 bytes → **167.64 GiB/day ingress**, **5.40 TB raw for 30-day retention**. If reads outnumber writes by 1:1, provision to model **27777.8 peak reads/s**. These are interview examples, not measured facts. Raw calculations exclude compression, indexes, replication, backups, binary blobs and tiering; revise if logs/objects have different sizes.
 
-## High-level architecture diagram
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Clients[Clients / agents] --> Edge[WAF + Global / L7 load balancer]
-  Edge --> Api[Stateless Spring Boot services]
-  Api --> Cache[(Distributed cache / read model)]
-  Api --> DB[(Authoritative database)]
-  DB --> Relay[Outbox relay / CDC]
-  Relay --> Queue[(Kafka / ActiveMQ or queue)]
-  Queue --> Worker[Bounded worker group]
-  Worker --> External[Downstream adapter / storage]
-  Worker --> DB
-  DB --> Backup[(Replicas, PITR backups)]
+  Users --> DNS[Global DNS] --> WAF[WAF and TLS] --> Gateway[Gateway replicas]
+  Gateway --> JWT[Trusted JWT and JWKS verifier]
+  JWT --> Policy[Route scopes and limits]
+  Policy --> Discovery[Service discovery]
+  Discovery --> Orders[Order service]
+  Discovery --> Invoice[Invoice service]
+  Discovery --> Profile[Profile service]
+  IdP[Identity issuer] --> JWKS[(JWKS cache)] --> JWT
+  PolicyDB[(Versioned route policy)] --> Policy
 ```
 
-**Domain-specific components:** Global DNS/Anycast → WAF + TLS termination → L7 gateway pool → OIDC JWKS cache → Redis limiter → Service discovery → Spring Boot services. The diagram is a conceptual reference, not a recommendation to run every box even for a small MVP.
+**Design walkthrough.** Gateway authentication is separate from domain authorization. Do not trust an arbitrary JWKS URL from the token header; use the configured issuer.
 
-### Core command flow
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
- participant C as Client
- participant A as Spring API
- participant DB as Source of truth
- participant K as Message broker
- participant W as Worker
- C->>A: Authenticated command + idempotency key
- A->>DB: Atomic state/constraint + outbox
- DB-->>A: Commit or conflict
- A-->>C: 2xx/409 with stable resource ID
- DB-->>K: Outbox relay event (may duplicate)
- K->>W: At least once delivery
- W->>DB: Dedup + conditional state transition
- W-->>K: Ack only after durable processing
+  participant C as Client
+  participant G as Gateway
+  participant J as JWKS cache
+  participant Q as Quota
+  participant S as Invoice API
+  C->>G: POST invoice with JWT
+  G->>J: Validate signature issuer audience expiry
+  alt Invalid token
+    G-->>C: 401
+  else Valid token
+    G->>Q: Check tenant and route quota
+    alt Quota denied
+      G-->>C: 429 Retry After
+    else Quota allowed
+      G->>S: Forward scoped token and trace ID
+      S->>S: Authorize invoice tenant
+      S-->>C: 202 or 403
+    end
+  end
 ```
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  SERVICE ||--o{ ROUTE_POLICY : exposes
+  TENANT ||--o{ TENANT_QUOTA : owns
+  ROUTE_POLICY ||--o{ ACCESS_AUDIT : records
+  ROUTE_POLICY {
+    string route_id PK
+    string required_scope
+    int version
+  }
+  TENANT_QUOTA {
+    string tenant_id PK
+    int rate_limit
+  }
+```
+
+**Interpretation:** Model data ownership, keys and version fields before optimizing caches and traffic distribution.
 
 ## APIs and contracts
 
@@ -80,6 +105,23 @@ A local Spring `@Transactional` covers a participating database transaction, **n
 **Partitioning / hotspots.** Route by tenant/shard metadata only after verifying identity; pool edges per region, maintain sticky routing only if backend is stateful by design.
 
 **Caching.** Cache JWKS against trusted issuer with bounded refresh and key-rotation overlap; cache route policies by version. Never cache authorization decisions without tenant/resource scope.
+
+### Failure and recovery diagram
+
+```mermaid
+flowchart TD
+  Request --> Valid{JWT verified?}
+  Valid -->|No| Unauthorized[401]
+  Valid -->|Yes| Scope{Scope allowed?}
+  Scope -->|No| Forbidden[403]
+  Scope -->|Yes| Quota{Tokens left?}
+  Quota -->|No| TooMany[429]
+  Quota -->|Yes| Healthy{Healthy upstream?}
+  Healthy -->|No| Unavailable[503]
+  Healthy -->|Yes| Domain[Forward; downstream checks resource ACL]
+```
+
+**Recovery walkthrough:** Gateway authentication is separate from domain authorization. Do not trust an arbitrary JWKS URL from the token header; use the configured issuer.
 
 ## Availability, disaster recovery and fault tolerance
 
