@@ -3,7 +3,7 @@ import java.util.*;
 /** Eight Java 17 DSA problems. */
 public final class StacksQueuesProblems{
  private StacksQueuesProblems(){}
- private static boolean minStackCheck(){MinStack s=new MinStack();s.push(3);s.push(1);s.push(2);boolean ok=s.min()==1&&s.pop()==2&&s.min()==1;return ok&&s.pop()==1&&s.min()==3;}private static boolean queueCheck(){TwoStackQueue q=new TwoStackQueue();q.offer(1);q.offer(2);q.offer(3);return q.poll()==1&&q.poll()==2&&q.poll()==3&&q.isEmpty();}
+ public static boolean minStackCheck(){MinStack s=new MinStack();s.push(3);s.push(1);s.push(2);boolean ok=s.min()==1&&s.pop()==2&&s.min()==1;return ok&&s.pop()==1&&s.min()==3;}public static boolean queueCheck(){TwoStackQueue q=new TwoStackQueue();q.offer(1);q.offer(2);q.offer(3);return q.poll()==1&&q.poll()==2&&q.poll()==3&&q.isEmpty();}
 // Q327: Valid parentheses
 public static boolean validBrackets(String s){Deque<Character> d=new ArrayDeque<>();for(char c:s.toCharArray()){if(c=='('||c=='['||c=='{')d.push(c);else if(c==')'||c==']'||c=='}'){if(d.isEmpty())return false;char x=d.pop();if(c==')'&&x!='('||c==']'&&x!='['||c=='}'&&x!='{')return false;}else return false;}return d.isEmpty();}
 
