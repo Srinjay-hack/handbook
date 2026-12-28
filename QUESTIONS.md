@@ -1,6 +1,6 @@
 # 10. Granular SDE II Java interview question bank
 
-263 numbered questions and exercises across 12 categories. Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
+278 numbered questions and exercises across 13 categories. Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
 
 ## Core Java: OOP and dispatch (P0)
 
@@ -581,3 +581,38 @@ Candidate reports are anecdotal, role-specific and not official question banks. 
 For Google/Amazon and other generalist SDE II loops, use this bank alongside timed DSA, system design and behavioral preparation; Java framework trivia is not necessarily tested. No public sample can establish coverage of every company.
 
 Technical verification references: [Java 25 API](https://docs.oracle.com/en/java/javase/25/docs/api/), [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se25/html/index.html), [OpenJDK JEP index](https://openjdk.org/jeps/0), [Spring Framework reference](https://docs.spring.io/spring-framework/reference/), [Spring Boot reference](https://docs.spring.io/spring-boot/reference/), [Kafka documentation](https://kafka.apache.org/documentation/).
+
+
+## High-Level Design (HLD) systems and architecture (P0/P1)
+
+Original questions Q001–Q263 are supplemented by 15 HLD deep dives. Follow the [Chapter 13 capacity and architecture guide](chapters/13-hld/README.md). Mark as complete only after defending sizing assumptions, trade-offs, data invariants and failure recovery.
+
+- [ ] Q264. Design URL Shortener: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/01-url-shortener.md)
+
+- [ ] Q265. Design Distributed API Rate Limiter: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/02-distributed-rate-limiter.md)
+
+- [ ] Q266. Design Notification Platform (Email / SMS / Push): derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/03-notification-platform.md)
+
+- [ ] Q267. Design B2B Order Management: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/04-order-management.md)
+
+- [ ] Q268. Design Large-Scale Invoice Processing and Government API Integration: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/05-invoice-processing.md)
+
+- [ ] Q269. Design Payment Platform and Ledger: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/06-payment-platform.md)
+
+- [ ] Q270. Design High-Concurrency Ticket Booking: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/07-ticket-booking.md)
+
+- [ ] Q271. Design Distributed File Upload and Document Processing: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/08-distributed-file-upload.md)
+
+- [ ] Q272. Design API Gateway and Authentication Edge: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/09-api-gateway.md)
+
+- [ ] Q273. Design Distributed Cache (Redis-like): derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/10-distributed-cache.md)
+
+- [ ] Q274. Design Real-Time Chat and Presence: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/11-realtime-chat.md)
+
+- [ ] Q275. Design Centralized Logging and Observability: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/12-logging-observability.md)
+
+- [ ] Q276. Design E-Commerce Marketplace: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/13-ecommerce-marketplace.md)
+
+- [ ] Q277. Design Distributed Job Scheduler: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/14-distributed-job-scheduler.md)
+
+- [ ] Q278. Design Kafka-like Distributed Messaging Broker: derive functional/nonfunctional requirements, traffic/storage estimates, architecture, APIs, data model, consistency, scaling, resilience and security. [Full design](chapters/13-hld/15-kafka-like-broker.md)
