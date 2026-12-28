@@ -38,11 +38,27 @@ def rewrite_markdown(content: str, relative_file: Path) -> str:
         return match.group(1) + target + (separator + fragment if separator else "") + match.group(3)
     return LINK.sub(replace, content)
 
+# The original chapters were authored with GitHub-specific TOC fragments.
+# MkDocs uses a different heading slug algorithm, so preserve the authored
+# fragment IDs explicitly in generated docs (without modifying GitHub text).
+TOC_QUESTION = re.compile(r"\[[^\]\n]*?\bQ0*(\d{1,3})\b[^\]\n]*\]\(#([a-z0-9-]+)\)")
+QUESTION_HEADING = re.compile(r"(?m)^(#{2,3}\s+Q0*(\d{1,3})\.[^\n]*?)(?:\s+\{#[^}]+\})?$")
+
+def preserve_question_anchors(content: str) -> str:
+    anchors = {}
+    for match in TOC_QUESTION.finditer(content):
+        anchors.setdefault(int(match.group(1)), match.group(2))
+
+    def tag_heading(match: re.Match) -> str:
+        anchor = anchors.get(int(match.group(2)))
+        return match.group(1) + (" {#" + anchor + "}" if anchor else "")
+    return QUESTION_HEADING.sub(tag_heading, content)
+
 def copy_doc(source: Path, destination: Path, virtual_path: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     if source.suffix.lower() == ".md":
         destination.write_text(
-            rewrite_markdown(source.read_text(encoding="utf-8"), virtual_path),
+            preserve_question_anchors(rewrite_markdown(source.read_text(encoding="utf-8"), virtual_path)),
             encoding="utf-8",
         )
     else:
