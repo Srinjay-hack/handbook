@@ -3,7 +3,7 @@ import java.util.*;
 /** Eight Java 17 DSA problems. */
 public final class LinkedListsProblems{
  private LinkedListsProblems(){}
- public static final class Node {public int val;public Node next;public Node(int val){this.val=val;}}public static Node list(int...a){Node d=new Node(0),t=d;for(int x:a){t.next=new Node(x);t=t.next;}return d.next;}public static int[] toArray(Node a){List<Integer> v=new ArrayList<>();for(Node p=a;p!=null;p=p.next)v.add(p.val);return v.stream().mapToInt(Integer::intValue).toArray();}private static boolean cycleCheck(){Node a=list(1,2,3);a.next.next.next=a.next;return hasCycle(a);}private static boolean intersectionCheck(){Node shared=list(8,9);Node a=list(1,2),b=list(5);a.next.next=shared;b.next=shared;return intersection(a,b)==shared;}
+ public static final class Node {public int val;public Node next;public Node(int val){this.val=val;}}public static Node list(int...a){Node d=new Node(0),t=d;for(int x:a){t.next=new Node(x);t=t.next;}return d.next;}public static int[] toArray(Node a){List<Integer> v=new ArrayList<>();for(Node p=a;p!=null;p=p.next)v.add(p.val);return v.stream().mapToInt(Integer::intValue).toArray();}public static boolean cycleCheck(){Node a=list(1,2,3);a.next.next.next=a.next;return hasCycle(a);}public static boolean intersectionCheck(){Node shared=list(8,9);Node a=list(1,2),b=list(5);a.next.next=shared;b.next=shared;return intersection(a,b)==shared;}
 // Q335: Reverse singly linked list
 public static Node reverse(Node head){Node prev=null;while(head!=null){Node next=head.next;head.next=prev;prev=head;head=next;}return prev;}
 
