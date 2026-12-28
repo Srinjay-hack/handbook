@@ -1321,3 +1321,8 @@ Client
 - [Reactor backpressure reference](https://projectreactor.io/docs/core/release/reference/)
 
 **Progress policy:** these are 29 *authored answers*, not 29 mastered skills. Mark Q159–Q187 complete in [QUESTIONS.md](../QUESTIONS.md) only after you can explain internals, build the focused scenario, predict failures and defend trade-offs.
+
+
+## Continue with advanced Spring Boot internals
+
+[Chapter 16 — Spring Boot Deep Dive](16-spring-boot-deep-dive/README.md) adds 48 interview answers about bean lifecycle, configuration, annotations, Spring MVC, transaction proxies, JPA concurrency, AOP, WebFlux, Spring Security, Testcontainers, metrics and production debugging. [Executable Boot lab](../examples/ch16-spring-boot-deep-dive/README.md) includes slice and full-context tests. Chapter 08 remains the foundations track rather than duplicating the later material.
