@@ -14,42 +14,72 @@
 
 Assume 200,000 daily active clients × 1000 primary operations/day → **200,000,000 operations/day** or **2314.8 average ops/s**. Model 8× peak → **18518.5 peak writes/operations per second**. Assume payload 850 bytes → **158.32 GiB/day ingress**, **1.19 TB raw for 7-day retention**. If reads outnumber writes by 2:1, provision to model **37037.0 peak reads/s**. These are interview examples, not measured facts. Raw calculations exclude compression, indexes, replication, backups, binary blobs and tiering; revise if logs/objects have different sizes.
 
-## High-level architecture diagram
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Clients[Clients / agents] --> Edge[WAF + Global / L7 load balancer]
-  Edge --> Api[Stateless Spring Boot services]
-  Api --> Cache[(Distributed cache / read model)]
-  Api --> DB[(Authoritative database)]
-  DB --> Relay[Outbox relay / CDC]
-  Relay --> Queue[(Kafka / ActiveMQ or queue)]
-  Queue --> Worker[Bounded worker group]
-  Worker --> External[Downstream adapter / storage]
-  Worker --> DB
-  DB --> Backup[(Replicas, PITR backups)]
+  Producer --> Metadata[Metadata / controller quorum]
+  Producer --> Leader[Partition P0 leader broker A]
+  Leader --> Segment[(Append-only log segments)]
+  Leader --> FollowerB[(ISR follower broker B)]
+  Leader --> FollowerC[(ISR follower broker C)]
+  Controller[Controller quorum] --> Leader
+  Controller --> Metadata
+  Consumer1[Consumer group member 1] --> Leader
+  Consumer2[Consumer group member 2] --> Other[Partition P1 leader broker C]
+  Group[Group coordinator and offset store] --> Consumer1
+  Group --> Consumer2
+  Segment --> Tiered[(Tiered segment storage)]
 ```
 
-**Domain-specific components:** Producer clients → Broker partition leaders → Follower replicas → Controller quorum / metadata service → Consumer group coordinator → Offset commit store → Tiered log segment storage. The diagram is a conceptual reference, not a recommendation to run every box even for a small MVP.
+**Design walkthrough.** This is a broker partition/replica/control-plane design, not a Spring application with a SQL outbox. Distinguish acknowledged leader append, ISR replication and group offset commit; offsets may replay after a consumer crash.
 
-### Core command flow
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
- participant C as Client
- participant A as Spring API
- participant DB as Source of truth
- participant K as Message broker
- participant W as Worker
- C->>A: Authenticated command + idempotency key
- A->>DB: Atomic state/constraint + outbox
- DB-->>A: Commit or conflict
- A-->>C: 2xx/409 with stable resource ID
- DB-->>K: Outbox relay event (may duplicate)
- K->>W: At least once delivery
- W->>DB: Dedup + conditional state transition
- W-->>K: Ack only after durable processing
+  participant P as Idempotent producer
+  participant L as Partition leader
+  participant F as In sync replicas
+  participant C as Consumer
+  participant O as Offset coordinator
+  P->>L: Append keyed record sequence 9
+  L->>L: Assign offset 430
+  L->>F: Replicate log record
+  F-->>L: ISR acknowledgement
+  L-->>P: Ack offset 430 per acks policy
+  C->>L: Fetch starting offset 430
+  L-->>C: Record batch
+  C->>C: Process and commit durable effect
+  C->>O: Commit next offset 431
+  Note over C,O: Crash before offset commit causes replay
 ```
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  TOPIC ||--|{ PARTITION : splits_into
+  PARTITION ||--|{ LOG_SEGMENT : stores
+  PARTITION ||--o{ REPLICA_ASSIGNMENT : replicates_to
+  CONSUMER_GROUP ||--o{ GROUP_OFFSET : checkpoints
+  PARTITION ||--o{ GROUP_OFFSET : tracked_by
+  PARTITION {
+    string topic_id FK
+    int partition_id PK
+    int leader_epoch
+  }
+  LOG_SEGMENT {
+    int base_offset PK
+    string checksum
+  }
+  GROUP_OFFSET {
+    string group_id FK
+    int next_offset
+  }
+```
+
+**Interpretation:** These are the actual domain records, ownership relationships and consistency keys; compare them with the schema below.
 
 ## APIs and contracts
 
@@ -82,6 +112,24 @@ A local Spring `@Transactional` covers a participating database transaction, **n
 **Partitioning / hotspots.** Key-to-partition hash, partition assigned to leader/replica set; reassignment balances broker disk and network; changing partition count may move same key.
 
 **Caching.** OS page cache accelerates sequential read; consumer fetch batches; no arbitrary cache replaces durable log.
+
+### Failure handling and state evolution
+
+```mermaid
+flowchart TD
+  Leader[Broker A leader epoch 12] --> Die{Leader fails?}
+  Die -->|No| Continue[Append and replicate]
+  Die -->|Yes| ISR{Eligible ISR follower?}
+  ISR -->|Yes| Promote[Elect B leader epoch 13]
+  Promote --> Fence[Fence stale producer and old leader]
+  Fence --> Retry[Producer retry with sequence]
+  Retry --> Dedup[Discard duplicate sequence]
+  Dedup --> Ack[ACK only after configured replication]
+  ISR -->|No| Unavailable[Partition unavailable under safe election]
+  Unavailable --> Recover[Wait for replica recovery]
+```
+
+**Recovery walkthrough:** This is a broker partition/replica/control-plane design, not a Spring application with a SQL outbox. Distinguish acknowledged leader append, ISR replication and group offset commit; offsets may replay after a consumer crash.
 
 ## Availability, disaster recovery and fault tolerance
 
