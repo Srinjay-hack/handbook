@@ -29,7 +29,7 @@ flowchart LR
   Router --> Attempts[(Attempt status)]
 ```
 
-**Responsibility map.** API gateway → Notification command service → PostgreSQL + outbox → Kafka priority topics → Channel worker pools → Email/SMS/Push adapters → DLQ + metrics. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
+**Architecture walkthrough:** Accept notification intent in SQL, then route it through priority topics into separately bounded email, SMS and push adapters. Retries and DLQ are a delivery subsystem with a defined attempt budget, not part of the HTTP request latency.
 
 ### Detailed end-to-end request sequence
 
