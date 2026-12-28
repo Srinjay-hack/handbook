@@ -12,6 +12,6 @@ public final class FactoryMethodPattern {
   @Override protected Formatter createFormatter(){return ref->"{\"reference\":\""+ref.replace("\\","\\\\").replace("\"","\\\"")+"\"}";}
  }
  public static final class CsvExporter extends Exporter {
-  @Override protected Formatter createFormatter(){return ref->"\""+ref.replace("\"","")+"\"";}
+  @Override protected Formatter createFormatter(){return ref->"\""+ref.replace("\"","\"\"")+"\"";}
  }
 }
