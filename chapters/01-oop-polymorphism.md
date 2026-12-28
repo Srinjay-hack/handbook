@@ -1,34 +1,10 @@
-# Chapter 1 — OOP and runtime polymorphism
+# Chapter 1 — Java OOP and Runtime Polymorphism
 
-Status: 15 of 263 questions answered in this first installment. The remaining 248 are indexed in the original roadmap and are not yet answered. Examples are illustrative snippets, not a compiled project. Study each answer, predict the code behavior, and then explain it without notes.
+**Chapter progress:** Q001–Q015 (15/15 authored). The complete [Java SDE II handbook](../README.md) now contains **278 authored prompts across 13 chapters**: the original 263 Java/LLD questions plus 15 HLD designs. This is an educational reference; chapter snippets are illustrative and may need separate compilation or dependencies.
 
-[Original question bank and roadmap](https://chatgpt.com/space/page_00cb7ed983788191a58706f26ff7e1d0)
+[All 278 questions](../QUESTIONS.md) · [8-week study roadmap](../ROADMAP.md) · [Next chapter: Core Java](02-core-java-object-model-strings-exceptions-generics.md) · [HLD design track](13-hld/README.md)
 
-## Planned chapters
-
-- [x] Q001–Q015: OOP and dispatch
-
-- [ ] Q016–Q035: Object model, strings, exceptions and generics
-
-- [ ] Q036–Q059: Collections
-
-- [ ] Q060–Q079: Functional programming
-
-- [ ] Q080–Q114: Concurrency
-
-- [ ] Q115–Q134: JVM and GC
-
-- [ ] Q135–Q158: Modern Java
-
-- [ ] Q159–Q187: Spring
-
-- [ ] Q188–Q208: Transactions and SQL
-
-- [ ] Q209–Q228: Messaging and security
-
-- [ ] Q229–Q248: Coding drills
-
-- [ ] Q249–Q263: LLD
+**Interview focus:** Predict exact Java dispatch and compilation behavior, explain receiver versus declared reference types, and test overrides and overloads with both valid and deliberately invalid examples.
 
 ## Q001. How does JVM dynamic dispatch select an implementation?
 
