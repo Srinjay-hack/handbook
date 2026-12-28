@@ -2,7 +2,7 @@
 
 **Q279–Q398 · 15 algorithm families · Java 17 · 120 problem-specific JUnit tests**
 
-[Handbook home](../../README.md) · [Complete 398-question index](../../QUESTIONS.md) · [Runnable Java/Maven DSA lab](../../examples/ch14-dsa/README.md) · [Study roadmap](../../ROADMAP.md)
+[Handbook home](../../README.md) · [Complete 438-question index](../../QUESTIONS.md) · [Runnable Java/Maven DSA lab](../../examples/ch14-dsa/README.md) · [Study roadmap](../../ROADMAP.md)
 
 ## How to use this chapter
 
