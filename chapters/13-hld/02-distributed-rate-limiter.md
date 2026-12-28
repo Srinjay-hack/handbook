@@ -28,7 +28,7 @@ flowchart LR
   PolicyDB --> Policy
 ```
 
-**Responsibility map.** Edge/WAF → Spring Cloud Gateway filter → Local policy cache → Redis atomic Lua bucket → Configuration DB → Metrics/alerting. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
+**Architecture walkthrough:** Token decisions belong to a Redis atomic script (or other strongly coordinated limiter), not a database outbox. A cached quota policy is different from the live bucket balance; a shared store is required for exact cluster-wide admission.
 
 ### Detailed end-to-end request sequence
 
