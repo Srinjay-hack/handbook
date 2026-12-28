@@ -238,3 +238,10 @@ For every mock, derive traffic assumptions, read/write RPS, storage, SLO/RPO/RTO
 Keep the original eight-week Java backend curriculum, but dedicate the bulk of live-coding time to **two new DSA problems on weekdays and a timed mixed set on weekends**. Suggested topic progression: Weeks 1–2 Arrays/Strings/Hashing/Sliding Window/Two Pointers/Binary Search; Weeks 3–4 Stacks/Queues/Linked Lists/Trees/Heaps; Weeks 5–6 Tries/Graphs/DP; Weeks 7–8 Greedy/Backtracking/Bit Manipulation and mocks. Record failures and redo missed problems without looking at solutions. Read Chapter 14's baseline and optimized explanations, then rewrite from a blank file and run edge-case tests.
 
 **Counting:** 278 original Java/LLD/HLD prompts plus 120 newly authored DSA coding problems = **398 interview prompts across 14 chapters**. The 120 listed code methods and JUnit tests are educational references. Their presence is not proof of passing tests until CI completes.
+
+
+## Chapter 15 — Java Design Patterns and SOLID (P0/P1)
+
+[**17 patterns / 40 interview Q&A**](chapters/15-design-patterns/README.md) · [Runnable Java 17/JUnit patterns lab](examples/ch15-design-patterns/README.md)
+
+**Study sequence:** Week 1–2: Singleton, Factory Method, Builder, Strategy; Week 3–4: Adapter, Proxy, Decorator, Abstract Factory; Week 5–6: Chain of Responsibility, State, Observer, Command; Week 7–8: Template Method, Facade, Composite, Prototype, Iterator, and mock LLD rounds. For each answer draw the UML diagram, explain when *not* to use the pattern, and connect it to an invoice/order/payment scenario. Add Java tests for invalid inputs and concurrency. This expands the handbook from 398 to **438 authored interview prompts across 15 chapters**. The examples model local Java behavior; broker, database and external API guarantees need separate integration testing.
