@@ -2,7 +2,7 @@
 
 **15 new HLD interview problems · Q264–Q278 · Java/Spring Boot, Kafka, ActiveMQ, distributed data and production reliability**
 
-[Return to handbook](../../README.md) · [All 278 interview prompts](../../QUESTIONS.md) · [LLD Chapter 12](../12-low-level-system-design.md) · [SOLID Order/Invoice Spring Boot project](../../examples/ch13-hld-order-invoice/README.md)
+[Return to handbook](../../README.md) · [All 438 interview prompts](../../QUESTIONS.md) · [LLD Chapter 12](../12-low-level-system-design.md) · [SOLID Order/Invoice Spring Boot project](../../examples/ch13-hld-order-invoice/README.md)
 
 > **Chapter status:** All 15 HLD case studies are authored. Figures are **explicit interview assumptions**, not real traffic/capacity measurements. Mermaid diagrams and code boundaries are conceptual until implemented and load-tested. The Spring Boot sample implements a small local SQL transaction and does **not** claim a deployed Kafka/Artemis/outbox relay or cross-system ACID transaction. The 263-question original core handbook is unchanged in numbering; these 15 extend it as **Q264–Q278**.
 
@@ -132,4 +132,4 @@ Run `mvn -f examples/ch13-hld-order-invoice/pom.xml verify`. The tests exercise 
 - [ActiveMQ Artemis documentation](https://activemq.apache.org/components/artemis/documentation/latest/)
 - [AWS Well-Architected — Reliability](https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html)
 
-**Progress:** **278/278 authored prompts** = original 263 Java/LLD + 15 new HLD case studies, organized across 13 chapters. Authored content is distinct from fully compiled Markdown snippets, passing CI across all versions, or real distributed integration tests.
+**Chapter 13 progress:** All 15 HLD case studies are authored (Q264–Q278). The full handbook now contains 438 questions across 15 chapters, including DSA and design patterns. Authored content is distinct from fully compiled Markdown snippets, passing CI across all versions, or real distributed integration tests.
