@@ -2,7 +2,7 @@
 
 **438 Java, DSA and system design interview questions with detailed answers, architecture diagrams and practical labs** for software engineers with **3–5 years of experience** preparing for **SDE 2 / SDE II, Java backend developer, and senior software engineer interviews**.
 
-Covering **Core Java 8–25, OOP, Java Collections, Streams, multithreading, JVM and garbage collection, Spring Boot, Spring transactions, Hibernate/JPA, SQL, Kafka, ActiveMQ, microservices, low-level design (LLD), high-level system design (HLD), and **Java design patterns with SOLID**.
+Covering **Core Java 8–25, OOP, Collections, Streams, multithreading, JVM/GC, Spring Boot, Spring transactions, Hibernate/JPA, SQL, Kafka, ActiveMQ, microservices, low-level design (LLD), high-level design (HLD), and Java design patterns with SOLID**.
 
 [**Explore all 438 interview questions**](QUESTIONS.md) · [**Follow the 8-week preparation roadmap**](ROADMAP.md) · [**Browse detailed chapters**](#java-interview-topics-and-chapters) · [**Run Java projects and JUnit tests**](#hands-on-java-spring-boot-projects) · [**View CI results**](https://github.com/Srinjay-hack/handbook/actions/workflows/maven-ci.yml)
 
