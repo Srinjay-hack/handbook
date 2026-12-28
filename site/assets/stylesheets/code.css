@@ -1,0 +1,10 @@
+/* Keep long code statements readable on desktop and mobile.
+   Syntax highlighting and preserved indentation still work. */
+.md-typeset pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.md-typeset pre {
+  max-width: 100%;
+}
