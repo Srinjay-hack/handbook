@@ -14,42 +14,73 @@
 
 Assume 3,000,000 daily active clients × 60 primary operations/day → **180,000,000 operations/day** or **2083.3 average ops/s**. Model 15× peak → **31250.0 peak writes/operations per second**. Assume payload 1,200 bytes → **201.17 GiB/day ingress**, **78.84 TB raw for 365-day retention**. If reads outnumber writes by 3:1, provision to model **93750.0 peak reads/s**. These are interview examples, not measured facts. Raw calculations exclude compression, indexes, replication, backups, binary blobs and tiering; revise if logs/objects have different sizes.
 
-## High-level architecture diagram
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Clients[Clients / agents] --> Edge[WAF + Global / L7 load balancer]
-  Edge --> Api[Stateless Spring Boot services]
-  Api --> Cache[(Distributed cache / read model)]
-  Api --> DB[(Authoritative database)]
-  DB --> Relay[Outbox relay / CDC]
-  Relay --> Queue[(Kafka / ActiveMQ or queue)]
-  Queue --> Worker[Bounded worker group]
-  Worker --> External[Downstream adapter / storage]
-  Worker --> DB
-  DB --> Backup[(Replicas, PITR backups)]
+  Mobile[Mobile and web clients] --> WS[WebSocket gateways]
+  WS --> Auth[Conversation membership check]
+  Auth --> Conv[Conversation service]
+  Conv --> Store[(Partitioned message store by conversationId)]
+  Store --> Kafka[(Conversation event stream)]
+  Kafka --> Fanout[Online fanout workers]
+  Fanout --> WS
+  Fanout --> Push[Offline push adapter]
+  Heartbeat[Client heartbeats] --> Presence[(Redis presence TTL)]
+  WS --> Presence
+  Store --> Cursors[(Read and ACK cursors)]
 ```
 
-**Domain-specific components:** Auth/WS load balancer → WebSocket gateway nodes → Conversation command service → Partitioned message store → Kafka conversation events → Presence Redis TTL → Push adapter. The diagram is a conceptual reference, not a recommendation to run every box even for a small MVP.
+**Design walkthrough.** The WebSocket layer owns connections, but the conversation partition owns message ordering. Offline replay is based on durable per-device or per-user cursors, not whether the sender happened to see an ACK.
 
-### Core command flow
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
- participant C as Client
- participant A as Spring API
- participant DB as Source of truth
- participant K as Message broker
- participant W as Worker
- C->>A: Authenticated command + idempotency key
- A->>DB: Atomic state/constraint + outbox
- DB-->>A: Commit or conflict
- A-->>C: 2xx/409 with stable resource ID
- DB-->>K: Outbox relay event (may duplicate)
- K->>W: At least once delivery
- W->>DB: Dedup + conditional state transition
- W-->>K: Ack only after durable processing
+  participant A as Sender device
+  participant W as WS gateway
+  participant M as Message service
+  participant D as Message store
+  participant K as Conversation events
+  participant B as Recipient device
+  A->>W: SEND conversation C clientMsgId X
+  W->>M: Authenticated conversation command
+  M->>M: Validate membership
+  M->>D: Dedupe clientMsgId and allocate seq 42
+  D-->>M: Durable message seq 42
+  M-->>A: ACK seq 42
+  D-->>K: Publish message event
+  K-->>B: Fanout event seq 42
+  B->>W: ACK lastReadSeq 42
+  W->>D: Update delivery cursor
+  Note over B,D: On reconnect fetch seq after last cursor
 ```
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  USER ||--o{ MEMBERSHIP : joins
+  CONVERSATION ||--o{ MEMBERSHIP : has
+  CONVERSATION ||--|{ MESSAGE : orders
+  USER ||--o{ READ_CURSOR : owns
+  CONVERSATION ||--o{ READ_CURSOR : tracked_by
+  CONVERSATION {
+    string conversation_id PK
+  }
+  MESSAGE {
+    string conversation_id FK
+    int sequence_no PK
+    string client_message_id
+  }
+  READ_CURSOR {
+    string user_id FK
+    string conversation_id FK
+    int last_read_seq
+  }
+```
+
+**Interpretation:** These are the actual domain records, ownership relationships and consistency keys; compare them with the schema below.
 
 ## APIs and contracts
 
@@ -82,6 +113,25 @@ A local Spring `@Transactional` covers a participating database transaction, **n
 **Partitioning / hotspots.** Partition by conversationId to preserve per-chat order; celebrity group hot keys require fanout optimization and bounded sender rate.
 
 **Caching.** Presence via expiring Redis heartbeat and user lastSeen; recent chat messages cached with version/seq; presence can be stale.
+
+### Failure handling and state evolution
+
+```mermaid
+flowchart TD
+  Send[Client SEND] --> Persist{Message durably saved?}
+  Persist -->|No| Retry[Client retry same message ID]
+  Retry --> Send
+  Persist -->|Yes| Ack[ACK durable sequence]
+  Ack --> Online{Recipient online?}
+  Online -->|Yes| WS[WebSocket fanout; dedupe]
+  Online -->|No| Push[Store cursor; optional push]
+  WS --> Reconnect{Connection dropped?}
+  Reconnect -->|Yes| Replay[Fetch seq greater than cursor]
+  Reconnect -->|No| Read[Persist last read seq]
+  Replay --> Read
+```
+
+**Recovery walkthrough:** The WebSocket layer owns connections, but the conversation partition owns message ordering. Offline replay is based on durable per-device or per-user cursors, not whether the sender happened to see an ACK.
 
 ## Availability, disaster recovery and fault tolerance
 
