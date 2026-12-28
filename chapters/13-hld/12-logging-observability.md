@@ -14,42 +14,72 @@
 
 Assume 150,000 daily active clients × 10000 primary operations/day → **1,500,000,000 operations/day** or **17361.1 average ops/s**. Model 20× peak → **347222.2 peak writes/operations per second**. Assume payload 700 bytes → **977.89 GiB/day ingress**, **31.50 TB raw for 30-day retention**. If reads outnumber writes by 0.05:1, provision to model **17361.1 peak reads/s**. These are interview examples, not measured facts. Raw calculations exclude compression, indexes, replication, backups, binary blobs and tiering; revise if logs/objects have different sizes.
 
-## High-level architecture diagram
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Clients[Clients / agents] --> Edge[WAF + Global / L7 load balancer]
-  Edge --> Api[Stateless Spring Boot services]
-  Api --> Cache[(Distributed cache / read model)]
-  Api --> DB[(Authoritative database)]
-  DB --> Relay[Outbox relay / CDC]
-  Relay --> Queue[(Kafka / ActiveMQ or queue)]
-  Queue --> Worker[Bounded worker group]
-  Worker --> External[Downstream adapter / storage]
-  Worker --> DB
-  DB --> Backup[(Replicas, PITR backups)]
+  Apps[Spring Boot and other services] --> Agent[OpenTelemetry agents]
+  Agent --> Collect[Regional collectors]
+  Collect --> Ingest[Ingest gateway with quotas]
+  Ingest --> Kafka[(Buffered log partitions)]
+  Kafka --> Redact[PII redaction and parsing]
+  Redact --> Hot[(Search index hot tier)]
+  Redact --> Cold[(Object storage cold archive)]
+  Users[Oncall engineers] --> Query[Query API]
+  Query --> Hot
+  Query --> Cold
+  Hot --> Alerts[Alert evaluation]
+  Alerts --> Pager[Incident management]
 ```
 
-**Domain-specific components:** OpenTelemetry collector/agent → Regional ingest gateway → Kafka buffered topics → Parser/redaction workers → Time-partitioned search index → Object storage cold tier → Query API + alert engine. The diagram is a conceptual reference, not a recommendation to run every box even for a small MVP.
+**Design walkthrough.** Log ingestion and log querying have different availability requirements. Search outages should not stop the application, while redaction must happen before data becomes broadly queryable.
 
-### Core command flow
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
- participant C as Client
- participant A as Spring API
- participant DB as Source of truth
- participant K as Message broker
- participant W as Worker
- C->>A: Authenticated command + idempotency key
- A->>DB: Atomic state/constraint + outbox
- DB-->>A: Commit or conflict
- A-->>C: 2xx/409 with stable resource ID
- DB-->>K: Outbox relay event (may duplicate)
- K->>W: At least once delivery
- W->>DB: Dedup + conditional state transition
- W-->>K: Ack only after durable processing
+  participant A as App agent
+  participant I as Ingest service
+  participant K as Kafka log buffer
+  participant R as Redaction workers
+  participant S as Search index
+  participant Q as On-call query UI
+  A->>I: Batch JSON logs with trace IDs
+  I->>I: Tenant quotas and schema validation
+  I->>K: Persist batch before success ACK
+  I-->>A: 202 batch accepted
+  K->>R: Consume partition
+  R->>R: Redact secrets and normalize fields
+  R->>S: Index searchable fields by time
+  Q->>S: Search traceId and time range
+  S-->>Q: Paginated correlated events
 ```
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  TENANT ||--o{ LOG_EVENT : produces
+  LOG_EVENT }o--|| INDEX_SEGMENT : indexed_in
+  TENANT ||--o{ RETENTION_POLICY : defines
+  LOG_EVENT {
+    string event_id PK
+    string trace_id
+    datetime timestamp
+    string object_uri
+  }
+  INDEX_SEGMENT {
+    string segment_id PK
+    string service
+    datetime bucket_start
+  }
+  RETENTION_POLICY {
+    string tenant_id FK
+    int retention_days
+  }
+```
+
+**Interpretation:** These are the actual domain records, ownership relationships and consistency keys; compare them with the schema below.
 
 ## APIs and contracts
 
@@ -80,6 +110,24 @@ A local Spring `@Transactional` covers a participating database transaction, **n
 **Partitioning / hotspots.** Partition by tenant+time/service in storage and tenant/topic in broker; query fanout bounded by time range and tenant.
 
 **Caching.** Cache dashboard aggregates and query plans; sensitive raw logs should have restricted short cache TTL.
+
+### Failure handling and state evolution
+
+```mermaid
+flowchart TD
+  Ingest[Ingestion incoming] --> Buffer{Kafka has capacity?}
+  Buffer -->|Yes| Store[Durable buffer]
+  Buffer -->|No| Priority{Critical severity?}
+  Priority -->|Yes| Spill[Durable local spool or backpressure]
+  Priority -->|No| Sample[Drop DEBUG with metered counter]
+  Store --> Index{Search backend healthy?}
+  Index -->|Yes| IndexNow[Index and ACK offset]
+  Index -->|No| Retain[Pause index consumers within retention]
+  Retain --> Index
+  Spill --> Buffer
+```
+
+**Recovery walkthrough:** Log ingestion and log querying have different availability requirements. Search outages should not stop the application, while redaction must happen before data becomes broadly queryable.
 
 ## Availability, disaster recovery and fault tolerance
 
