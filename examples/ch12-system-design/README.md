@@ -1,6 +1,6 @@
 # Chapter 12 — Low-Level Design & System Design lab
 
-**Java 17 · Maven · JUnit 5** companion to [Chapter 12](../../chapters/12-low-level-system-design.md). Fourteen local reference designs and a reusable invariant checklist are implemented in [DesignLab.java](src/main/java/dev/handbook/design/DesignLab.java), with 15 focused JUnit test methods.
+**Java 17 · Maven · JUnit 5** companion to [Chapter 12](../../chapters/12-low-level-system-design.md). Fourteen local reference designs live in independent **topic packages** (`payment/`, `parking/`, `workflow/`, `snapshot/`, `scheduler/`, `quota/`, `booking/`, `inventory/`, `notification/`, `music/`, `pubsub/`, `invoice/`, `ratelimit/`, `cache/`). They are covered by **15 separate Q-numbered JUnit test classes** under `src/test/java/dev/handbook/design/`.
 
 ```bash
 cd examples/ch12-system-design
