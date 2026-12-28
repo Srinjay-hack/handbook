@@ -35,6 +35,7 @@ jobs:
           - ch11-java-coding
           - ch12-system-design
           - ch13-hld-order-invoice
+          - ch14-dsa
     defaults:
       run:
         shell: bash
