@@ -1,6 +1,9 @@
 package dev.handbook.jpa;
 
 import jakarta.persistence.EntityManager;
+import dev.handbook.jpa.entity.*;
+import dev.handbook.jpa.repository.*;
+import dev.handbook.jpa.service.InvoiceWriter;
 import jakarta.persistence.OptimisticLockException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
