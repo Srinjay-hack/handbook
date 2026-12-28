@@ -73,6 +73,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Configure GitHub Pages site
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Publish docs to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
