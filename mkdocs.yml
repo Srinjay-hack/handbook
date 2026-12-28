@@ -1,0 +1,95 @@
+site_name: Java SDE II Interview Handbook
+site_description: 278 Java, Spring Boot, Kafka, LLD and HLD interview questions with 60 diagrams and practical projects.
+site_url: https://srinjay-hack.github.io/handbook/
+repo_url: https://github.com/Srinjay-hack/handbook
+repo_name: Srinjay-hack/handbook
+edit_uri: edit/main/
+docs_dir: .site-docs
+site_dir: .site-out
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+    - toc.follow
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: deep purple
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+nav:
+  - Home: index.md
+  - All 278 Questions: QUESTIONS.md
+  - 8-Week Roadmap: ROADMAP.md
+  - Java & Backend:
+      - "01 · OOP and Polymorphism": chapters/01-oop-polymorphism.md
+      - "02 · Core Java and Strings": chapters/02-core-java-object-model-strings-exceptions-generics.md
+      - "03 · Java Collections": chapters/03-java-collections-internals.md
+      - "04 · Streams and Lambdas": chapters/04-java-functional-programming-streams.md
+      - "05 · Concurrency and JMM": chapters/05-java-concurrency-memory-model.md
+      - "06 · JVM, GC and Performance": chapters/06-jvm-gc-performance.md
+      - "07 · Modern Java 9–25": chapters/07-modern-java-9-to-25.md
+      - "08 · Spring Core and Boot": chapters/08-spring-core-spring-boot.md
+      - "09 · Transactions, JPA and SQL": chapters/09-transactions-jpa-sql.md
+      - "10 · Kafka, ActiveMQ, Security": chapters/10-messaging-distributed-security.md
+      - "11 · Coding and Output Drills": chapters/11-java-coding-output-drills.md
+      - "12 · Low-Level Design": chapters/12-low-level-system-design.md
+  - HLD · 15 System Designs:
+      - Start Here · Diagram Guide: chapters/13-hld/README.md
+      - "01 · URL Shortener": chapters/13-hld/01-url-shortener.md
+      - "02 · Rate Limiter": chapters/13-hld/02-distributed-rate-limiter.md
+      - "03 · Notification Platform": chapters/13-hld/03-notification-platform.md
+      - "04 · B2B Order Management": chapters/13-hld/04-order-management.md
+      - "05 · Invoice Processing": chapters/13-hld/05-invoice-processing.md
+      - "06 · Payment Platform": chapters/13-hld/06-payment-platform.md
+      - "07 · Ticket Booking": chapters/13-hld/07-ticket-booking.md
+      - "08 · Distributed File Upload": chapters/13-hld/08-distributed-file-upload.md
+      - "09 · API Gateway": chapters/13-hld/09-api-gateway.md
+      - "10 · Distributed Cache": chapters/13-hld/10-distributed-cache.md
+      - "11 · Real-Time Chat": chapters/13-hld/11-realtime-chat.md
+      - "12 · Logging": chapters/13-hld/12-logging-observability.md
+      - "13 · E-Commerce": chapters/13-hld/13-ecommerce-marketplace.md
+      - "14 · Job Scheduler": chapters/13-hld/14-distributed-job-scheduler.md
+      - "15 · Kafka-like Broker": chapters/13-hld/15-kafka-like-broker.md
+  - Runnable Java Projects:
+      - Spring Boot REST: examples/ch08-spring-boot/README.md
+      - JPA Transactions: examples/ch09-transactions-jpa/README.md
+      - Reliability Lab: examples/ch10-reliability-lab/README.md
+      - Coding Lab: examples/ch11-java-coding/README.md
+      - LLD Lab: examples/ch12-system-design/README.md
+      - Order / Invoice HLD: examples/ch13-hld-order-invoice/README.md
+  - SOLID & ACID: SOLID_ACID_ARCHITECTURE.md
+  - CI Guide: CI.md
+  - Discoverability: DISCOVERABILITY.md
