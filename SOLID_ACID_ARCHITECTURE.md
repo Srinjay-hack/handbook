@@ -132,3 +132,8 @@ persistence/   JpaOrderPersistenceAdapter, 3 JpaRepository interfaces,
 **ACID demonstration:** The database transaction inserts order + invoice + outbox row. JUnit checks atomic commit and injected failure rollback. A composite UNIQUE constraint on tenant/request key enforces idempotency admission, subject to error handling and request hash validation in real services. H2 is only a local integration database and doesn't establish production durability, cross-node correctness or Kafka exactly-once effects. Adapter substitution must preserve the port's all-or-nothing contract.
 
 This is a reference design for HLD04 Order Management and HLD05 Invoice Processing, not an entire production system. A real outbox relay, Kafka/ActiveMQ adapter, country-specific government HTTP integration, and PostgreSQL Testcontainers tests are intentionally not present.
+
+
+## Chapter 15 — Design patterns and SOLID reference
+
+The [40-question Design Patterns chapter](chapters/15-design-patterns/README.md) explains 17 original Java 17 implementations with UML, sequence diagrams, Spring Boot patterns and trade-offs. The [Maven lab](examples/ch15-design-patterns/README.md) includes separate classes and focused JUnit tests. Use Strategy and Abstract Factory for provider variation, Adapter for legacy government APIs, Proxy for controlled access, Decorator for cross-cutting behavior, State for lifecycle rules, and Facade/Command for orchestrated local work. These abstractions do **not** make remote calls ACID or events exactly once; a database outbox, durable deduplication and reconciliation remain necessary.
