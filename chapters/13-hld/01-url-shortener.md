@@ -28,7 +28,7 @@ flowchart LR
   Kafka --> Analytics[Analytics workers]
 ```
 
-**Responsibility map.** Edge CDN / WAF → Redirect Spring Boot service → Redis read cache → Primary SQL or key-value DB → Kafka click stream → Analytics warehouse. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
+**Architecture walkthrough:** The create path reserves a unique code; the redirect path is optimized for low-latency cache reads and safe expiry checks. Click analytics is asynchronous so a Kafka slowdown cannot block redirects.
 
 ### Detailed end-to-end request sequence
 
