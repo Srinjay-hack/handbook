@@ -1,6 +1,8 @@
 # HLD 04 — B2B Order Management System
 
-[Chapter 13 overview](../README.md) · [Full handbook](../../../README.md)
+**Interview question Q267 of 278.**
+
+[Chapter 13 overview](README.md) · [Complete handbook](../../README.md)
 
 ## Interview scope and assumptions
 
