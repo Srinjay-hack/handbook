@@ -13,7 +13,17 @@ The source contains all eight methods. Tests prove the listed cases, not every p
 **Optimized Java 17 solution:**
 
 ```java
-public static long maxFixedWindow(int[] a,int k){if(k<1||k>a.length)throw new IllegalArgumentException();long sum=0;for(int i=0;i<k;i++)sum+=a[i];long best=sum;for(int i=k;i<a.length;i++){sum+=a[i]-a[i-k];best=Math.max(best,sum);}return best;}
+public static long maxFixedWindow(int[] a,int k) {
+    if(k<1||k>a.length)throw new IllegalArgumentException();
+    long sum=0;
+    for(int i=0;i<k;i++)sum+=a[i];
+    long best=sum;
+    for(int i=k;i<a.length;i++) {
+        sum+=a[i]-a[i-k];
+        best=Math.max(best,sum);
+    }
+    return best;
+}
 ```
 
 **Correctness invariant and dry run:** Start 2+1+5=8, slide to 1+5+1=7, then 5+1+3=9.
@@ -37,7 +47,20 @@ public static long maxFixedWindow(int[] a,int k){if(k<1||k>a.length)throw new Il
 **Optimized Java 17 solution:**
 
 ```java
-public static int minLengthAtLeast(int target,int[] a){if(target<=0)throw new IllegalArgumentException();int left=0,best=Integer.MAX_VALUE;long sum=0;for(int right=0;right<a.length;right++){if(a[right]<=0)throw new IllegalArgumentException("requires positives");sum+=a[right];while(sum>=target){best=Math.min(best,right-left+1);sum-=a[left++];}}return best==Integer.MAX_VALUE?0:best;}
+public static int minLengthAtLeast(int target,int[] a) {
+    if(target<=0)throw new IllegalArgumentException();
+    int left=0,best=Integer.MAX_VALUE;
+    long sum=0;
+    for(int right=0;right<a.length;right++) {
+        if(a[right]<=0)throw new IllegalArgumentException("requires positives");
+        sum+=a[right];
+        while(sum>=target) {
+            best=Math.min(best,right-left+1);
+            sum-=a[left++];
+        }
+    }
+    return best==Integer.MAX_VALUE?0:best;
+}
 ```
 
 **Correctness invariant and dry run:** [2,3,1,2,4,3], target 7: shrink once 4+3 produces length 2.
@@ -61,7 +84,23 @@ public static int minLengthAtLeast(int target,int[] a){if(target<=0)throw new Il
 **Optimized Java 17 solution:**
 
 ```java
-public static int atMostKDistinct(String s,int k){if(k<=0)return 0;int[] a=s.codePoints().toArray();Map<Integer,Integer> f=new HashMap<>();int left=0,best=0;for(int right=0;right<a.length;right++){f.merge(a[right],1,Integer::sum);while(f.size()>k){int v=a[left++];int n=f.get(v)-1;if(n==0)f.remove(v);else f.put(v,n);}best=Math.max(best,right-left+1);}return best;}
+public static int atMostKDistinct(String s,int k) {
+    if(k<=0)return 0;
+    int[] a=s.codePoints().toArray();
+    Map<Integer,Integer> f=new HashMap<>();
+    int left=0,best=0;
+    for(int right=0;right<a.length;right++) {
+        f.merge(a[right],1,Integer::sum);
+        while(f.size()>k) {
+            int v=a[left++];
+            int n=f.get(v)-1;
+            if(n==0)f.remove(v);
+            else f.put(v,n);
+        }
+        best=Math.max(best,right-left+1);
+    }
+    return best;
+}
 ```
 
 **Correctness invariant and dry run:** eceba with k=2: 'ece' contains {e,c}, length 3.
@@ -85,7 +124,29 @@ public static int atMostKDistinct(String s,int k){if(k<=0)return 0;int[] a=s.cod
 **Optimized Java 17 solution:**
 
 ```java
-public static String minimumWindow(String s,String t){if(t.isEmpty())return "";Map<Character,Integer> need=new HashMap<>();for(char c:t.toCharArray())need.merge(c,1,Integer::sum);int missing=t.length(),left=0,best=Integer.MAX_VALUE,start=0;for(int right=0;right<s.length();right++){char c=s.charAt(right);int old=need.getOrDefault(c,0);if(old>0)missing--;need.put(c,old-1);while(missing==0){if(right-left+1<best){best=right-left+1;start=left;}char pop=s.charAt(left++);int n=need.getOrDefault(pop,0)+1;need.put(pop,n);if(n>0)missing++;}}return best==Integer.MAX_VALUE?"":s.substring(start,start+best);}
+public static String minimumWindow(String s,String t) {
+    if(t.isEmpty())return "";
+    Map<Character,Integer> need=new HashMap<>();
+    for(char c:t.toCharArray())need.merge(c,1,Integer::sum);
+    int missing=t.length(),left=0,best=Integer.MAX_VALUE,start=0;
+    for(int right=0;right<s.length();right++) {
+        char c=s.charAt(right);
+        int old=need.getOrDefault(c,0);
+        if(old>0)missing--;
+        need.put(c,old-1);
+        while(missing==0) {
+            if(right-left+1<best) {
+                best=right-left+1;
+                start=left;
+            }
+            char pop=s.charAt(left++);
+            int n=need.getOrDefault(pop,0)+1;
+            need.put(pop,n);
+            if(n>0)missing++;
+        }
+    }
+    return best==Integer.MAX_VALUE?"":s.substring(start,start+best);
+}
 ```
 
 **Correctness invariant and dry run:** ADOBECODEBANC: expand to cover ABC, then shrink until BANC is shortest.
@@ -109,7 +170,17 @@ public static String minimumWindow(String s,String t){if(t.isEmpty())return "";M
 **Optimized Java 17 solution:**
 
 ```java
-public static int longestOnes(int[] a,int k){if(k<0)throw new IllegalArgumentException();int left=0,zeros=0,best=0;for(int right=0;right<a.length;right++){if(a[right]==0)zeros++;else if(a[right]!=1)throw new IllegalArgumentException("binary input");while(zeros>k)if(a[left++]==0)zeros--;best=Math.max(best,right-left+1);}return best;}
+public static int longestOnes(int[] a,int k) {
+    if(k<0)throw new IllegalArgumentException();
+    int left=0,zeros=0,best=0;
+    for(int right=0;right<a.length;right++) {
+        if(a[right]==0)zeros++;
+        else if(a[right]!=1)throw new IllegalArgumentException("binary input");
+        while(zeros>k)if(a[left++]==0)zeros--;
+        best=Math.max(best,right-left+1);
+    }
+    return best;
+}
 ```
 
 **Correctness invariant and dry run:** Permit two zeros; largest valid window has six values.
@@ -133,7 +204,18 @@ public static int longestOnes(int[] a,int k){if(k<0)throw new IllegalArgumentExc
 **Optimized Java 17 solution:**
 
 ```java
-public static List<Integer> anagramIndices(String s,String p){if(p.isEmpty()||p.length()>s.length())return List.of();int[] want=new int[65536],have=new int[65536];for(char c:p.toCharArray())want[c]++;List<Integer> res=new ArrayList<>();for(int i=0;i<s.length();i++){have[s.charAt(i)]++;if(i>=p.length())have[s.charAt(i-p.length())]--;if(i+1>=p.length()&&Arrays.equals(have,want))res.add(i+1-p.length());}return res;}
+public static List<Integer> anagramIndices(String s,String p) {
+    if(p.isEmpty()||p.length()>s.length())return List.of();
+    int[] want=new int[65536],have=new int[65536];
+    for(char c:p.toCharArray())want[c]++;
+    List<Integer> res=new ArrayList<>();
+    for(int i=0;i<s.length();i++) {
+        have[s.charAt(i)]++;
+        if(i>=p.length())have[s.charAt(i-p.length())]--;
+        if(i+1>=p.length()&&Arrays.equals(have,want))res.add(i+1-p.length());
+    }
+    return res;
+}
 ```
 
 **Correctness invariant and dry run:** Window 'cba' matches 'abc', and 'bac' at index 6 matches.
@@ -157,7 +239,20 @@ public static List<Integer> anagramIndices(String s,String p){if(p.isEmpty()||p.
 **Optimized Java 17 solution:**
 
 ```java
-public static int fruitBaskets(int[] a){Map<Integer,Integer> f=new HashMap<>();int left=0,best=0;for(int right=0;right<a.length;right++){f.merge(a[right],1,Integer::sum);while(f.size()>2){int x=a[left++],n=f.get(x)-1;if(n==0)f.remove(x);else f.put(x,n);}best=Math.max(best,right-left+1);}return best;}
+public static int fruitBaskets(int[] a) {
+    Map<Integer,Integer> f=new HashMap<>();
+    int left=0,best=0;
+    for(int right=0;right<a.length;right++) {
+        f.merge(a[right],1,Integer::sum);
+        while(f.size()>2) {
+            int x=a[left++],n=f.get(x)-1;
+            if(n==0)f.remove(x);
+            else f.put(x,n);
+        }
+        best=Math.max(best,right-left+1);
+    }
+    return best;
+}
 ```
 
 **Correctness invariant and dry run:** 1,2,1,2 fits two baskets length 4; adding 3 forces shrink.
@@ -181,7 +276,19 @@ public static int fruitBaskets(int[] a){Map<Integer,Integer> f=new HashMap<>();i
 **Optimized Java 17 solution:**
 
 ```java
-public static int repeatingReplacement(String s,int k){if(k<0)throw new IllegalArgumentException();int[] f=new int[26];int left=0,max=0,best=0;for(int right=0;right<s.length();right++){char c=s.charAt(right);if(c<'A'||c>'Z')throw new IllegalArgumentException("uppercase A-Z only");max=Math.max(max,++f[c-'A']);while(right-left+1-max>k)f[s.charAt(left++)-'A']--;best=Math.max(best,right-left+1);}return best;}
+public static int repeatingReplacement(String s,int k) {
+    if(k<0)throw new IllegalArgumentException();
+    int[] f=new int[26];
+    int left=0,max=0,best=0;
+    for(int right=0;right<s.length();right++) {
+        char c=s.charAt(right);
+        if(c<'A'||c>'Z')throw new IllegalArgumentException("uppercase A-Z only");
+        max=Math.max(max,++f[c-'A']);
+        while(right-left+1-max>k)f[s.charAt(left++)-'A']--;
+        best=Math.max(best,right-left+1);
+    }
+    return best;
+}
 ```
 
 **Correctness invariant and dry run:** AABA → replacing B with A gives length 4.
