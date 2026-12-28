@@ -1,0 +1,49 @@
+# Java SDE II Interview Handbook
+
+A practical Java backend interview preparation repository for developers with about **3–5 years of experience**, targeting SDE II roles.
+
+**Scope:** Java 8–25, OOP, polymorphism, collections internals, generics, streams, concurrency, JVM/GC, Spring and Spring Boot, transactions, JPA/SQL, Kafka, distributed systems, coding and low-level design.
+
+> **Progress:** 15 of 263 questions have detailed answers (Chapter 1). The remaining 248 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
+
+## Start here
+
+1. [Eight-week study roadmap](ROADMAP.md) — weekly priorities, practice exercises, mock interviews and a study checklist.
+2. [Complete 263-question bank](QUESTIONS.md) — each question has an unchecked tracking box.
+3. [Chapter 01: OOP, overriding and runtime polymorphism — Q001–Q015](chapters/01-oop-polymorphism.md) — detailed explanations and examples.
+
+## Chapter roadmap
+
+| Chapter | Topic | Questions | Answers |
+| --- | --- | --- | ---: |
+| 01 | OOP and dispatch | Q001–Q015 | 15/15 |
+| 02 | Object model, strings, exceptions, generics | Q016–Q035 | 0/20 |
+| 03 | Collections internals | Q036–Q059 | 0/24 |
+| 04 | Java 8 functional programming | Q060–Q079 | 0/20 |
+| 05 | Concurrency and Java Memory Model | Q080–Q114 | 0/35 |
+| 06 | JVM and GC performance | Q115–Q134 | 0/20 |
+| 07 | Modern Java 9–25 | Q135–Q158 | 0/24 |
+| 08 | Spring Core and Spring Boot | Q159–Q187 | 0/29 |
+| 09 | Transactions, SQL and persistence | Q188–Q208 | 0/21 |
+| 10 | Messaging, distributed systems and security | Q209–Q228 | 0/20 |
+| 11 | Code-output and hands-on drills | Q229–Q248 | 0/20 |
+| 12 | LLD and system design | Q249–Q263 | 0/15 |
+
+## Answer format
+
+Each completed answer covers **what and how**, **why it matters**, **a Java snippet**, **interview traps**, **a follow-up prompt** and **an interview-ready summary**. Future chapters should additionally trace internals and give operational trade-offs, testing approaches and production failure scenarios where applicable.
+
+## Recommended study method
+
+For every question: explain the idea aloud in under 2 minutes; draw or trace its mechanism; predict the code output before running it; implement a practical variation; answer a follow-up; then mark the item in `QUESTIONS.md` after genuine recall.
+
+The question bank is synthesized from candidate reports, standard Java specifications and backend engineering practice, **not** a verbatim record of questions asked by every company.
+
+## Sources and live study material
+
+- [Existing ChatGPT Study Roadmap and question bank](https://chatgpt.com/space/page_00cb7ed983788191a58706f26ff7e1d0)
+- [ChatGPT deep-answer handbook](https://chatgpt.com/space/page_062c56b0670c8191a5e2fc43d60f324c)
+- [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se25/html/index.html)
+- [Spring Framework reference](https://docs.spring.io/spring-framework/reference/)
+
+Code samples are educational snippets. They have **not** yet been validated by a compiled automated test suite.
