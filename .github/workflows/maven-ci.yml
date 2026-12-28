@@ -36,6 +36,7 @@ jobs:
           - ch12-system-design
           - ch13-hld-order-invoice
           - ch14-dsa
+          - ch15-design-patterns
     defaults:
       run:
         shell: bash
