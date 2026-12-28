@@ -22,7 +22,7 @@ for (const file of files) {
     const line = markdown.slice(0, match.index).split("\n").length;
     const source = match[1].trim();
     try {
-      const result = await mermaid.parse(source, { suppressErrors: true });
+      const result = await mermaid.parse(source, { suppressErrors: false });
       if (result === false) {
         invalid++;
         console.error("INVALID MERMAID: " + relative(root, file) + ":" + line);
@@ -31,7 +31,7 @@ for (const file of files) {
     } catch (error) {
       invalid++;
       console.error("INVALID MERMAID: " + relative(root, file) + ":" + line);
-      console.error(String(error?.message || error).slice(0, 1100));
+      console.error(String(error?.message || error).slice(0, 2200));
       console.error(source.slice(0, 600));
     }
   }
