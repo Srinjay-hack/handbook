@@ -13,7 +13,7 @@ An eight-week preparation plan for Java backend / SDE II interviews. Aim for 2 h
 | 5 | P0 Persistence, transactions, messaging | Reliable invoice workflow, 8 problems | |
 | 6 | P0 LLD, SOLID, patterns | Two timed designs, 8 problems | |
 | 7 | P1 Modern Java 9–25, performance | Feature comparison lab, 8 problems | |
-| 8 | Revision and mock interviews | Four mocks, 10 problems, error-log revision | |
+| 8 | Revision, LLD/HLD and mock interviews | Four mocks including two HLD designs, 10 problems, error-log revision | |
 
 Daily routine: 40 minutes theory and verbal recall; 60 minutes coding; 20 minutes reviewing mistakes. On weekends, add a design exercise or mock interview. Revisit weak topics after 1, 3 and 7 days.
 
@@ -222,3 +222,10 @@ Note: the weekly targets total 70 attempts; the minimum overall target is 68, al
 # Source context
 
 Based on the recent conversation summaries: Java Interview Handbook (19 Dec 2026), requesting Java 8–25, Spring, Spring Boot and LLD questions for four years of experience; Java OOP Concepts (26 Dec 2026), specifically asking whether overriding and runtime polymorphism work without @Override. Related practice topics include Java streams, wildcard matching, JSON validation and production concurrency. Questions here are representative practice prompts, not independently verified company interview transcripts.
+
+
+## Chapter 13 HLD extension — optional design practice
+
+The [15 detailed HLD problems](chapters/13-hld/README.md) extend the original 263 questions to **278 authored prompts**. Use the same eight-week study schedule: in Week 6 do Order Management and Ticket Booking; in Week 8 do Invoice Processing and Distributed Job Scheduler as 45-minute mocks. Then rotate the remaining designs based on target roles.
+
+For every mock, derive traffic assumptions, read/write RPS, storage, SLO/RPO/RTO, choose an authoritative data store, state the sharding key, explain cache invalidation, draw a Mermaid architecture, and walk through **crash-after-commit** and **duplicate event** scenarios. Code follow-up: [segregated Spring Boot Order/Invoice sample](examples/ch13-hld-order-invoice/README.md) uses port/adapter layering and transactional outbox intent, with local tests.
