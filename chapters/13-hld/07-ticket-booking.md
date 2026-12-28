@@ -12,40 +12,45 @@
 
 **Explicit illustrative sizing — not observed traffic:** 800,000 daily active clients × 20 *writes or primary actions per client per day* = **16,000,000 actions/day**. Mean ingress = 185.2 writes/s; peak multiplier 30× gives **5555.6 peak writes/s**. Assumed per-record payload = 240 bytes → **3.58 GiB/day raw ingress**, **2.80 TB raw over 730 days** before replication, indexes, protocol overhead, compression, backups and deletion. Illustrative read-to-write ratio 100:1 → **555555.6 peak reads/s** if traffic spikes together. Recalculate all assumptions with interviewer; storage numbers for file/document cases must distinguish objects from metadata and event payloads.
 
-## High-level architecture
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Client[Clients] --> Edge[Edge or WAF and load balancer]
-  Edge --> API[Stateless Spring Boot API replicas]
-  API --> Cache[(Redis or CDN cache)]
-  API --> Store[(Primary database)]
-  Store --> Relay[Transactional outbox relay]
-  Relay --> Kafka[(Kafka or Artemis broker)]
-  Kafka --> Workers[Bounded async worker replicas]
-  Workers --> External[External service or processing]
-  Workers --> Store
-  Store --> Replica[(Read replica / backup)]
+  Fans --> Waiting[Waiting room and bot protection]
+  Waiting --> API[Seat hold API]
+  API --> DB[(Authoritative seat inventory)]
+  API --> Holds[(Hold + expiry records)]
+  DB --> Projection[Availability event]
+  Projection --> Redis[(Redis seat map projection)]
+  Fans --> Redis
+  API --> Payment[Payment orchestration]
+  Payment --> PSP[Provider]
+  Payment --> Booking[(Confirmed bookings)]
+  Expiry[Hold expiry workers] --> DB
 ```
 
 **Responsibility map.** CDN cached show pages → Queue-it admission / gateway → Booking service → Seat inventory SQL primary → Redis availability read projection → Payment adapter → Kafka expiry/reconciliation jobs. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
 
-### Command-to-event sequence
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
-  participant C as Client
-  participant G as Gateway
-  participant S as Spring Service
-  participant DB as SQL / KV
-  participant B as Async Broker
-  C->>G: Authenticated command
-  G->>S: Validated request and request ID
-  S->>DB: Local transaction / conditional write
-  DB-->>S: Commit / conflict
-  S-->>C: 2xx / conflict with stable ID
-  S-->>B: Publish via outbox relay
-  B-->>S: Redelivery possible; dedupe on consume
+  participant A as Buyer A
+  participant B as Buyer B
+  participant H as Hold service
+  participant D as Seat DB
+  participant P as Payment service
+  A->>H: Hold show1 seatA1
+  B->>H: Hold show1 seatA1
+  H->>D: Conditional update FREE -> HELD
+  D-->>H: 1 row updated for A
+  H-->>A: Hold token and expiry
+  H->>D: Competing update for B
+  D-->>H: 0 rows updated
+  H-->>B: 409 seat unavailable
+  A->>P: Pay with hold token
+  P->>D: Confirm unexpired hold and booking
+  D-->>A: Confirmed booking
 ```
 
 ### API design, validation and versioning
@@ -56,6 +61,32 @@ sequenceDiagram
 - `GET /v1/bookings/{id} → state`
 
 Use tenant-scoped identity, stable `Idempotency-Key` on mutating requests, a correlation ID, API versioning, bounded payload sizes, and an explicit 400/401/403/404/409/429/5xx error contract. Return **202 Accepted** only after durable acceptance when processing is asynchronous; a 202 does not mean the downstream task completed.
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  SHOW ||--|{ SEAT : contains
+  SHOW ||--o{ HOLD : admits
+  HOLD ||--o| BOOKING : confirms
+  SEAT ||--o{ HOLD_SEAT : references
+  HOLD ||--|{ HOLD_SEAT : reserves
+  SHOW {
+    string show_id PK
+  }
+  HOLD {
+    string hold_id PK
+    datetime expires_at
+    string state
+  }
+  BOOKING {
+    string booking_id PK
+    string hold_id FK
+    string payment_reference
+  }
+```
+
+**Interpretation:** The authoritative records and their relationships are shown separately from the component architecture; define uniqueness and retention on the chosen storage engine.
 
 ### Data model and indexing
 
@@ -78,6 +109,23 @@ Conditional UPDATE locks free/expired seat rows in one transaction; confirm uses
 **Partition / shard key.** Assign showId to logical partition/leader for highly contested onsales; hot-show isolation rather than naive tenant hashing. Use stable routing and a migration plan for re-sharding; inspect hot keys, cross-shard queries, tenant isolation and replication lag before adding shards.
 
 **Cache behavior.** Read availability from versioned Redis projection, but actual hold success must be checked against DB authoritative seat row. Track hit rate, staleness budget, negative caching and stampede protection. Cache state is never a replacement for a DB uniqueness invariant.
+
+### Failure and recovery diagram
+
+```mermaid
+stateDiagram-v2
+  [*] --> AVAILABLE
+  AVAILABLE --> HELD: atomic claim
+  HELD --> CONFIRMED: payment and valid hold
+  HELD --> EXPIRED: TTL reached
+  EXPIRED --> AVAILABLE: release
+  CONFIRMED --> CANCELLED: cancellation
+  CANCELLED --> AVAILABLE: release per policy
+  HELD --> RELEASED: explicit cancel
+  RELEASED --> AVAILABLE: return seat
+```
+
+**Recovery walkthrough:** Availability caches are advisory; the conditional DB update decides who gets a seat. Late payment confirmation after a hold expires requires explicit refund or reallocation policy.
 
 ## Availability, fault tolerance and disaster recovery
 
