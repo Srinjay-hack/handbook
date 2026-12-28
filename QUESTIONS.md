@@ -1,6 +1,6 @@
 # 10. Granular SDE II Java interview question bank
 
-438 numbered questions and exercises across 15 chapters (278 original Java/LLD/HLD + 120 DSA + 40 design patterns). Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
+486 numbered questions and exercises across 16 chapters (278 original Java/LLD/HLD + 120 DSA + 40 design patterns + 48 Spring Boot deep dive). Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
 
 ## Core Java: OOP and dispatch (P0)
 
@@ -977,4 +977,106 @@ Original questions Q001–Q263 are supplemented by 15 HLD deep dives. Follow the
 - [ ] Q437. How does Iterator differ from Stream and paging? [Answer and UML](chapters/15-design-patterns/17-iterator.md)
 
 - [ ] Q438. What happens if a collection changes while iterating? [Answer and UML](chapters/15-design-patterns/17-iterator.md)
+
+
+
+## Chapter 16 — Spring Boot Annotations, Internals and Production (P0)
+
+**Q439–Q486:** 48 deep Spring Boot questions, each with an architecture diagram for its module, explanation, Order/Invoice use case, follow-up and testing prompt. [Full Chapter 16](chapters/16-spring-boot-deep-dive/README.md).
+
+- [ ] Q439. What exactly does @SpringBootApplication include, and where should it be placed? [Deep answer](chapters/16-spring-boot-deep-dive/01-bootstrap-and-lifecycle.md)
+
+- [ ] Q440. Differentiate @Component, @Service, @Repository and @Controller. [Deep answer](chapters/16-spring-boot-deep-dive/01-bootstrap-and-lifecycle.md)
+
+- [ ] Q441. Explain BeanFactory vs ApplicationContext vs SpringApplication. [Deep answer](chapters/16-spring-boot-deep-dive/01-bootstrap-and-lifecycle.md)
+
+- [ ] Q442. What are the bean lifecycle phases and @PostConstruct / @PreDestroy limits? [Deep answer](chapters/16-spring-boot-deep-dive/01-bootstrap-and-lifecycle.md)
+
+- [ ] Q443. ApplicationRunner vs CommandLineRunner vs @EventListener(ApplicationReadyEvent)? [Deep answer](chapters/16-spring-boot-deep-dive/01-bootstrap-and-lifecycle.md)
+
+- [ ] Q444. What happens with bean scopes: singleton, prototype, request, session? [Deep answer](chapters/16-spring-boot-deep-dive/01-bootstrap-and-lifecycle.md)
+
+- [ ] Q445. Compare constructor, field and setter injection. Which is best? [Deep answer](chapters/16-spring-boot-deep-dive/02-dependency-injection-and-beans.md)
+
+- [ ] Q446. How are @Autowired, @Qualifier, @Primary and @Bean resolved with multiple implementations? [Deep answer](chapters/16-spring-boot-deep-dive/02-dependency-injection-and-beans.md)
+
+- [ ] Q447. What is the difference between @Bean and @Component? [Deep answer](chapters/16-spring-boot-deep-dive/02-dependency-injection-and-beans.md)
+
+- [ ] Q448. What causes circular dependencies and how do you resolve them? [Deep answer](chapters/16-spring-boot-deep-dive/02-dependency-injection-and-beans.md)
+
+- [ ] Q449. What is @Lazy and what is the difference from lazy repository/database loading? [Deep answer](chapters/16-spring-boot-deep-dive/02-dependency-injection-and-beans.md)
+
+- [ ] Q450. How do BeanPostProcessor, BeanFactoryPostProcessor and Aware callbacks differ? [Deep answer](chapters/16-spring-boot-deep-dive/02-dependency-injection-and-beans.md)
+
+- [ ] Q451. How does Spring Boot auto-configuration actually work? [Deep answer](chapters/16-spring-boot-deep-dive/03-auto-configuration-properties.md)
+
+- [ ] Q452. Explain @SpringBootApplication vs @EnableAutoConfiguration vs @Import. [Deep answer](chapters/16-spring-boot-deep-dive/03-auto-configuration-properties.md)
+
+- [ ] Q453. Compare @Value and @ConfigurationProperties and how validation is performed. [Deep answer](chapters/16-spring-boot-deep-dive/03-auto-configuration-properties.md)
+
+- [ ] Q454. How do properties and profiles override one another? [Deep answer](chapters/16-spring-boot-deep-dive/03-auto-configuration-properties.md)
+
+- [ ] Q455. What do @Profile and @ConditionalOnProperty really mean? [Deep answer](chapters/16-spring-boot-deep-dive/03-auto-configuration-properties.md)
+
+- [ ] Q456. How should you troubleshoot a failing Boot startup or conflicting auto-configuration? [Deep answer](chapters/16-spring-boot-deep-dive/03-auto-configuration-properties.md)
+
+- [ ] Q457. What is the request flow through DispatcherServlet? [Deep answer](chapters/16-spring-boot-deep-dive/04-spring-mvc-rest-validation.md)
+
+- [ ] Q458. @Controller vs @RestController vs @ResponseBody, @RequestMapping and method mappings? [Deep answer](chapters/16-spring-boot-deep-dive/04-spring-mvc-rest-validation.md)
+
+- [ ] Q459. How do @PathVariable, @RequestParam, @RequestHeader and @RequestBody differ? [Deep answer](chapters/16-spring-boot-deep-dive/04-spring-mvc-rest-validation.md)
+
+- [ ] Q460. How do @Valid, @Validated and Bean Validation work in Spring MVC? [Deep answer](chapters/16-spring-boot-deep-dive/04-spring-mvc-rest-validation.md)
+
+- [ ] Q461. How should @RestControllerAdvice, @ExceptionHandler and ProblemDetail be used? [Deep answer](chapters/16-spring-boot-deep-dive/04-spring-mvc-rest-validation.md)
+
+- [ ] Q462. When should you use WebFlux vs Spring MVC, and what is backpressure? [Deep answer](chapters/16-spring-boot-deep-dive/04-spring-mvc-rest-validation.md)
+
+- [ ] Q463. What does @Transactional do internally, and why do self-invocation and exceptions matter? [Deep answer](chapters/16-spring-boot-deep-dive/05-jpa-transactions.md)
+
+- [ ] Q464. What is propagation REQUIRED, REQUIRES_NEW, NESTED and what can go wrong? [Deep answer](chapters/16-spring-boot-deep-dive/05-jpa-transactions.md)
+
+- [ ] Q465. Explain isolation, optimistic locking @Version and lost updates. [Deep answer](chapters/16-spring-boot-deep-dive/05-jpa-transactions.md)
+
+- [ ] Q466. When do Hibernate flush, commit and lazy-loading occur? [Deep answer](chapters/16-spring-boot-deep-dive/05-jpa-transactions.md)
+
+- [ ] Q467. What is @Repository, Spring Data JpaRepository and exception translation? [Deep answer](chapters/16-spring-boot-deep-dive/05-jpa-transactions.md)
+
+- [ ] Q468. How do you implement idempotent invoice intake with SQL and Kafka? [Deep answer](chapters/16-spring-boot-deep-dive/05-jpa-transactions.md)
+
+- [ ] Q469. How do Spring AOP proxies work: JDK dynamic proxy vs CGLIB? [Deep answer](chapters/16-spring-boot-deep-dive/06-aop-async-events.md)
+
+- [ ] Q470. What is @Async and why does it not make blocking code non-blocking? [Deep answer](chapters/16-spring-boot-deep-dive/06-aop-async-events.md)
+
+- [ ] Q471. Compare @Scheduled fixedRate, fixedDelay and cron, including clustered deployments. [Deep answer](chapters/16-spring-boot-deep-dive/06-aop-async-events.md)
+
+- [ ] Q472. How does @Cacheable differ from @CachePut and @CacheEvict? [Deep answer](chapters/16-spring-boot-deep-dive/06-aop-async-events.md)
+
+- [ ] Q473. What is @EventListener vs @TransactionalEventListener and what are its pitfalls? [Deep answer](chapters/16-spring-boot-deep-dive/06-aop-async-events.md)
+
+- [ ] Q474. How do @Retryable, circuit breakers and timeouts differ? [Deep answer](chapters/16-spring-boot-deep-dive/06-aop-async-events.md)
+
+- [ ] Q475. What is SecurityFilterChain and why is WebSecurityConfigurerAdapter no longer used? [Deep answer](chapters/16-spring-boot-deep-dive/07-security-oauth.md)
+
+- [ ] Q476. How does OAuth2 Resource Server validate JWT access tokens? [Deep answer](chapters/16-spring-boot-deep-dive/07-security-oauth.md)
+
+- [ ] Q477. What is the difference among authentication, authorization, 401 and 403? [Deep answer](chapters/16-spring-boot-deep-dive/07-security-oauth.md)
+
+- [ ] Q478. How do @PreAuthorize, @EnableMethodSecurity and proxy bypass interact? [Deep answer](chapters/16-spring-boot-deep-dive/07-security-oauth.md)
+
+- [ ] Q479. CSRF vs CORS: are either equivalent to authentication? [Deep answer](chapters/16-spring-boot-deep-dive/07-security-oauth.md)
+
+- [ ] Q480. What are password encoding, secrets management and mTLS service-to-service security? [Deep answer](chapters/16-spring-boot-deep-dive/07-security-oauth.md)
+
+- [ ] Q481. Compare @SpringBootTest, @WebMvcTest, @DataJpaTest and plain Mockito tests. [Deep answer](chapters/16-spring-boot-deep-dive/08-testing-observability-performance.md)
+
+- [ ] Q482. How do @MockitoBean, @MockBean, @Mock, @InjectMocks and @MockMvc relate? [Deep answer](chapters/16-spring-boot-deep-dive/08-testing-observability-performance.md)
+
+- [ ] Q483. Why are Testcontainers and database migration tests important? [Deep answer](chapters/16-spring-boot-deep-dive/08-testing-observability-performance.md)
+
+- [ ] Q484. Which Actuator endpoints and Micrometer metrics matter for Spring Boot health? [Deep answer](chapters/16-spring-boot-deep-dive/08-testing-observability-performance.md)
+
+- [ ] Q485. How do you debug high CPU, thread contention, memory pressure and slow HTTP in production? [Deep answer](chapters/16-spring-boot-deep-dive/08-testing-observability-performance.md)
+
+- [ ] Q486. What belongs in a production-ready Spring Boot deployment checklist? [Deep answer](chapters/16-spring-boot-deep-dive/08-testing-observability-performance.md)
 
