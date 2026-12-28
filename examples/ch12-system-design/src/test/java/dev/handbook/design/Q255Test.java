@@ -30,4 +30,15 @@ class Q255Test {
       assertEquals(1,success);
     }finally{pool.shutdownNow();}
   }
+
+  @Test void compositeSeatKeyCannotCollideOnDelimiters(){
+    var booking=new BookingDesign.TicketBooking();
+    assertTrue(booking.book("show:A","1"));
+    assertTrue(booking.book("show","A:1"),"distinct pairs must remain distinct");
+    assertFalse(booking.book("show:A","1"));
+    assertTrue(booking.isBooked("show:A","1"));
+    assertTrue(booking.isBooked("show","A:1"));
+    assertThrows(IllegalArgumentException.class,()->booking.book("","A1"));
+  }
+
 }
