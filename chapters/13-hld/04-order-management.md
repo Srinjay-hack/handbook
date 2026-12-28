@@ -29,7 +29,7 @@ flowchart LR
   Kafka --> Projection[Search projection]
 ```
 
-**Responsibility map.** WAF/API Gateway → Order Spring Boot command service → SQL primary + read replicas → Outbox relay → Kafka order.events keyed orderId → Supplier adapter/ActiveMQ integration → Search projection + audit store. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
+**Architecture walkthrough:** Order state and optimistic version checks are authoritative in SQL. Kafka publishes orderId-keyed changes to internal consumers, while ActiveMQ Artemis is a separate supplier-facing integration channel, with acknowledged POR/POC changes handled idempotently.
 
 ### Detailed end-to-end request sequence
 
