@@ -6,7 +6,7 @@
 
 ## Scope and engineering honesty
 
-This is the **final authored Q&A chapter**. Each design includes requirements, invariants, a Mermaid architecture diagram and class diagram, Java reference implementation pointers, scaling/concurrency/failure analysis, follow-up and test cases. The diagrams show illustrative **conceptual** interfaces; the exact runnable signatures and classes are defined in [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design).
+This is the **final chapter of the original 263-question Java/LLD track**. For the 15 additional high-level system designs, see [Chapter 13](13-hld/README.md). Each design includes requirements, invariants, a Mermaid architecture diagram and class diagram, Java reference implementation pointers, scaling/concurrency/failure analysis, follow-up and test cases. The diagrams show illustrative **conceptual** interfaces; the exact runnable signatures and classes are defined in [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design).
 
 The sample is deliberately **single-JVM**. Synchronized maps, semaphores and in-memory logs do **not** provide database durability, global inventory consistency, broker replay guarantees, distributed lease fencing or exactly-once external payment. Production implementations require transactions and constraints, durable outbox/inbox, distributed quotas and failure-injection integration tests. Java source and JUnit tests are authored but **not yet run in this environment**.
 
@@ -1195,4 +1195,4 @@ For production realism, add **PostgreSQL + Testcontainers** for unique constrain
 - [Apache Kafka consumer groups and semantics](https://kafka.apache.org/documentation/)
 - [ActiveMQ Artemis concepts](https://activemq.apache.org/components/artemis/documentation/latest/)
 
-**Handbook status:** 263/263 **authored answers** across 12 chapters. This is not a claim that all code has been compiled, all examples are production-ready, or all questions have been mastered.
+**Handbook status:** 278/278 **authored prompts** across 13 chapters (263 original Java/LLD + 15 additional HLD designs). This is not a claim that all code has been compiled, all examples are production-ready, or all questions have been mastered.
