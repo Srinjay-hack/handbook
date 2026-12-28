@@ -12,40 +12,48 @@
 
 **Explicit illustrative sizing — not observed traffic:** 2,000,000 daily active clients × 5 *writes or primary actions per client per day* = **10,000,000 actions/day**. Mean ingress = 115.7 writes/s; peak multiplier 8× gives **925.9 peak writes/s**. Assumed per-record payload = 180 bytes → **1.68 GiB/day raw ingress**, **6.57 TB raw over 3650 days** before replication, indexes, protocol overhead, compression, backups and deletion. Illustrative read-to-write ratio 20:1 → **18518.5 peak reads/s** if traffic spikes together. Recalculate all assumptions with interviewer; storage numbers for file/document cases must distinguish objects from metadata and event payloads.
 
-## High-level architecture
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Client[Clients] --> Edge[Edge or WAF and load balancer]
-  Edge --> API[Stateless Spring Boot API replicas]
-  API --> Cache[(Redis or CDN cache)]
-  API --> Store[(Primary database)]
-  Store --> Relay[Transactional outbox relay]
-  Relay --> Kafka[(Kafka or Artemis broker)]
-  Kafka --> Workers[Bounded async worker replicas]
-  Workers --> External[External service or processing]
-  Workers --> Store
-  Store --> Replica[(Read replica / backup)]
+  Creator[Link creator] --> Create[Create link API]
+  Create --> Gen[Base62 code generator]
+  Gen --> DB[(Unique code index)]
+  Visitor[Redirect visitor] --> CDN[Edge]
+  CDN --> Resolve[Redirect service]
+  Resolve --> Cache[(Redis code cache)]
+  Cache -. miss .-> DB
+  Resolve --> Click[Click event]
+  Click --> Kafka[(Kafka)]
+  Kafka --> Analytics[Analytics workers]
 ```
 
 **Responsibility map.** Edge CDN / WAF → Redirect Spring Boot service → Redis read cache → Primary SQL or key-value DB → Kafka click stream → Analytics warehouse. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
 
-### Command-to-event sequence
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
-  participant C as Client
-  participant G as Gateway
-  participant S as Spring Service
-  participant DB as SQL / KV
-  participant B as Async Broker
-  C->>G: Authenticated command
-  G->>S: Validated request and request ID
-  S->>DB: Local transaction / conditional write
-  DB-->>S: Commit / conflict
-  S-->>C: 2xx / conflict with stable ID
-  S-->>B: Publish via outbox relay
-  B-->>S: Redelivery possible; dedupe on consume
+  participant V as Visitor
+  participant R as Resolver
+  participant C as Redis
+  participant D as Link DB
+  participant K as Click topic
+  V->>R: GET /aB7
+  R->>C: Read URL and status
+  alt Cache hit
+    C-->>R: Active URL
+  else Cache miss
+    R->>D: Read current link
+    D-->>R: URL expiry status
+    R->>C: Cache until expiry
+  end
+  alt Active
+    R-->>V: 302 Location
+    R-->>K: Async click event
+  else Disabled or expired
+    R-->>V: 404 or 410
+  end
 ```
 
 ### API design, validation and versioning
@@ -55,6 +63,26 @@ sequenceDiagram
 - `DELETE /v1/links/{code} → 204 (owner only)`
 
 Use tenant-scoped identity, stable `Idempotency-Key` on mutating requests, a correlation ID, API versioning, bounded payload sizes, and an explicit 400/401/403/404/409/429/5xx error contract. Return **202 Accepted** only after durable acceptance when processing is asynchronous; a 202 does not mean the downstream task completed.
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  ACCOUNT ||--o{ SHORT_LINK : owns
+  SHORT_LINK ||--o{ CLICK_EVENT : receives
+  SHORT_LINK {
+    string code PK
+    string destination_url
+    string status
+    datetime expires_at
+  }
+  CLICK_EVENT {
+    string event_id PK
+    string code FK
+  }
+```
+
+**Interpretation:** The authoritative record and its child records have explicit relationships; enforce unique business keys with the database, not only application checks.
 
 ### Data model and indexing
 
@@ -76,6 +104,22 @@ URL creation reserves a unique code/alias with DB uniqueness; a collision retrie
 **Partition / shard key.** Shard the link keyspace by stable hash(code) with virtual shards, not by sequential creation timestamp. Use stable routing and a migration plan for re-sharding; inspect hot keys, cross-shard queries, tenant isolation and replication lag before adding shards.
 
 **Cache behavior.** CDN/Redis cache hot code→URL with bounded TTL <= expiry. Tombstone/invalidation needed after disablement; bypass cache for abuse enforcement. Track hit rate, staleness budget, negative caching and stampede protection. Cache state is never a replacement for a DB uniqueness invariant.
+
+### Failure handling and state evolution
+
+```mermaid
+flowchart TD
+  Request[Redirect] --> Cache{Redis reachable?}
+  Cache -->|Yes| Valid{Active and unexpired?}
+  Cache -->|No| Fallback[DB fallback with load cap]
+  Fallback --> Valid
+  Valid -->|Yes| Redirect[302]
+  Valid -->|No| Gone[404 or 410]
+  Fallback -->|DB failure| Shed[503 and alert]
+  Disable[Safety takedown] --> Invalidate[Persist disabled then purge caches]
+```
+
+**Recovery walkthrough:** Redirect lookup and link creation take different routes; click collection must never block redirects. Disabling unsafe links requires edge/cache invalidation.
 
 ## Availability, fault tolerance and disaster recovery
 
