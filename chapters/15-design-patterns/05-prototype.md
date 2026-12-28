@@ -60,6 +60,14 @@ The linked [`PrototypePattern.java`](../../examples/ch15-design-patterns/src/mai
 
 **Interviewer follow-up:** What failure mode or overengineering risk appears if this pattern is used for every class? What unit test would reveal that risk?
 
+### Q413. How would you copy a complex onboarding template safely between tenants?
+
+**Answer:** Define the ownership boundary first: immutable values can be shared, while lists, maps and mutable nested configuration nodes must be copied or replaced with immutable snapshots. Never share tenant-scoped secrets or runtime state when copying a template. Use a named copy method, test independence after mutation, and validate every referenced ID before publishing the copy.
+
+**Example to explain:** Clone a buyer onboarding template with nested document rules. The clone starts with the same immutable rule definitions but owns its editable line collection, unique tenant ID and deployment status.
+
+**Interviewer follow-up:** How would you detect a shallow-copy leak using a test that mutates the copy?
+
 ## Trade-offs and failure boundaries
 
 **When it works:** OrderTemplate.copy creates a new template from a list that the constructor copies into its own mutable ArrayList. Its lines() method exposes an immutable snapshot.
