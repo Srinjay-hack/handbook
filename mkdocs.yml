@@ -1,5 +1,5 @@
 site_name: Java SDE II Interview Handbook
-site_description: 398 Java, DSA, Spring Boot, Kafka, LLD and HLD interview questions with 120 Java coding problems and 60 design diagrams.
+site_description: 438 Java, DSA, Spring Boot and system design interview questions with 17 design patterns, 120 coding problems, and HLD diagrams.
 site_url: https://srinjay-hack.github.io/handbook/
 repo_url: https://github.com/Srinjay-hack/handbook
 repo_name: Srinjay-hack/handbook
@@ -53,7 +53,7 @@ markdown_extensions:
       alternate_style: true
 nav:
   - Home: index.md
-  - All 398 Questions: QUESTIONS.md
+  - All 438 Questions: QUESTIONS.md
   - 8-Week Roadmap: ROADMAP.md
   - Java & Backend:
       - "01 · OOP and Polymorphism": chapters/01-oop-polymorphism.md
@@ -85,6 +85,25 @@ nav:
       - "13 · Dynamic Programming": chapters/14-dsa/13-dynamic-programming.md
       - "14 · Greedy and Backtracking": chapters/14-dsa/14-greedy-backtracking.md
       - "15 · Bit Manipulation": chapters/14-dsa/15-bit-manipulation.md
+  - Java Design Patterns & SOLID:
+      - "Start Here · 40 Interview Q&A": chapters/15-design-patterns/README.md
+      - "01 · Singleton": chapters/15-design-patterns/01-singleton.md
+      - "02 · Factory Method": chapters/15-design-patterns/02-factory-method.md
+      - "03 · Builder": chapters/15-design-patterns/03-builder.md
+      - "04 · Abstract Factory": chapters/15-design-patterns/04-abstract-factory.md
+      - "05 · Prototype": chapters/15-design-patterns/05-prototype.md
+      - "06 · Adapter": chapters/15-design-patterns/06-adapter.md
+      - "07 · Decorator": chapters/15-design-patterns/07-decorator.md
+      - "08 · Proxy": chapters/15-design-patterns/08-proxy.md
+      - "09 · Facade": chapters/15-design-patterns/09-facade.md
+      - "10 · Composite": chapters/15-design-patterns/10-composite.md
+      - "11 · Strategy": chapters/15-design-patterns/11-strategy.md
+      - "12 · Observer": chapters/15-design-patterns/12-observer.md
+      - "13 · State": chapters/15-design-patterns/13-state.md
+      - "14 · Command": chapters/15-design-patterns/14-command.md
+      - "15 · Template Method": chapters/15-design-patterns/15-template-method.md
+      - "16 · Chain of Responsibility": chapters/15-design-patterns/16-chain-of-responsibility.md
+      - "17 · Iterator": chapters/15-design-patterns/17-iterator.md
   - HLD · 15 System Designs:
       - Start Here · Diagram Guide: chapters/13-hld/README.md
       - "01 · URL Shortener": chapters/13-hld/01-url-shortener.md
@@ -110,6 +129,7 @@ nav:
       - LLD Lab: examples/ch12-system-design/README.md
       - Order / Invoice HLD: examples/ch13-hld-order-invoice/README.md
       - Java DSA 120-Problem Lab: examples/ch14-dsa/README.md
+      - Design Patterns Java/JUnit Lab: examples/ch15-design-patterns/README.md
   - SOLID & ACID: SOLID_ACID_ARCHITECTURE.md
   - CI Guide: CI.md
   - Discoverability: DISCOVERABILITY.md
