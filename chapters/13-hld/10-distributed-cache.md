@@ -14,42 +14,68 @@
 
 Assume 500,000 daily active clients × 100 primary operations/day → **50,000,000 operations/day** or **578.7 average ops/s**. Model 9× peak → **5208.3 peak writes/operations per second**. Assume payload 2,048 bytes → **95.37 GiB/day ingress**, **1.43 TB raw for 14-day retention**. If reads outnumber writes by 5:1, provision to model **26041.7 peak reads/s**. These are interview examples, not measured facts. Raw calculations exclude compression, indexes, replication, backups, binary blobs and tiering; revise if logs/objects have different sizes.
 
-## High-level architecture diagram
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Clients[Clients / agents] --> Edge[WAF + Global / L7 load balancer]
-  Edge --> Api[Stateless Spring Boot services]
-  Api --> Cache[(Distributed cache / read model)]
-  Api --> DB[(Authoritative database)]
-  DB --> Relay[Outbox relay / CDC]
-  Relay --> Queue[(Kafka / ActiveMQ or queue)]
-  Queue --> Worker[Bounded worker group]
-  Worker --> External[Downstream adapter / storage]
-  Worker --> DB
-  DB --> Backup[(Replicas, PITR backups)]
+  Apps --> Router[Consistent-hash slot router]
+  Router --> A[Slots 0-499] --> PA[(Primary A)] --> RA[(Replica A)]
+  Router --> B[Slots 500-999] --> PB[(Primary B)] --> RB[(Replica B)]
+  Control[Membership and epoch controller] --> Router
+  Control --> PA
+  Control --> PB
+  Router --> Loader[Miss loader] --> SQL[(Authoritative DB)]
 ```
 
-**Domain-specific components:** Cache client library → Consistent-hash router → Primary cache shards → Replica cache nodes → Warm source-of-truth DB → Control plane → Metrics. The diagram is a conceptual reference, not a recommendation to run every box even for a small MVP.
+**Design walkthrough.** Shard slots, replica promotions, TTL and epoch fencing explain a real cache architecture; a generic SQL + Kafka diagram is misleading here.
 
-### Core command flow
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
- participant C as Client
- participant A as Spring API
- participant DB as Source of truth
- participant K as Message broker
- participant W as Worker
- C->>A: Authenticated command + idempotency key
- A->>DB: Atomic state/constraint + outbox
- DB-->>A: Commit or conflict
- A-->>C: 2xx/409 with stable resource ID
- DB-->>K: Outbox relay event (may duplicate)
- K->>W: At least once delivery
- W->>DB: Dedup + conditional state transition
- W-->>K: Ack only after durable processing
+  participant C as Client
+  participant R as Router
+  participant P as Primary
+  participant F as Follower
+  participant D as Source DB
+  C->>R: GET key
+  R->>P: Route by hash slot
+  alt Cache hit
+    P-->>C: Value and version
+  else Miss
+    P->>D: Load key
+    D-->>P: Latest version
+    P->>F: Replicate set and TTL
+    P-->>C: Value
+  end
+  C->>R: CAS expected version 3
+  R->>P: Conditional write
+  P-->>C: Success or conflict
 ```
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  CLUSTER ||--|{ SHARD : contains
+  SHARD ||--|{ SLOT_ASSIGNMENT : owns
+  SHARD ||--o{ CACHE_ENTRY : stores
+  SHARD {
+    string shard_id PK
+    int leader_epoch
+  }
+  SLOT_ASSIGNMENT {
+    int slot_id PK
+    string primary_id
+  }
+  CACHE_ENTRY {
+    string cache_key PK
+    int version
+    datetime expires_at
+  }
+```
+
+**Interpretation:** Model data ownership, keys and version fields before optimizing caches and traffic distribution.
 
 ## APIs and contracts
 
@@ -80,6 +106,23 @@ A local Spring `@Transactional` covers a participating database transaction, **n
 **Partitioning / hotspots.** Use virtual slots/consistent hash, migrate slots with dual-read fencing and versioned handoff; hash tags can intentionally co-locate multi-key operations.
 
 **Caching.** Cache-aside / read-through and write-through semantics differ; TTL and LRU/LFU eviction cannot guarantee fresh authoritative values without invalidation/version.
+
+### Failure and recovery diagram
+
+```mermaid
+flowchart TD
+  Write --> Epoch{Leader epoch valid?}
+  Epoch -->|No| Refresh[Refresh slot metadata]
+  Epoch -->|Yes| Mutate[Write and replicate]
+  Mutate --> Crash{Primary crashes?}
+  Crash -->|No| Ack[ACK per replication policy]
+  Crash -->|Yes| Elect[Promote eligible follower]
+  Elect --> Fence[Fence old leader with new epoch]
+  Fence --> Retry[Client retries idempotently]
+  Retry --> Epoch
+```
+
+**Recovery walkthrough:** Shard slots, replica promotions, TTL and epoch fencing explain a real cache architecture; a generic SQL + Kafka diagram is misleading here.
 
 ## Availability, disaster recovery and fault tolerance
 
