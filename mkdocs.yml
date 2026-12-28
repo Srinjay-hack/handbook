@@ -87,6 +87,7 @@ nav:
       - "15 · Bit Manipulation": chapters/14-dsa/15-bit-manipulation.md
   - Java Design Patterns & SOLID:
       - "Start Here · 40 Interview Q&A": chapters/15-design-patterns/README.md
+      - "Spring Boot Order/Invoice Walkthrough": chapters/15-design-patterns/spring-boot-walkthrough.md
       - "01 · Singleton": chapters/15-design-patterns/01-singleton.md
       - "02 · Factory Method": chapters/15-design-patterns/02-factory-method.md
       - "03 · Builder": chapters/15-design-patterns/03-builder.md
