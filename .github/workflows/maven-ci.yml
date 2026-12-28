@@ -37,6 +37,7 @@ jobs:
           - ch13-hld-order-invoice
           - ch14-dsa
           - ch15-design-patterns
+          - ch16-spring-boot-deep-dive
     defaults:
       run:
         shell: bash
