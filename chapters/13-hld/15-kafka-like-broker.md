@@ -1,6 +1,8 @@
 # HLD 15 — Design a Kafka-like Distributed Messaging Broker
 
-[Chapter 13 overview](../README.md) · [Complete handbook](../../../README.md)
+**Interview question Q278 of 278.**
+
+[Chapter 13 overview](README.md) · [Complete handbook](../../README.md)
 
 ## Functional and non-functional requirements
 
