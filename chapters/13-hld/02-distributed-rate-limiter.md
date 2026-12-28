@@ -12,40 +12,45 @@
 
 **Explicit illustrative sizing — not observed traffic:** 100,000 daily active clients × 400 *writes or primary actions per client per day* = **40,000,000 actions/day**. Mean ingress = 463.0 writes/s; peak multiplier 10× gives **4629.6 peak writes/s**. Assumed per-record payload = 60 bytes → **2.24 GiB/day raw ingress**, **0.02 TB raw over 7 days** before replication, indexes, protocol overhead, compression, backups and deletion. Illustrative read-to-write ratio 1:1 → **4629.6 peak reads/s** if traffic spikes together. Recalculate all assumptions with interviewer; storage numbers for file/document cases must distinguish objects from metadata and event payloads.
 
-## High-level architecture
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Client[Clients] --> Edge[Edge or WAF and load balancer]
-  Edge --> API[Stateless Spring Boot API replicas]
-  API --> Cache[(Redis or CDN cache)]
-  API --> Store[(Primary database)]
-  Store --> Relay[Transactional outbox relay]
-  Relay --> Kafka[(Kafka or Artemis broker)]
-  Kafka --> Workers[Bounded async worker replicas]
-  Workers --> External[External service or processing]
-  Workers --> Store
-  Store --> Replica[(Read replica / backup)]
+  Clients --> Gateway[Gateway replicas]
+  Gateway --> Auth[Verified tenant identity]
+  Auth --> Filter[Limiter filter]
+  Filter --> Policy[(Versioned quota policy cache)]
+  Filter --> Lua[Atomic Redis Lua token bucket]
+  Lua --> Redis[(Redis slots)]
+  Filter -->|Allowed| Backend[Spring APIs]
+  Filter -->|Denied| Deny[429 and Retry After]
+  Admin --> PolicyDB[(Policy database)]
+  PolicyDB --> Policy
 ```
 
 **Responsibility map.** Edge/WAF → Spring Cloud Gateway filter → Local policy cache → Redis atomic Lua bucket → Configuration DB → Metrics/alerting. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
 
-### Command-to-event sequence
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
   participant C as Client
   participant G as Gateway
-  participant S as Spring Service
-  participant DB as SQL / KV
-  participant B as Async Broker
-  C->>G: Authenticated command
-  G->>S: Validated request and request ID
-  S->>DB: Local transaction / conditional write
-  DB-->>S: Commit / conflict
-  S-->>C: 2xx / conflict with stable ID
-  S-->>B: Publish via outbox relay
-  B-->>S: Redelivery possible; dedupe on consume
+  participant P as Policy cache
+  participant R as Redis Lua
+  participant A as API
+  C->>G: Authenticated request
+  G->>P: Get tenant route policy
+  P-->>G: Capacity and refill rate
+  G->>R: Refill and consume token atomically
+  alt Allowed
+    R-->>G: Remaining tokens
+    G->>A: Forward
+    A-->>C: Result
+  else Exhausted
+    R-->>G: Retry delay
+    G-->>C: 429 Retry After
+  end
 ```
 
 ### API design, validation and versioning
@@ -55,6 +60,27 @@ sequenceDiagram
 - `GET /internal/limits/metrics → counts (authorized)`
 
 Use tenant-scoped identity, stable `Idempotency-Key` on mutating requests, a correlation ID, API versioning, bounded payload sizes, and an explicit 400/401/403/404/409/429/5xx error contract. Return **202 Accepted** only after durable acceptance when processing is asynchronous; a 202 does not mean the downstream task completed.
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  TENANT ||--o{ RATE_POLICY : owns
+  RATE_POLICY ||--o{ BUCKET_STATE : enforces
+  RATE_POLICY {
+    string tenant_id PK
+    string route
+    int capacity
+    int refill_rate
+  }
+  BUCKET_STATE {
+    string key PK
+    int tokens
+    datetime last_refill
+  }
+```
+
+**Interpretation:** The authoritative record and its child records have explicit relationships; enforce unique business keys with the database, not only application checks.
 
 ### Data model and indexing
 
@@ -76,6 +102,22 @@ Redis Lua performs refill+decrement atomically per key; TTL removes idle buckets
 **Partition / shard key.** Hash(tenantId,route) across Redis cluster slots; one hot tenant key may need hierarchical local tokens with bounded global overshoot. Use stable routing and a migration plan for re-sharding; inspect hot keys, cross-shard queries, tenant isolation and replication lag before adding shards.
 
 **Cache behavior.** Cache versioned policies for seconds, but bucket state remains atomic at shared authority; local allowance is explicitly approximate. Track hit rate, staleness budget, negative caching and stampede protection. Cache state is never a replacement for a DB uniqueness invariant.
+
+### Failure handling and state evolution
+
+```mermaid
+flowchart TD
+  Incoming --> R{Redis reachable?}
+  R -->|Yes| Tokens{Allowed?}
+  Tokens -->|Yes| Admit
+  Tokens -->|No| Deny429
+  R -->|No| Risk{Financial write?}
+  Risk -->|Yes| FailClosed[503 and alert]
+  Risk -->|No| Local[Conservative local budget]
+  Local --> Admit
+```
+
+**Recovery walkthrough:** Policy caching differs from atomic quota accounting. Avoid a generic DB/outbox on the request path; Redis atomically owns quota decisions.
 
 ## Availability, fault tolerance and disaster recovery
 
