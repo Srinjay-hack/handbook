@@ -1,20 +1,30 @@
 package dev.handbook.design.booking;
 
-import java.time.*;
-import java.util.*;
-import java.util.concurrent.*;
-import java.util.concurrent.atomic.*;
-import java.util.function.*;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 
-/** Q255: standalone, single-JVM learning model. */
+/** Q255: single-JVM seat allocation only; a real cluster needs a DB constraint. */
 public final class BookingDesign {
   private BookingDesign() {}
 
-public static final class TicketBooking {
-    private final Set<String> booked=new HashSet<>();
-    public synchronized boolean book(String show,String seat) {
-      return booked.add(show+":"+seat);
+  public record SeatKey(String show, String seat) {
+    public SeatKey {
+      if (show == null || show.isBlank() || seat == null || seat.isBlank()) {
+        throw new IllegalArgumentException("show and seat must be nonempty");
+      }
     }
-    public synchronized boolean isBooked(String show,String seat){return booked.contains(show+":"+seat);}
+  }
+
+  public static final class TicketBooking {
+    private final Set<SeatKey> booked = new HashSet<>();
+
+    public synchronized boolean book(String show, String seat) {
+      return booked.add(new SeatKey(show, seat));
+    }
+
+    public synchronized boolean isBooked(String show, String seat) {
+      return booked.contains(new SeatKey(show, seat));
+    }
   }
 }
