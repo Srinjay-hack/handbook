@@ -28,4 +28,16 @@ class Q260Test {
     assertEquals(3,p.history().size());
     assertThrows(IllegalStateException.class,()->p.transition("INV-1",InvoiceDesign.InvoiceStatus.SUBMITTED));
   }
+
+  @Test void onlyExplicitStateEdgesAreAllowed() {
+    var pipeline=new InvoiceDesign.InvoicePipeline();
+    assertTrue(pipeline.accept("inv2"));
+    assertThrows(IllegalStateException.class,()->pipeline.transition("inv2",InvoiceDesign.InvoiceStatus.CONFIRMED));
+    assertThrows(IllegalStateException.class,()->pipeline.transition("inv2",InvoiceDesign.InvoiceStatus.ACCEPTED));
+    assertEquals(1,pipeline.history().size());
+    pipeline.transition("inv2",InvoiceDesign.InvoiceStatus.FAILED);
+    assertThrows(IllegalStateException.class,()->pipeline.transition("inv2",InvoiceDesign.InvoiceStatus.SUBMITTED));
+    assertEquals(2,pipeline.history().size());
+  }
+
 }
