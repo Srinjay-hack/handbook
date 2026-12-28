@@ -32,6 +32,8 @@ This is a structured learning resource for developers preparing for **Java devel
 | 12 | [Low-level design (LLD) and system design interview questions](chapters/12-low-level-system-design.md) | Q249–Q263 | 15 |
 | 13 | [High-Level Design (HLD) — 15 scalable distributed systems](chapters/13-hld/README.md) | Q264–Q278 | 15 |
 
+**HLD visual learning:** Chapter 13 now contains **60 domain-specific Mermaid diagrams** (four per design): system component architecture, end-to-end request sequence, entity relationships, and failures/recovery. [See how to read them](chapters/13-hld/README.md#how-to-read-the-expanded-diagrams).
+
 ## Project architecture: SOLID and ACID
 
 The sample applications are **split into controllers, services, domain models, ports/adapters, repository interfaces, and focused JPA entities** rather than putting every concern into one large Java file. Chapter 13 adds a [Spring Boot Order/Invoice SOLID example](examples/ch13-hld-order-invoice/README.md) with ACID tests. See the [SOLID + ACID architecture guide](SOLID_ACID_ARCHITECTURE.md) for the package trees, dependency boundaries, and a transactional invoice/outbox example that demonstrates atomic commit/rollback. Note that in-memory exercises are not ACID databases.
