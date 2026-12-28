@@ -33,4 +33,19 @@ class Q251Test {
       new WorkflowDesign.Workflow.Task("x",List.of("y"),()->{}),
       new WorkflowDesign.Workflow.Task("y",List.of("x"),()->{}))));
   }
+
+  @Test void cycleAndMissingDependenciesCannotRunAnyTask() {
+    var count=new AtomicInteger();
+    var workflow=new WorkflowDesign.Workflow(Runnable::run);
+    assertThrows(IllegalArgumentException.class,()->workflow.run(List.of(
+      new WorkflowDesign.Workflow.Task("early",List.of(),count::incrementAndGet),
+      new WorkflowDesign.Workflow.Task("x",List.of("y"),count::incrementAndGet),
+      new WorkflowDesign.Workflow.Task("y",List.of("x"),count::incrementAndGet))));
+    assertEquals(0,count.get(),"invalid DAG must not run independent tasks");
+    assertThrows(IllegalArgumentException.class,()->workflow.run(List.of(
+      new WorkflowDesign.Workflow.Task("early",List.of(),count::incrementAndGet),
+      new WorkflowDesign.Workflow.Task("x",List.of("missing"),count::incrementAndGet))));
+    assertEquals(0,count.get());
+  }
+
 }
