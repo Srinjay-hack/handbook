@@ -33,7 +33,7 @@ flowchart LR
   Download --> CDN[Authorized signed download]
 ```
 
-**Responsibility map.** Auth/WAF → Spring upload coordinator → Object storage multipart upload → Metadata PostgreSQL → Kafka scan/transform events → Antivirus+document workers → CDN authorized download. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
+**Architecture walkthrough:** Files bypass the Spring application via signed multipart URLs. Metadata is committed separately and scanned asynchronously; the download API must refuse documents until checksum validation and malware scanning are complete.
 
 ### Detailed end-to-end request sequence
 
