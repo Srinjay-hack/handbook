@@ -29,7 +29,7 @@ flowchart LR
   Recon --> Ledger
 ```
 
-**Responsibility map.** API gateway / auth → Payment orchestrator → PCI-isolated token vault / PSP adapter → Transactional ledger DB → Outbox + Kafka settlement events → Fraud/risk service → Reconciliation worker. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
+**Architecture walkthrough:** Payment authorization through a PSP is not a ledger commit. Keep balanced financial postings in the transactional ledger, track PSP attempts separately, and reconcile ambiguous provider outcomes before issuing any duplicate capture.
 
 ### Detailed end-to-end request sequence
 
