@@ -1,6 +1,16 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
-import mermaid from "mermaid";
+import { JSDOM } from "jsdom";
+
+// Mermaid's flowchart/class sanitizer needs a browser DOM even for parsing.
+// Initialize DOM before dynamically importing Mermaid; otherwise the Node
+// module exposes an uninitialized DOMPurify factory (no addHook method).
+const browser = new JSDOM("<!doctype html><html><body></body></html>");
+globalThis.window = browser.window;
+globalThis.document = browser.window.document;
+globalThis.navigator = browser.window.navigator;
+globalThis.Element = browser.window.Element;
+const { default: mermaid } = await import("mermaid");
 
 const root = process.argv[2] || ".site-docs";
 const files = [];
