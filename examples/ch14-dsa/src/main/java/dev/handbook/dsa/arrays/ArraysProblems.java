@@ -28,5 +28,5 @@ public final class ArraysProblems {
 // Q286: Majority element
  public static OptionalInt majority(int[] a){int count=0,candidate=0;for(int v:a){if(count==0)candidate=v;count+=v==candidate?1:-1;}if(a.length==0)return OptionalInt.empty();int occurrences=0;for(int v:a)if(v==candidate)occurrences++;return occurrences>a.length/2?OptionalInt.of(candidate):OptionalInt.empty();}
  // Local test helpers intentionally expose only behavior, not infrastructure.
- private static int[] rotateCopy(int[] a,int k){rotate(a,k);return a;} private static int[] moved(int[] a){moveZeros(a);return a;}
+ public static int[] rotateCopy(int[] a,int k){rotate(a,k);return a;} public static int[] moved(int[] a){moveZeros(a);return a;}
 }
