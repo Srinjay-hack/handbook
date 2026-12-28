@@ -13,7 +13,16 @@ All eight solutions are Java 17 code in the linked source. Linked-list and tree 
 **Optimized implementation:**
 
 ```java
-public static Node reverse(Node head){Node prev=null;while(head!=null){Node next=head.next;head.next=prev;prev=head;head=next;}return prev;}
+public static Node reverse(Node head) {
+    Node prev=null;
+    while(head!=null) {
+        Node next=head.next;
+        head.next=prev;
+        prev=head;
+        head=next;
+    }
+    return prev;
+}
 ```
 
 **Dry run and invariant:** 1→2→3: redirect each next to predecessor, yielding 3→2→1.
@@ -37,7 +46,15 @@ public static Node reverse(Node head){Node prev=null;while(head!=null){Node next
 **Optimized implementation:**
 
 ```java
-public static boolean hasCycle(Node head){Node slow=head,fast=head;while(fast!=null&&fast.next!=null){slow=slow.next;fast=fast.next.next;if(slow==fast)return true;}return false;}
+public static boolean hasCycle(Node head) {
+    Node slow=head,fast=head;
+    while(fast!=null&&fast.next!=null) {
+        slow=slow.next;
+        fast=fast.next.next;
+        if(slow==fast)return true;
+    }
+    return false;
+}
 ```
 
 **Dry run and invariant:** Slow moves 1 hop; fast 2; they meet only when cycle exists.
@@ -61,7 +78,14 @@ public static boolean hasCycle(Node head){Node slow=head,fast=head;while(fast!=n
 **Optimized implementation:**
 
 ```java
-public static Node middle(Node head){Node slow=head,fast=head;while(fast!=null&&fast.next!=null){slow=slow.next;fast=fast.next.next;}return slow;}
+public static Node middle(Node head) {
+    Node slow=head,fast=head;
+    while(fast!=null&&fast.next!=null) {
+        slow=slow.next;
+        fast=fast.next.next;
+    }
+    return slow;
+}
 ```
 
 **Dry run and invariant:** For five nodes slow reaches third as fast reaches end.
@@ -85,7 +109,22 @@ public static Node middle(Node head){Node slow=head,fast=head;while(fast!=null&&
 **Optimized implementation:**
 
 ```java
-public static Node merge(Node a,Node b){Node dummy=new Node(0),tail=dummy;while(a!=null&&b!=null){if(a.val<=b.val){tail.next=a;a=a.next;}else{tail.next=b;b=b.next;}tail=tail.next;}tail.next=a!=null?a:b;return dummy.next;}
+public static Node merge(Node a,Node b) {
+    Node dummy=new Node(0),tail=dummy;
+    while(a!=null&&b!=null) {
+        if(a.val<=b.val) {
+            tail.next=a;
+            a=a.next;
+        }
+        else {
+            tail.next=b;
+            b=b.next;
+        }
+        tail=tail.next;
+    }
+    tail.next=a!=null?a:b;
+    return dummy.next;
+}
 ```
 
 **Dry run and invariant:** Pick smaller head repeatedly until one list exhausted; splice remainder.
@@ -109,7 +148,22 @@ public static Node merge(Node a,Node b){Node dummy=new Node(0),tail=dummy;while(
 **Optimized implementation:**
 
 ```java
-public static Node removeNth(Node head,int n){if(n<1)throw new IllegalArgumentException();Node dummy=new Node(0);dummy.next=head;Node fast=dummy,slow=dummy;for(int i=0;i<n;i++){fast=fast.next;if(fast==null)throw new IllegalArgumentException();}while(fast.next!=null){fast=fast.next;slow=slow.next;}slow.next=slow.next.next;return dummy.next;}
+public static Node removeNth(Node head,int n) {
+    if(n<1)throw new IllegalArgumentException();
+    Node dummy=new Node(0);
+    dummy.next=head;
+    Node fast=dummy,slow=dummy;
+    for(int i=0;i<n;i++) {
+        fast=fast.next;
+        if(fast==null)throw new IllegalArgumentException();
+    }
+    while(fast.next!=null) {
+        fast=fast.next;
+        slow=slow.next;
+    }
+    slow.next=slow.next.next;
+    return dummy.next;
+}
 ```
 
 **Dry run and invariant:** Advance fast by 2; move both until fast last, remove 4.
@@ -133,7 +187,12 @@ public static Node removeNth(Node head,int n){if(n<1)throw new IllegalArgumentEx
 **Optimized implementation:**
 
 ```java
-public static boolean palindrome(Node head){List<Integer> a=new ArrayList<>();for(Node p=head;p!=null;p=p.next)a.add(p.val);for(int l=0,r=a.size()-1;l<r;l++,r--)if(!a.get(l).equals(a.get(r)))return false;return true;}
+public static boolean palindrome(Node head) {
+    List<Integer> a=new ArrayList<>();
+    for(Node p=head;p!=null;p=p.next)a.add(p.val);
+    for(int l=0,r=a.size()-1;l<r;l++,r--)if(!a.get(l).equals(a.get(r)))return false;
+    return true;
+}
 ```
 
 **Dry run and invariant:** 1,2,2,1 → pairs (1,1),(2,2) match.
@@ -157,7 +216,14 @@ public static boolean palindrome(Node head){List<Integer> a=new ArrayList<>();fo
 **Optimized implementation:**
 
 ```java
-public static Node intersection(Node a,Node b){Node p=a,q=b;while(p!=q){p=p==null?b:p.next;q=q==null?a:q.next;}return p;}
+public static Node intersection(Node a,Node b) {
+    Node p=a,q=b;
+    while(p!=q) {
+        p=p==null?b:p.next;
+        q=q==null?a:q.next;
+    }
+    return p;
+}
 ```
 
 **Dry run and invariant:** Pointers switch heads on null and traverse equal combined lengths.
@@ -181,7 +247,19 @@ public static Node intersection(Node a,Node b){Node p=a,q=b;while(p!=q){p=p==nul
 **Optimized implementation:**
 
 ```java
-public static Node addNumbers(Node a,Node b){Node dummy=new Node(0),t=dummy;int carry=0;while(a!=null||b!=null||carry!=0){int sum=carry+(a==null?0:a.val)+(b==null?0:b.val);t.next=new Node(sum%10);t=t.next;carry=sum/10;if(a!=null)a=a.next;if(b!=null)b=b.next;}return dummy.next;}
+public static Node addNumbers(Node a,Node b) {
+    Node dummy=new Node(0),t=dummy;
+    int carry=0;
+    while(a!=null||b!=null||carry!=0) {
+        int sum=carry+(a==null?0:a.val)+(b==null?0:b.val);
+        t.next=new Node(sum%10);
+        t=t.next;
+        carry=sum/10;
+        if(a!=null)a=a.next;
+        if(b!=null)b=b.next;
+    }
+    return dummy.next;
+}
 ```
 
 **Dry run and invariant:** 342+465=807, reversed digits [7,0,8].
