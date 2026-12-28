@@ -14,42 +14,71 @@
 
 Assume 25,000 daily active clients × 30 primary operations/day → **750,000 operations/day** or **8.7 average ops/s**. Model 8× peak → **69.4 peak writes/operations per second**. Assume payload 900 bytes → **0.63 GiB/day ingress**, **0.06 TB raw for 90-day retention**. If reads outnumber writes by 3:1, provision to model **208.3 peak reads/s**. These are interview examples, not measured facts. Raw calculations exclude compression, indexes, replication, backups, binary blobs and tiering; revise if logs/objects have different sizes.
 
-## High-level architecture diagram
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Clients[Clients / agents] --> Edge[WAF + Global / L7 load balancer]
-  Edge --> Api[Stateless Spring Boot services]
-  Api --> Cache[(Distributed cache / read model)]
-  Api --> DB[(Authoritative database)]
-  DB --> Relay[Outbox relay / CDC]
-  Relay --> Queue[(Kafka / ActiveMQ or queue)]
-  Queue --> Worker[Bounded worker group]
-  Worker --> External[Downstream adapter / storage]
-  Worker --> DB
-  DB --> Backup[(Replicas, PITR backups)]
+  Admin --> API[Job definition API]
+  API --> Jobs[(Job definitions SQL)]
+  Clock[Due-time scanner] --> Lease[(Job runs and DB leases)]
+  Jobs --> Clock
+  Lease --> Queue[(Kafka / Artemis run queue)]
+  Queue --> Workers[Isolated worker pools]
+  Workers --> Target[External task adapter]
+  Workers --> Lease
+  Recover[Lease expiry reaper] --> Lease
+  Lease --> Retry[Retry / DLQ controller]
+  Retry --> Queue
+  Workers --> Metrics[Run telemetry]
 ```
 
-**Domain-specific components:** Schedule control plane → PostgreSQL job/run store → Lease scanner / leader election → Kafka or Artemis run queue → Worker replicas → Run status / retry coordinator → Metrics. The diagram is a conceptual reference, not a recommendation to run every box even for a small MVP.
+**Design walkthrough.** Lease expiry alone is insufficient: zombie workers might still run. Fence tokens must be checked at authoritative state changes and, when possible, by the downstream side-effect destination.
 
-### Core command flow
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
- participant C as Client
- participant A as Spring API
- participant DB as Source of truth
- participant K as Message broker
- participant W as Worker
- C->>A: Authenticated command + idempotency key
- A->>DB: Atomic state/constraint + outbox
- DB-->>A: Commit or conflict
- A-->>C: 2xx/409 with stable resource ID
- DB-->>K: Outbox relay event (may duplicate)
- K->>W: At least once delivery
- W->>DB: Dedup + conditional state transition
- W-->>K: Ack only after durable processing
+  participant S as Scheduler scanner
+  participant D as Job DB
+  participant K as Work queue
+  participant W as Worker A
+  participant X as Worker B
+  S->>D: Claim due run and increment fence token
+  D-->>S: runId with fence token 7
+  S->>K: Publish run event
+  K->>W: Execute run 7
+  W->>D: Heartbeat lease token 7
+  Note over W: Worker stalls past lease
+  X->>D: Claim expired run and increment token 8
+  D-->>X: New ownership token 8
+  W->>D: Try commit with stale token 7
+  D-->>W: Rejected fenced worker
+  X->>D: Commit completion token 8
 ```
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  TENANT ||--o{ JOB : owns
+  JOB ||--o{ JOB_RUN : schedules
+  JOB_RUN ||--o{ JOB_ATTEMPT : tries
+  JOB_RUN {
+    string run_id PK
+    string job_id FK
+    datetime due_at
+    string lease_owner
+    int fence_token
+  }
+  JOB_ATTEMPT {
+    string attempt_id PK
+    string run_id FK
+    int attempt_no
+    string outcome
+  }
+```
+
+**Interpretation:** These are the actual domain records, ownership relationships and consistency keys; compare them with the schema below.
 
 ## APIs and contracts
 
@@ -81,6 +110,25 @@ A local Spring `@Transactional` covers a participating database transaction, **n
 **Partitioning / hotspots.** Partition job queue by jobId/tenant; tenant quotas prevent one customer's long jobs starving others; recurring instances use unique (job_id,due_at).
 
 **Caching.** Cache immutable job definitions briefly; never use cache lock as sole lease authority; authoritative DB lease wins.
+
+### Failure handling and state evolution
+
+```mermaid
+stateDiagram-v2
+  [*] --> SCHEDULED
+  SCHEDULED --> CLAIMED: DB lease token
+  CLAIMED --> RUNNING: worker starts
+  RUNNING --> SUCCEEDED: valid fenced completion
+  RUNNING --> LEASE_EXPIRED: no heartbeat
+  LEASE_EXPIRED --> CLAIMED: new token
+  RUNNING --> RETRY_WAIT: transient failure
+  RETRY_WAIT --> CLAIMED: due retry
+  RUNNING --> DEAD_LETTER: exhausted
+  SCHEDULED --> PAUSED: admin pause
+  PAUSED --> SCHEDULED: resume
+```
+
+**Recovery walkthrough:** Lease expiry alone is insufficient: zombie workers might still run. Fence tokens must be checked at authoritative state changes and, when possible, by the downstream side-effect destination.
 
 ## Availability, disaster recovery and fault tolerance
 
