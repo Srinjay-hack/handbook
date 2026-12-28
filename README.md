@@ -31,6 +31,10 @@ This is a structured learning resource for developers preparing for **Java devel
 | 11 | [Java coding interview questions and output-based exercises](chapters/11-java-coding-output-drills.md) | Q229–Q248 | 20 |
 | 12 | [Low-level design (LLD) and system design interview questions](chapters/12-low-level-system-design.md) | Q249–Q263 | 15 |
 
+## Project architecture: SOLID and ACID
+
+The sample applications are now **split into controllers, services, repository interfaces, JPA entities, and focused implementation classes** rather than putting every concern into one large Java file. See the [SOLID + ACID architecture guide](SOLID_ACID_ARCHITECTURE.md) for the package trees, dependency boundaries, and a transactional invoice/outbox example that demonstrates atomic commit/rollback. Note that in-memory exercises are not ACID databases.
+
 ## How to prepare for Java SDE 2 interviews
 
 1. **Start with fundamentals:** Java OOP, collections, strings, exceptions, streams and JVM execution (Chapters 01–04 and 06).
@@ -67,7 +71,7 @@ The questions are an interview-preparation synthesis based on engineering concep
 
 ## Repository navigation and maintenance
 
-- [263-question bank](QUESTIONS.md) · [Study roadmap](ROADMAP.md) · [GitHub Actions CI](.github/workflows/maven-ci.yml) · [CI guide](CI.md)
+- [263-question bank](QUESTIONS.md) · [Study roadmap](ROADMAP.md) · [SOLID and ACID architecture](SOLID_ACID_ARCHITECTURE.md) · [GitHub Actions CI](.github/workflows/maven-ci.yml) · [CI guide](CI.md)
 - [Discoverability and SEO maintenance](DISCOVERABILITY.md) — repository metadata, search-friendly titles and measurement.
 - **Contributions:** suggest corrected explanations, additional tests or interview follow-up cases through GitHub issues and pull requests. Keep code and guarantees version-specific and testable.
 
