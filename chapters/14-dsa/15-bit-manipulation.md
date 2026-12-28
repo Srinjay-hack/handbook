@@ -85,7 +85,11 @@ public static boolean powerOfTwo(int n){return n>0&&(n&(n-1))==0;}
 **Optimized runnable implementation:**
 
 ```java
-public static int missingXor(int[] a){int x=a.length;for(int i=0;i<a.length;i++)x^=i^a[i];return x;}
+public static int missingXor(int[] a) {
+    int x=a.length;
+    for(int i=0;i<a.length;i++)x^=i^a[i];
+    return x;
+}
 ```
 
 **Invariant and dry run:** XOR all 0..n with present numbers; pairs cancel, missing remains.
@@ -109,7 +113,14 @@ public static int missingXor(int[] a){int x=a.length;for(int i=0;i<a.length;i++)
 **Optimized runnable implementation:**
 
 ```java
-public static int reverseBits(int n){int out=0;for(int i=0;i<32;i++){out=(out<<1)|(n&1);n>>>=1;}return out;}
+public static int reverseBits(int n) {
+    int out=0;
+    for(int i=0;i<32;i++) {
+        out=(out<<1)|(n&1);
+        n>>>=1;
+    }
+    return out;
+}
 ```
 
 **Invariant and dry run:** Bit0 of value1 moves to bit31, producing Integer.MIN_VALUE.
@@ -157,7 +168,12 @@ public static int hamming(int x,int y){return Integer.bitCount(x^y);}
 **Optimized runnable implementation:**
 
 ```java
-public static List<Integer> masks(int n){if(n<0||n>20)throw new IllegalArgumentException();List<Integer> out=new ArrayList<>();for(int mask=0;mask<(1<<n);mask++)out.add(mask);return out;}
+public static List<Integer> masks(int n) {
+    if(n<0||n>20)throw new IllegalArgumentException();
+    List<Integer> out=new ArrayList<>();
+    for(int mask=0;mask<(1<<n);mask++)out.add(mask);
+    return out;
+}
 ```
 
 **Invariant and dry run:** n=3 yields masks binary 000 through 111.
@@ -181,7 +197,14 @@ public static List<Integer> masks(int n){if(n<0||n>20)throw new IllegalArgumentE
 **Optimized runnable implementation:**
 
 ```java
-public static int add(int a,int b){while(b!=0){int carry=(a&b)<<1;a=a^b;b=carry;}return a;}
+public static int add(int a,int b) {
+    while(b!=0) {
+        int carry=(a&b)<<1;
+        a=a^b;
+        b=carry;
+    }
+    return a;
+}
 ```
 
 **Invariant and dry run:** 5^7 gives provisional bits; (5&7)<<1 carries until none.
