@@ -4,6 +4,7 @@ from pathlib import Path, PurePosixPath
 import posixpath
 import re
 import shutil
+from format_snippets import format_compact_java_blocks
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / ".site-docs"
@@ -58,7 +59,7 @@ def copy_doc(source: Path, destination: Path, virtual_path: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     if source.suffix.lower() == ".md":
         destination.write_text(
-            preserve_question_anchors(rewrite_markdown(source.read_text(encoding="utf-8"), virtual_path)),
+            format_compact_java_blocks(preserve_question_anchors(rewrite_markdown(source.read_text(encoding="utf-8"), virtual_path))),
             encoding="utf-8",
         )
     else:
@@ -75,6 +76,7 @@ def main() -> None:
     # Do not stage a second root README.md: MkDocs excludes it as an index collision.
     copy_doc(ROOT / "README.md", DEST / "index.md", Path("index.md"))
     copy_doc(ROOT / "site/README.md", DEST / "site/README.md", Path("site/README.md"))
+    copy_doc(ROOT / "site/assets/stylesheets/code.css", DEST / "assets/stylesheets/code.css", Path("assets/stylesheets/code.css"))
     copied = 0
     for folder in ("chapters", "examples"):
         base = ROOT / folder
