@@ -13,7 +13,11 @@ Each method is Java 17 source; the baseline describes a different algorithm or s
 **Optimized runnable implementation:**
 
 ```java
-public static int single(int[] a){int x=0;for(int n:a)x^=n;return x;}
+public static int single(int[] a) {
+    int x=0;
+    for(int n:a)x^=n;
+    return x;
+}
 ```
 
 **Invariant and dry run:** 4^1^2^1^2 = 4 because x^x=0.
@@ -37,7 +41,14 @@ public static int single(int[] a){int x=0;for(int n:a)x^=n;return x;}
 **Optimized runnable implementation:**
 
 ```java
-public static int setBits(int x){int count=0;while(x!=0){x&=x-1;count++;}return count;}
+public static int setBits(int x) {
+    int count=0;
+    while(x!=0) {
+        x&=x-1;
+        count++;
+    }
+    return count;
+}
 ```
 
 **Invariant and dry run:** 11 binary 1011: clear lowest set bit three times.
@@ -61,7 +72,9 @@ public static int setBits(int x){int count=0;while(x!=0){x&=x-1;count++;}return 
 **Optimized runnable implementation:**
 
 ```java
-public static boolean powerOfTwo(int n){return n>0&&(n&(n-1))==0;}
+public static boolean powerOfTwo(int n) {
+    return n>0&&(n&(n-1))==0;
+}
 ```
 
 **Invariant and dry run:** 16 binary 10000 has one set bit; 12 binary 1100 has two.
@@ -144,7 +157,9 @@ public static int reverseBits(int n) {
 **Optimized runnable implementation:**
 
 ```java
-public static int hamming(int x,int y){return Integer.bitCount(x^y);}
+public static int hamming(int x,int y) {
+    return Integer.bitCount(x^y);
+}
 ```
 
 **Invariant and dry run:** 1=001 and 4=100 differ in two bit positions.
