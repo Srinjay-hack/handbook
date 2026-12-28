@@ -1,6 +1,8 @@
 # HLD 12 — Centralized Logging and Observability Pipeline
 
-[Chapter 13 overview](../README.md) · [Complete handbook](../../../README.md)
+**Interview question Q275 of 278.**
+
+[Chapter 13 overview](README.md) · [Complete handbook](../../README.md)
 
 ## Functional and non-functional requirements
 
