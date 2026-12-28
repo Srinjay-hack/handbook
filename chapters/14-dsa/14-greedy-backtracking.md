@@ -13,7 +13,14 @@ Each method is Java 17 source; the baseline describes a different algorithm or s
 **Optimized runnable implementation:**
 
 ```java
-public static boolean canJump(int[] a){int far=0;for(int i=0;i<a.length;i++){if(i>far)return false;far=Math.max(far,i+a[i]);}return true;}
+public static boolean canJump(int[] a) {
+    int far=0;
+    for(int i=0;i<a.length;i++) {
+        if(i>far)return false;
+        far=Math.max(far,i+a[i]);
+    }
+    return true;
+}
 ```
 
 **Invariant and dry run:** Reach index0→2, index1 extends far to4, goal reachable.
@@ -37,7 +44,20 @@ public static boolean canJump(int[] a){int far=0;for(int i=0;i<a.length;i++){if(
 **Optimized runnable implementation:**
 
 ```java
-public static int minJumps(int[] a){if(a.length<=1)return 0;int jumps=0,end=0,far=0;for(int i=0;i<a.length-1;i++){if(i>far)return -1;far=Math.max(far,i+a[i]);if(i==end){if(far==end)return -1;jumps++;end=far;}}return end>=a.length-1?jumps:-1;}
+public static int minJumps(int[] a) {
+    if(a.length<=1)return 0;
+    int jumps=0,end=0,far=0;
+    for(int i=0;i<a.length-1;i++) {
+        if(i>far)return -1;
+        far=Math.max(far,i+a[i]);
+        if(i==end) {
+            if(far==end)return -1;
+            jumps++;
+            end=far;
+        }
+    }
+    return end>=a.length-1?jumps:-1;
+}
 ```
 
 **Invariant and dry run:** 0 reaches indices1–2; index1 extends next layer to4 → 2 jumps.
@@ -61,7 +81,16 @@ public static int minJumps(int[] a){if(a.length<=1)return 0;int jumps=0,end=0,fa
 **Optimized runnable implementation:**
 
 ```java
-public static int eraseOverlap(int[][] in){int[][] a=in.clone();Arrays.sort(a,Comparator.comparingInt(x->x[1]));int end=Integer.MIN_VALUE,count=0;for(int[] x:a){if(x[0]>=end)end=x[1];else count++;}return count;}
+public static int eraseOverlap(int[][] in) {
+    int[][] a=in.clone();
+    Arrays.sort(a,Comparator.comparingInt(x->x[1]));
+    int end=Integer.MIN_VALUE,count=0;
+    for(int[] x:a) {
+        if(x[0]>=end)end=x[1];
+        else count++;
+    }
+    return count;
+}
 ```
 
 **Invariant and dry run:** Keep [1,2],[2,3],[3,4], remove [1,3].
@@ -85,7 +114,22 @@ public static int eraseOverlap(int[][] in){int[][] a=in.clone();Arrays.sort(a,Co
 **Optimized runnable implementation:**
 
 ```java
-public static int[][] mergeIntervals(int[][] intervals){if(intervals.length==0)return new int[0][];int[][] a=Arrays.stream(intervals).map(int[]::clone).toArray(int[][]::new);Arrays.sort(a,Comparator.comparingInt(x->x[0]));List<int[]> out=new ArrayList<>();int[] cur=a[0];for(int i=1;i<a.length;i++){if(a[i][0]<=cur[1])cur[1]=Math.max(cur[1],a[i][1]);else{out.add(cur);cur=a[i];}}out.add(cur);return out.toArray(new int[0][]);}
+public static int[][] mergeIntervals(int[][] intervals) {
+    if(intervals.length==0)return new int[0][];
+    int[][] a=Arrays.stream(intervals).map(int[]::clone).toArray(int[][]::new);
+    Arrays.sort(a,Comparator.comparingInt(x->x[0]));
+    List<int[]> out=new ArrayList<>();
+    int[] cur=a[0];
+    for(int i=1;i<a.length;i++) {
+        if(a[i][0]<=cur[1])cur[1]=Math.max(cur[1],a[i][1]);
+        else {
+            out.add(cur);
+            cur=a[i];
+        }
+    }
+    out.add(cur);
+    return out.toArray(new int[0][]);
+}
 ```
 
 **Invariant and dry run:** [1,3] overlaps [2,6] → [1,6], [8,10] separate.
@@ -109,7 +153,19 @@ public static int[][] mergeIntervals(int[][] intervals){if(intervals.length==0)r
 **Optimized runnable implementation:**
 
 ```java
-public static List<List<Integer>> subsets(int[] a){List<List<Integer>> out=new ArrayList<>();out.add(List.of());for(int x:a){int size=out.size();for(int i=0;i<size;i++){List<Integer> next=new ArrayList<>(out.get(i));next.add(x);out.add(next);}}return out;}
+public static List<List<Integer>> subsets(int[] a) {
+    List<List<Integer>> out=new ArrayList<>();
+    out.add(List.of());
+    for(int x:a) {
+        int size=out.size();
+        for(int i=0;i<size;i++) {
+            List<Integer> next=new ArrayList<>(out.get(i));
+            next.add(x);
+            out.add(next);
+        }
+    }
+    return out;
+}
 ```
 
 **Invariant and dry run:** Start [{}], add1 → {},{1}; add2 → {},{1},{2},{1,2}.
@@ -133,7 +189,28 @@ public static List<List<Integer>> subsets(int[] a){List<List<Integer>> out=new A
 **Optimized runnable implementation:**
 
 ```java
-public static List<String> parentheses(int n){if(n<0)throw new IllegalArgumentException();List<String> out=new ArrayList<>();gen(n,0,0,new StringBuilder(),out);return out;}private static void gen(int n,int open,int close,StringBuilder s,List<String> out){if(s.length()==2*n){out.add(s.toString());return;}if(open<n){s.append('(');gen(n,open+1,close,s,out);s.deleteCharAt(s.length()-1);}if(close<open){s.append(')');gen(n,open,close+1,s,out);s.deleteCharAt(s.length()-1);}}
+public static List<String> parentheses(int n) {
+    if(n<0)throw new IllegalArgumentException();
+    List<String> out=new ArrayList<>();
+    gen(n,0,0,new StringBuilder(),out);
+    return out;
+}
+private static void gen(int n,int open,int close,StringBuilder s,List<String> out) {
+    if(s.length()==2*n) {
+        out.add(s.toString());
+        return;
+    }
+    if(open<n) {
+        s.append('(');
+        gen(n,open+1,close,s,out);
+        s.deleteCharAt(s.length()-1);
+    }
+    if(close<open) {
+        s.append(')');
+        gen(n,open,close+1,s,out);
+        s.deleteCharAt(s.length()-1);
+    }
+}
 ```
 
 **Invariant and dry run:** For n=2 recurse '(' then '(' or ')' ensuring close≤open → (()),()().
@@ -157,7 +234,24 @@ public static List<String> parentheses(int n){if(n<0)throw new IllegalArgumentEx
 **Optimized runnable implementation:**
 
 ```java
-public static List<List<Integer>> permutations(int[] a){List<List<Integer>> out=new ArrayList<>();perm(a,new boolean[a.length],new ArrayList<>(),out);return out;}private static void perm(int[] a,boolean[] used,List<Integer> cur,List<List<Integer>> out){if(cur.size()==a.length){out.add(new ArrayList<>(cur));return;}for(int i=0;i<a.length;i++)if(!used[i]){used[i]=true;cur.add(a[i]);perm(a,used,cur,out);cur.remove(cur.size()-1);used[i]=false;}}
+public static List<List<Integer>> permutations(int[] a) {
+    List<List<Integer>> out=new ArrayList<>();
+    perm(a,new boolean[a.length],new ArrayList<>(),out);
+    return out;
+}
+private static void perm(int[] a,boolean[] used,List<Integer> cur,List<List<Integer>> out) {
+    if(cur.size()==a.length) {
+        out.add(new ArrayList<>(cur));
+        return;
+    }
+    for(int i=0;i<a.length;i++)if(!used[i]) {
+        used[i]=true;
+        cur.add(a[i]);
+        perm(a,used,cur,out);
+        cur.remove(cur.size()-1);
+        used[i]=false;
+    }
+}
 ```
 
 **Invariant and dry run:** Choose first 1, then 2/3, backtrack; repeat for first 2 and 3.
@@ -181,7 +275,25 @@ public static List<List<Integer>> permutations(int[] a){List<List<Integer>> out=
 **Optimized runnable implementation:**
 
 ```java
-public static List<List<Integer>> combinationSum(int[] nums,int target){if(target<0)throw new IllegalArgumentException();int[] a=Arrays.stream(nums).distinct().sorted().toArray();for(int x:a)if(x<=0)throw new IllegalArgumentException();List<List<Integer>> out=new ArrayList<>();comb(a,0,target,new ArrayList<>(),out);return out;}private static void comb(int[] a,int start,int left,List<Integer> cur,List<List<Integer>> out){if(left==0){out.add(new ArrayList<>(cur));return;}for(int i=start;i<a.length&&a[i]<=left;i++){cur.add(a[i]);comb(a,i,left-a[i],cur,out);cur.remove(cur.size()-1);}}
+public static List<List<Integer>> combinationSum(int[] nums,int target) {
+    if(target<0)throw new IllegalArgumentException();
+    int[] a=Arrays.stream(nums).distinct().sorted().toArray();
+    for(int x:a)if(x<=0)throw new IllegalArgumentException();
+    List<List<Integer>> out=new ArrayList<>();
+    comb(a,0,target,new ArrayList<>(),out);
+    return out;
+}
+private static void comb(int[] a,int start,int left,List<Integer> cur,List<List<Integer>> out) {
+    if(left==0) {
+        out.add(new ArrayList<>(cur));
+        return;
+    }
+    for(int i=start;i<a.length&&a[i]<=left;i++) {
+        cur.add(a[i]);
+        comb(a,i,left-a[i],cur,out);
+        cur.remove(cur.size()-1);
+    }
+}
 ```
 
 **Invariant and dry run:** 7 → [7] or [2,2,3], two combinations.
