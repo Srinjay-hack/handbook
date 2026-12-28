@@ -4,7 +4,7 @@ import java.util.stream.*;
 /** Java 17 algorithms, 8 numbered exercises. */
 public final class TriesProblems{
 private TriesProblems(){}
-private static boolean trieCheck(){Trie t=new Trie();t.insert("apple");return t.search("apple")&&!t.search("app")&&t.startsWith("app");}private static boolean wildcardCheck(){WordDictionary w=new WordDictionary();w.add("bad");w.add("dad");return w.search(".ad")&&!w.search("pad");}
+public static boolean trieCheck(){Trie t=new Trie();t.insert("apple");return t.search("apple")&&!t.search("app")&&t.startsWith("app");}public static boolean wildcardCheck(){WordDictionary w=new WordDictionary();w.add("bad");w.add("dad");return w.search(".ad")&&!w.search("pad");}
 // Q359: Insert and search word
 public static final class Trie {private final T root=new T();private static final class T{Map<Character,T> next=new HashMap<>();boolean terminal;}public void insert(String s){T n=root;for(char c:s.toCharArray())n=n.next.computeIfAbsent(c,k->new T());n.terminal=true;}public boolean search(String s){T n=node(s);return n!=null&&n.terminal;}public boolean startsWith(String s){return node(s)!=null;}private T node(String s){T n=root;for(char c:s.toCharArray()){n=n.next.get(c);if(n==null)return null;}return n;}}
 
