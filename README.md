@@ -4,7 +4,7 @@ A practical Java backend interview preparation repository for developers with ab
 
 **Scope:** Java 8–25, OOP, polymorphism, collections internals, generics, streams, concurrency, JVM/GC, Spring and Spring Boot, transactions, JPA/SQL, Kafka, distributed systems, coding and low-level design.
 
-> **Progress:** 158 of 263 questions have detailed answers (Chapters 1–7). The remaining 105 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
+> **Progress:** 187 of 263 questions have detailed answers (Chapters 1–8). The remaining 76 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
 
 ## Start here
 
@@ -17,6 +17,8 @@ A practical Java backend interview preparation repository for developers with ab
 7. [Chapter 05: Multithreading, concurrency and JMM — Q080–Q114](chapters/05-java-concurrency-memory-model.md) — happens-before, locks, atomic classes, thread pools, CompletableFuture and virtual threads.
 8. [Chapter 06: JVM Internals, Garbage Collection and Performance — Q115–Q134](chapters/06-jvm-gc-performance.md) — heap, metaspace, class loading, JIT, collectors, JFR, thread dumps and production diagnostics.
 9. [Chapter 07: Modern Java 9–25 — Q135–Q158](chapters/07-modern-java-9-to-25.md) — modules, records, sealed types, virtual threads, Java 25 features and safe migrations.
+10. [Chapter 08: Spring Core & Spring Boot — Q159–Q187](chapters/08-spring-core-spring-boot.md) — IoC, bean lifecycle, AOP, auto-configuration, MVC, validation, testing and performance.
+11. [Chapter 08 runnable Spring Boot sample](examples/ch08-spring-boot/README.md) — Java 17 / Boot 3.5 Maven app with tests.
 
 ## Chapter roadmap
 
@@ -29,7 +31,7 @@ A practical Java backend interview preparation repository for developers with ab
 | 05 | [Concurrency and Java Memory Model](chapters/05-java-concurrency-memory-model.md) | Q080–Q114 | 35/35 |
 | 06 | [JVM and GC performance](chapters/06-jvm-gc-performance.md) | Q115–Q134 | 20/20 |
 | 07 | [Modern Java 9–25](chapters/07-modern-java-9-to-25.md) | Q135–Q158 | 24/24 |
-| 08 | Spring Core and Spring Boot | Q159–Q187 | 0/29 |
+| 08 | [Spring Core and Spring Boot](chapters/08-spring-core-spring-boot.md) | Q159–Q187 | 29/29 |
 | 09 | Transactions, SQL and persistence | Q188–Q208 | 0/21 |
 | 10 | Messaging, distributed systems and security | Q209–Q228 | 0/20 |
 | 11 | Code-output and hands-on drills | Q229–Q248 | 0/20 |
