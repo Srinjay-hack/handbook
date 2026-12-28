@@ -29,3 +29,8 @@ The tests are designed to demonstrate:
 The test class deliberately has no `@Transactional`: calling a separate Spring-injected InvoiceWriter bean ensures the service method's proxy owns its transaction and commits/rolls back before the repository assertion runs. Conversely, tests annotated @Transactional can keep one shared transaction and mask the behavior under study.
 
 For real concurrency tests, use **two independent transactions / EntityManagers** and a barrier; don't mistake sequential stale-entity tests for a measured lock wait or genuine racing transaction.
+
+
+## Persistence and ACID responsibilities
+
+The refactor separates `entity/` (JPA objects and `@Version` / `@UniqueConstraint`), `repository/` (Spring Data persistence contracts), and `service/InvoiceWriter` (short transactional use-cases). The database transaction—not a synchronized Java collection—provides atomicity and durability; the configured H2 database is for testing only. Uniqueness protects a consistency invariant, isolation depends on the database and transaction settings, and rollback covers writes made within the same transaction.
