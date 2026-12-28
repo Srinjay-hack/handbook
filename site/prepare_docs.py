@@ -1,37 +1,77 @@
 #!/usr/bin/env python3
-"""Stage the existing GitHub Markdown and Java examples for MkDocs."""
-from pathlib import Path
+"""Stage the existing handbook for MkDocs without changing GitHub Markdown."""
+from pathlib import Path, PurePosixPath
+import posixpath
+import re
 import shutil
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / ".site-docs"
 ROOT_FILES = ("README.md","QUESTIONS.md","ROADMAP.md","SOLID_ACID_ARCHITECTURE.md","CI.md","DISCOVERABILITY.md")
-IGNORED = {"target", ".git", ".github", "__pycache__", ".site-docs", ".site-out", ".venv"}
-EXCLUDED_EXT = {".class",".jar",".pyc",".zip",".db",".sqlite"}
+EXCLUDED_DIRS = {"target", ".git", ".github", "__pycache__", ".site-docs", ".site-out", ".venv"}
+EXCLUDED_EXT = {".class", ".jar", ".pyc", ".zip", ".db", ".sqlite"}
+LINK = re.compile(r"(\]\()([^\s)]+)(\))")
 
-def main():
+def rewrite_markdown(content: str, relative_file: Path) -> str:
+    """Rewrite only links that differ between repository and MkDocs layout.
+
+    MkDocs reserves root index.md, rather than README.md, as the home page.
+    Source links to .github code should open GitHub because hidden directories
+    aren't pages in the generated documentation site.
+    """
+    def replace(match: re.Match) -> str:
+        raw = match.group(2)
+        target, separator, fragment = raw.partition("#")
+        if not target or "://" in target or target.startswith(("/", "mailto:", "data:")):
+            return match.group(0)
+        normalized = posixpath.normpath(
+            posixpath.join(relative_file.parent.as_posix(), target)
+        )
+        if normalized == "README.md":
+            target = posixpath.join(posixpath.dirname(target), "index.md")
+            if target.startswith("index.md") and "/" not in match.group(2):
+                target = "index.md"
+        elif normalized.startswith(".github/"):
+            target = "https://github.com/Srinjay-hack/handbook/blob/main/" + normalized
+        else:
+            return match.group(0)
+        return match.group(1) + target + (separator + fragment if separator else "") + match.group(3)
+    return LINK.sub(replace, content)
+
+def copy_doc(source: Path, destination: Path, virtual_path: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    if source.suffix.lower() == ".md":
+        destination.write_text(
+            rewrite_markdown(source.read_text(encoding="utf-8"), virtual_path),
+            encoding="utf-8",
+        )
+    else:
+        shutil.copy2(source, destination)
+
+def main() -> None:
     if DEST.exists():
         shutil.rmtree(DEST)
     DEST.mkdir(parents=True)
-    for file in ROOT_FILES:
-        shutil.copy2(ROOT / file, DEST / file)
-    # Both copies intentionally remain: index is Home, README keeps existing relative links alive.
-    shutil.copy2(ROOT / "README.md", DEST / "index.md")
-    count = 0
-    for directory in ("chapters", "examples"):
-        base = ROOT / directory
+    for name in ROOT_FILES:
+        if name == "README.md":
+            continue
+        copy_doc(ROOT / name, DEST / name, Path(name))
+    # Do not stage a second root README.md: MkDocs excludes it as an index collision.
+    copy_doc(ROOT / "README.md", DEST / "index.md", Path("index.md"))
+    copied = 0
+    for folder in ("chapters", "examples"):
+        base = ROOT / folder
         if not base.is_dir():
-            raise RuntimeError("Missing source directory: " + directory)
-        for source in base.rglob("*"):
-            if not source.is_file() or any(p in IGNORED for p in source.relative_to(base).parts):
+            raise RuntimeError("Missing source directory: " + folder)
+        for src in base.rglob("*"):
+            if not src.is_file() or EXCLUDED_DIRS.intersection(src.relative_to(base).parts):
                 continue
-            if source.suffix.lower() in EXCLUDED_EXT:
+            if src.suffix.lower() in EXCLUDED_EXT:
                 continue
-            target = DEST / source.relative_to(ROOT)
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source,target)
-            count += 1
-    print("Staged",count,"chapter/example files and",len(ROOT_FILES)+1,"root documents")
+            rel = src.relative_to(ROOT)
+            copy_doc(src, DEST / rel, rel)
+            copied += 1
+    print(f"Staged {copied} chapter/example files + root homepage for MkDocs")
 
 if __name__ == "__main__":
     main()
