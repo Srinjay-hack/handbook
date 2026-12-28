@@ -4,7 +4,7 @@ A practical Java backend interview preparation repository for developers with ab
 
 **Scope:** Java 8–25, OOP, polymorphism, collections internals, generics, streams, concurrency, JVM/GC, Spring and Spring Boot, transactions, JPA/SQL, Kafka, distributed systems, coding and low-level design.
 
-> **Progress:** 248 of 263 questions have detailed answers (Chapters 1–11). The remaining 15 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
+> **Progress:** 263 of 263 questions have authored answers (Chapters 1–12). All 12 chapter drafts are complete. Examples are educational; automated compilation and end-to-end integration tests have not yet been verified.
 
 ## Start here
 
@@ -25,6 +25,8 @@ A practical Java backend interview preparation repository for developers with ab
 15. [Chapter 10 Java reliability test lab](examples/ch10-reliability-lab/README.md) — Maven tests for idempotency, retries and bulkheads.
 16. [Chapter 11: Java coding and output drills — Q229–Q248](chapters/11-java-coding-output-drills.md) — output traces, data structures, concurrency, streams and coding solutions.
 17. [Chapter 11 Java/JUnit coding lab](examples/ch11-java-coding/README.md) — executable Java implementations and focused tests; Spring REST tests are in Chapter 08.
+18. [Chapter 12: Low-Level Design & System Design — Q249–Q263](chapters/12-low-level-system-design.md) — 15 designs with diagrams, invariants, concurrency and failure recovery.
+19. [Chapter 12 runnable Java/JUnit design lab](examples/ch12-system-design/README.md) — single-JVM reference implementations and 15 focused JUnit tests.
 
 ## Chapter roadmap
 
@@ -41,7 +43,7 @@ A practical Java backend interview preparation repository for developers with ab
 | 09 | [Transactions, SQL and persistence](chapters/09-transactions-jpa-sql.md) | Q188–Q208 | 21/21 |
 | 10 | [Messaging, distributed systems and security](chapters/10-messaging-distributed-security.md) | Q209–Q228 | 20/20 |
 | 11 | [Code-output and hands-on drills](chapters/11-java-coding-output-drills.md) | Q229–Q248 | 20/20 |
-| 12 | LLD and system design | Q249–Q263 | 0/15 |
+| 12 | [LLD and system design](chapters/12-low-level-system-design.md) | Q249–Q263 | 15/15 |
 
 ## Answer format
 
