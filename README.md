@@ -4,7 +4,7 @@ A practical Java backend interview preparation repository for developers with ab
 
 **Scope:** Java 8–25, OOP, polymorphism, collections internals, generics, streams, concurrency, JVM/GC, Spring and Spring Boot, transactions, JPA/SQL, Kafka, distributed systems, coding and low-level design.
 
-> **Progress:** 134 of 263 questions have detailed answers (Chapters 1–6). The remaining 129 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
+> **Progress:** 158 of 263 questions have detailed answers (Chapters 1–7). The remaining 105 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
 
 ## Start here
 
@@ -16,6 +16,7 @@ A practical Java backend interview preparation repository for developers with ab
 6. [Chapter 04: Java Functional Programming & Streams — Q060–Q079](chapters/04-java-functional-programming-streams.md) — lambdas, pipeline internals, collectors, reductions and parallel stream traps.
 7. [Chapter 05: Multithreading, concurrency and JMM — Q080–Q114](chapters/05-java-concurrency-memory-model.md) — happens-before, locks, atomic classes, thread pools, CompletableFuture and virtual threads.
 8. [Chapter 06: JVM Internals, Garbage Collection and Performance — Q115–Q134](chapters/06-jvm-gc-performance.md) — heap, metaspace, class loading, JIT, collectors, JFR, thread dumps and production diagnostics.
+9. [Chapter 07: Modern Java 9–25 — Q135–Q158](chapters/07-modern-java-9-to-25.md) — modules, records, sealed types, virtual threads, Java 25 features and safe migrations.
 
 ## Chapter roadmap
 
@@ -27,7 +28,7 @@ A practical Java backend interview preparation repository for developers with ab
 | 04 | [Java 8 functional programming & streams](chapters/04-java-functional-programming-streams.md) | Q060–Q079 | 20/20 |
 | 05 | [Concurrency and Java Memory Model](chapters/05-java-concurrency-memory-model.md) | Q080–Q114 | 35/35 |
 | 06 | [JVM and GC performance](chapters/06-jvm-gc-performance.md) | Q115–Q134 | 20/20 |
-| 07 | Modern Java 9–25 | Q135–Q158 | 0/24 |
+| 07 | [Modern Java 9–25](chapters/07-modern-java-9-to-25.md) | Q135–Q158 | 24/24 |
 | 08 | Spring Core and Spring Boot | Q159–Q187 | 0/29 |
 | 09 | Transactions, SQL and persistence | Q188–Q208 | 0/21 |
 | 10 | Messaging, distributed systems and security | Q209–Q228 | 0/20 |
