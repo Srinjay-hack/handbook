@@ -9,7 +9,7 @@ cd examples/ch11-java-coding
 mvn test
 ```
 
-The suite contains **20 JUnit test methods**, associated with Q229–Q248. Q247's test here is only a navigation placeholder; its **real Spring MVC integration tests** are in [Chapter 08](../ch08-spring-boot/README.md). Thus the coding lab substantively covers **19 questions**, with Spring testing delegated to the existing separate project.
+The suite has **19 focused JUnit test classes** for Q229–Q246 and Q248. Q247's real Spring MVC integration tests are in [Chapter 08](../ch08-spring-boot/README.md). Each algorithm/output exercise is in its own Q-numbered Java class; Q232–Q233 share one class for related string and boxing semantics.
 
 ## Coverage
 
@@ -33,3 +33,8 @@ mvn test
 ```
 
 No test results are claimed until a build actually executes.
+
+
+## Segregated layout
+
+Source: `src/main/java/dev/handbook/coding/Q*` — one small educational class per problem/theme, instead of a giant `CodingSolutions.java`. Tests: `src/test/java/dev/handbook/coding/Q*Test.java`. This is deliberate SRP separation; algorithm problems do not require a Spring controller or database layer.
