@@ -1,66 +1,79 @@
-# Java SDE II Interview Handbook
+# Java Interview Questions and Answers — SDE 2 / Backend Interview Handbook
 
-A practical Java backend interview preparation repository for developers with about **3–5 years of experience**, targeting SDE II roles.
+**263 Java interview questions with detailed answers, code examples, and practical labs** for software engineers with **3–5 years of experience** preparing for **SDE 2 / SDE II, Java backend developer, and senior software engineer interviews**.
 
-**Scope:** Java 8–25, OOP, polymorphism, collections internals, generics, streams, concurrency, JVM/GC, Spring and Spring Boot, transactions, JPA/SQL, Kafka, distributed systems, coding and low-level design.
+Covering **Core Java 8–25, OOP, Java Collections, Java 8 Streams, multithreading, Java Memory Model, JVM and garbage collection, Spring Boot, Spring transactions, Hibernate/JPA, SQL, Kafka, ActiveMQ, microservices, low-level design (LLD), and system design**.
 
-> **Progress:** 263 of 263 questions have authored answers (Chapters 1–12). All 12 chapter drafts are complete. Examples are educational; automated compilation and end-to-end integration tests have not yet been verified.
+[**Explore all 263 Java interview questions**](QUESTIONS.md) · [**Follow the 8-week preparation roadmap**](ROADMAP.md) · [**Browse detailed chapters**](#java-interview-topics-and-chapters) · [**Run Java projects and JUnit tests**](#hands-on-java-spring-boot-projects) · [**View CI results**](https://github.com/Srinjay-hack/handbook/actions/workflows/maven-ci.yml)
 
-## Start here
+> **Status:** 263/263 interview answers have been authored across 12 chapters. Runnable Maven projects cover Chapters 08–12; [GitHub Actions](.github/workflows/maven-ci.yml) checks sample builds on Java 17, 21, and 25. The handbook's standalone Markdown snippets and distributed integration scenarios are not all compiled or production-tested.
 
-1. [Eight-week study roadmap](ROADMAP.md) — weekly priorities, practice exercises, mock interviews and a study checklist.
-2. [Complete 263-question bank](QUESTIONS.md) — each question has an unchecked tracking box.
-3. [Chapter 01: OOP, overriding and runtime polymorphism — Q001–Q015](chapters/01-oop-polymorphism.md) — detailed explanations and examples.
-4. [Chapter 02: Object model, strings, exceptions and generics — Q016–Q035](chapters/02-core-java-object-model-strings-exceptions-generics.md) — what, why, internal execution, runnable code, production scenarios and interview follow-ups.
-5. [Chapter 03: Java Collections internals — Q036–Q059](chapters/03-java-collections-internals.md) — hashing, collision trees, iterator semantics, concurrent maps, LRU and complexity trade-offs.
-6. [Chapter 04: Java Functional Programming & Streams — Q060–Q079](chapters/04-java-functional-programming-streams.md) — lambdas, pipeline internals, collectors, reductions and parallel stream traps.
-7. [Chapter 05: Multithreading, concurrency and JMM — Q080–Q114](chapters/05-java-concurrency-memory-model.md) — happens-before, locks, atomic classes, thread pools, CompletableFuture and virtual threads.
-8. [Chapter 06: JVM Internals, Garbage Collection and Performance — Q115–Q134](chapters/06-jvm-gc-performance.md) — heap, metaspace, class loading, JIT, collectors, JFR, thread dumps and production diagnostics.
-9. [Chapter 07: Modern Java 9–25 — Q135–Q158](chapters/07-modern-java-9-to-25.md) — modules, records, sealed types, virtual threads, Java 25 features and safe migrations.
-10. [Chapter 08: Spring Core & Spring Boot — Q159–Q187](chapters/08-spring-core-spring-boot.md) — IoC, bean lifecycle, AOP, auto-configuration, MVC, validation, testing and performance.
-11. [Chapter 08 runnable Spring Boot sample](examples/ch08-spring-boot/README.md) — Java 17 / Boot 3.5 Maven app with tests.
-12. [Chapter 09: Spring Transactions, JPA & SQL — Q188–Q208](chapters/09-transactions-jpa-sql.md) — transaction isolation, locking, Hibernate, indexing, pagination and idempotency.
-13. [Chapter 09 practical JPA test lab](examples/ch09-transactions-jpa/README.md) — Maven tests and PostgreSQL SQL reference.
-14. [Chapter 10: Kafka, ActiveMQ, Distributed Systems & Security — Q209–Q228](chapters/10-messaging-distributed-security.md) — delivery guarantees, outbox, Sagas, resilience, caching, OAuth2 and JWT.
-15. [Chapter 10 Java reliability test lab](examples/ch10-reliability-lab/README.md) — Maven tests for idempotency, retries and bulkheads.
-16. [Chapter 11: Java coding and output drills — Q229–Q248](chapters/11-java-coding-output-drills.md) — output traces, data structures, concurrency, streams and coding solutions.
-17. [Chapter 11 Java/JUnit coding lab](examples/ch11-java-coding/README.md) — executable Java implementations and focused tests; Spring REST tests are in Chapter 08.
-18. [Chapter 12: Low-Level Design & System Design — Q249–Q263](chapters/12-low-level-system-design.md) — 15 designs with diagrams, invariants, concurrency and failure recovery.
-19. [Chapter 12 runnable Java/JUnit design lab](examples/ch12-system-design/README.md) — single-JVM reference implementations and 15 focused JUnit tests.
-20. [GitHub Actions Maven CI](.github/workflows/maven-ci.yml) — 5 projects × Java 17/21/25, Maven verify and downloadable JUnit reports. [CI guide](CI.md).
+## Who should use this Java interview handbook?
 
-## Chapter roadmap
+This is a structured learning resource for developers preparing for **Java developer interviews (3–5 years experience)**, **Spring Boot microservices interviews**, or **SDE 2 backend interviews**. Each chapter emphasizes *why the feature exists*, *how it works internally*, *what breaks in production*, and *how to explain trade-offs in an interview*.
 
-| Chapter | Topic | Questions | Answers |
-| --- | --- | --- | ---: |
-| 01 | OOP and dispatch | Q001–Q015 | 15/15 |
-| 02 | [Object model, strings, exceptions, generics](chapters/02-core-java-object-model-strings-exceptions-generics.md) | Q016–Q035 | 20/20 |
-| 03 | [Collections internals](chapters/03-java-collections-internals.md) | Q036–Q059 | 24/24 |
-| 04 | [Java 8 functional programming & streams](chapters/04-java-functional-programming-streams.md) | Q060–Q079 | 20/20 |
-| 05 | [Concurrency and Java Memory Model](chapters/05-java-concurrency-memory-model.md) | Q080–Q114 | 35/35 |
-| 06 | [JVM and GC performance](chapters/06-jvm-gc-performance.md) | Q115–Q134 | 20/20 |
-| 07 | [Modern Java 9–25](chapters/07-modern-java-9-to-25.md) | Q135–Q158 | 24/24 |
-| 08 | [Spring Core and Spring Boot](chapters/08-spring-core-spring-boot.md) | Q159–Q187 | 29/29 |
-| 09 | [Transactions, SQL and persistence](chapters/09-transactions-jpa-sql.md) | Q188–Q208 | 21/21 |
-| 10 | [Messaging, distributed systems and security](chapters/10-messaging-distributed-security.md) | Q209–Q228 | 20/20 |
-| 11 | [Code-output and hands-on drills](chapters/11-java-coding-output-drills.md) | Q229–Q248 | 20/20 |
-| 12 | [LLD and system design](chapters/12-low-level-system-design.md) | Q249–Q263 | 15/15 |
+**What you'll find:** 263 organized prompts, detailed explanations, interview traps and follow-ups, Java code/output walkthroughs, real-world invoice/order-processing scenarios, LLD diagrams, Maven/JUnit examples and a practical study plan.
 
-## Answer format
+## Java interview topics and chapters
 
-Each completed answer covers **what and how**, **why it matters**, **a Java snippet**, **interview traps**, **a follow-up prompt** and **an interview-ready summary**. Future chapters should additionally trace internals and give operational trade-offs, testing approaches and production failure scenarios where applicable.
+| Chapter | Interview topics | Questions | Deep-dive answers |
+| --- | --- | --- | --- |
+| 01 | [Java OOP, polymorphism, overriding and overloading](chapters/01-oop-polymorphism.md) | Q001–Q015 | 15 |
+| 02 | [Core Java: objects, String, exceptions and generics](chapters/02-core-java-object-model-strings-exceptions-generics.md) | Q016–Q035 | 20 |
+| 03 | [Java Collections interview questions: HashMap, ArrayList and internals](chapters/03-java-collections-internals.md) | Q036–Q059 | 24 |
+| 04 | [Java 8 Streams, lambda expressions and functional programming](chapters/04-java-functional-programming-streams.md) | Q060–Q079 | 20 |
+| 05 | [Java multithreading, concurrency and memory model (JMM)](chapters/05-java-concurrency-memory-model.md) | Q080–Q114 | 35 |
+| 06 | [JVM internals, garbage collection and performance tuning](chapters/06-jvm-gc-performance.md) | Q115–Q134 | 20 |
+| 07 | [Modern Java interview questions: Java 9–25 features](chapters/07-modern-java-9-to-25.md) | Q135–Q158 | 24 |
+| 08 | [Spring Core and Spring Boot interview questions](chapters/08-spring-core-spring-boot.md) | Q159–Q187 | 29 |
+| 09 | [Spring @Transactional, Hibernate/JPA, SQL and database locks](chapters/09-transactions-jpa-sql.md) | Q188–Q208 | 21 |
+| 10 | [Kafka, ActiveMQ, distributed systems, OAuth2 and JWT](chapters/10-messaging-distributed-security.md) | Q209–Q228 | 20 |
+| 11 | [Java coding interview questions and output-based exercises](chapters/11-java-coding-output-drills.md) | Q229–Q248 | 20 |
+| 12 | [Low-level design (LLD) and system design interview questions](chapters/12-low-level-system-design.md) | Q249–Q263 | 15 |
 
-## Recommended study method
+## How to prepare for Java SDE 2 interviews
 
-For every question: explain the idea aloud in under 2 minutes; draw or trace its mechanism; predict the code output before running it; implement a practical variation; answer a follow-up; then mark the item in `QUESTIONS.md` after genuine recall.
+1. **Start with fundamentals:** Java OOP, collections, strings, exceptions, streams and JVM execution (Chapters 01–04 and 06).
+2. **Build backend depth:** concurrency, Spring Boot, transactions, SQL, Kafka, distributed resilience and security (Chapters 05 and 08–10).
+3. **Practice coding and design:** solve output-based questions, implement data structures and explain LLD invariants (Chapters 11–12).
+4. **Test your knowledge:** use the [263-question checklist](QUESTIONS.md), [8-week roadmap](ROADMAP.md), and runnable labs below.
+5. **Prepare interview explanations:** for each problem, state what/why/how, time-space complexity, failure cases, production relevance and trade-offs.
 
-The question bank is synthesized from candidate reports, standard Java specifications and backend engineering practice, **not** a verbatim record of questions asked by every company.
+## Hands-on Java / Spring Boot projects
 
-## Sources and live study material
+| Project | Skills tested | Run |
+| --- | --- | --- |
+| [Spring Boot REST API + validation](examples/ch08-spring-boot/README.md) | Constructor injection, MVC, validation, error handling | `mvn -f examples/ch08-spring-boot/pom.xml test` |
+| [Spring Transactions + Hibernate/JPA](examples/ch09-transactions-jpa/README.md) | Rollback, dirty checking, optimistic locking, constraints | `mvn -f examples/ch09-transactions-jpa/pom.xml test` |
+| [Messaging reliability lab](examples/ch10-reliability-lab/README.md) | Idempotency, retry classification, bulkheads | `mvn -f examples/ch10-reliability-lab/pom.xml test` |
+| [Java coding + JUnit](examples/ch11-java-coding/README.md) | Data structures, streams, concurrency, Java output | `mvn -f examples/ch11-java-coding/pom.xml test` |
+| [LLD and system design lab](examples/ch12-system-design/README.md) | Booking, inventory, scheduler, caching, rate limits | `mvn -f examples/ch12-system-design/pom.xml test` |
 
-- [Existing ChatGPT Study Roadmap and question bank](https://chatgpt.com/space/page_00cb7ed983788191a58706f26ff7e1d0)
-- [ChatGPT deep-answer handbook](https://chatgpt.com/space/page_062c56b0670c8191a5e2fc43d60f324c)
+Projects target Java 17 source compatibility and are checked by a [Java 17 / 21 / 25 GitHub Actions matrix](.github/workflows/maven-ci.yml). Some chapter-only Java 21–25 language feature snippets require newer JDKs. The local reliability and system design examples do **not** replace production PostgreSQL/Kafka/Artemis integration tests.
+
+## Frequently asked questions
+
+### Is this Java interview preparation guide suitable for 3–5 years of experience?
+Yes. It prioritizes Java internals, Spring Boot services, transactions, concurrency, microservices, production incidents, design patterns and SDE II interview follow-ups. It can also help developers with other experience levels.
+
+### Does it include Java 8 and modern Java 17, 21 and 25?
+Yes. The chapters discuss Java 8–25 concepts, but **individual snippets have different minimum versions**. Chapter 07 marks version-specific features, including Java 25 preview APIs.
+
+### Does the handbook include Spring Boot and Kafka interview questions?
+Yes. See [Spring Boot Q159–Q187](chapters/08-spring-core-spring-boot.md), [transactions and JPA Q188–Q208](chapters/09-transactions-jpa-sql.md), and [Kafka, ActiveMQ and security Q209–Q228](chapters/10-messaging-distributed-security.md).
+
+### Are the interview questions from specific companies?
+The questions are an interview-preparation synthesis based on engineering concepts, candidate reports and standard Java/backend practice. **They are not a verified list of exact questions asked by Google, Amazon, Microsoft or another company.**
+
+## Repository navigation and maintenance
+
+- [263-question bank](QUESTIONS.md) · [Study roadmap](ROADMAP.md) · [GitHub Actions CI](.github/workflows/maven-ci.yml) · [CI guide](CI.md)
+- [Discoverability and SEO maintenance](DISCOVERABILITY.md) — repository metadata, search-friendly titles and measurement.
+- **Contributions:** suggest corrected explanations, additional tests or interview follow-up cases through GitHub issues and pull requests. Keep code and guarantees version-specific and testable.
+
+## Technical references
+
 - [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se25/html/index.html)
-- [Spring Framework reference](https://docs.spring.io/spring-framework/reference/)
-
-Code samples are educational snippets. They have **not** yet been validated by a compiled automated test suite.
+- [Spring Framework documentation](https://docs.spring.io/spring-framework/reference/)
+- [Apache Kafka documentation](https://kafka.apache.org/documentation/)
+- [PostgreSQL manual](https://www.postgresql.org/docs/current/)
