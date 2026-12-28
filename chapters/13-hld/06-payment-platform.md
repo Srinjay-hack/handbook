@@ -1,6 +1,8 @@
 # HLD 06 — Payment Platform and Ledger
 
-[Chapter 13 overview](../README.md) · [Full handbook](../../../README.md)
+**Interview question Q269 of 278.**
+
+[Chapter 13 overview](README.md) · [Complete handbook](../../README.md)
 
 ## Interview scope and assumptions
 
