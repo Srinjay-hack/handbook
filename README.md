@@ -4,7 +4,7 @@ A practical Java backend interview preparation repository for developers with ab
 
 **Scope:** Java 8–25, OOP, polymorphism, collections internals, generics, streams, concurrency, JVM/GC, Spring and Spring Boot, transactions, JPA/SQL, Kafka, distributed systems, coding and low-level design.
 
-> **Progress:** 228 of 263 questions have detailed answers (Chapters 1–10). The remaining 35 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
+> **Progress:** 248 of 263 questions have detailed answers (Chapters 1–11). The remaining 15 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
 
 ## Start here
 
@@ -23,6 +23,8 @@ A practical Java backend interview preparation repository for developers with ab
 13. [Chapter 09 practical JPA test lab](examples/ch09-transactions-jpa/README.md) — Maven tests and PostgreSQL SQL reference.
 14. [Chapter 10: Kafka, ActiveMQ, Distributed Systems & Security — Q209–Q228](chapters/10-messaging-distributed-security.md) — delivery guarantees, outbox, Sagas, resilience, caching, OAuth2 and JWT.
 15. [Chapter 10 Java reliability test lab](examples/ch10-reliability-lab/README.md) — Maven tests for idempotency, retries and bulkheads.
+16. [Chapter 11: Java coding and output drills — Q229–Q248](chapters/11-java-coding-output-drills.md) — output traces, data structures, concurrency, streams and coding solutions.
+17. [Chapter 11 Java/JUnit coding lab](examples/ch11-java-coding/README.md) — executable Java implementations and focused tests; Spring REST tests are in Chapter 08.
 
 ## Chapter roadmap
 
@@ -38,7 +40,7 @@ A practical Java backend interview preparation repository for developers with ab
 | 08 | [Spring Core and Spring Boot](chapters/08-spring-core-spring-boot.md) | Q159–Q187 | 29/29 |
 | 09 | [Transactions, SQL and persistence](chapters/09-transactions-jpa-sql.md) | Q188–Q208 | 21/21 |
 | 10 | [Messaging, distributed systems and security](chapters/10-messaging-distributed-security.md) | Q209–Q228 | 20/20 |
-| 11 | Code-output and hands-on drills | Q229–Q248 | 0/20 |
+| 11 | [Code-output and hands-on drills](chapters/11-java-coding-output-drills.md) | Q229–Q248 | 20/20 |
 | 12 | LLD and system design | Q249–Q263 | 0/15 |
 
 ## Answer format
