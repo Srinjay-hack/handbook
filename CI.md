@@ -1,17 +1,17 @@
 # Continuous integration
 
-This repository tests all six Maven sample projects on Java 17, 21 and 25 with GitHub Actions. The examples use `--release 17` or Spring Boot's `java.version=17`; Java 17 is therefore the **minimum source/bytecode target** for these sample projects. Running the same bytecode on 21 and 25 is a runtime compatibility check, not a claim that every snippet elsewhere in the handbook works on Java 17 (modern-feature snippets in Chapter 07 have higher version requirements).
+This repository tests all seven Maven sample projects on Java 17, 21 and 25 with GitHub Actions. The examples use `--release 17` or Spring Boot's `java.version=17`; Java 17 is therefore the **minimum source/bytecode target** for these sample projects. Running the same bytecode on 21 and 25 is a runtime compatibility check, not a claim that every snippet elsewhere in the handbook works on Java 17 (modern-feature snippets in Chapter 07 have higher version requirements).
 
 - Workflow: [Java Maven CI](.github/workflows/maven-ci.yml)
-- Builds: ch08-spring-boot, ch09-transactions-jpa, ch10-reliability-lab, ch11-java-coding, ch12-system-design, ch13-hld-order-invoice
+- Builds: ch08-spring-boot, ch09-transactions-jpa, ch10-reliability-lab, ch11-java-coding, ch12-system-design, ch13-hld-order-invoice, ch14-dsa
 - Trigger: pushes to main and PRs changing `examples/**` or the workflow; manually through `workflow_dispatch`
-- Jobs: 6 projects × 3 JDK versions = 18 isolated test jobs; Maven `verify` includes compilation, Surefire JUnit tests and packaging.
+- Jobs: 7 projects × 3 JDK versions = 21 isolated test jobs; Maven `verify` includes compilation, Surefire JUnit tests and packaging.
 - Failure evidence: Surefire XML/text reports uploaded for all jobs, including failures.
 
 ## Run locally
 
 ```bash
-for project in ch08-spring-boot ch09-transactions-jpa ch10-reliability-lab ch11-java-coding ch12-system-design ch13-hld-order-invoice; do
+for project in ch08-spring-boot ch09-transactions-jpa ch10-reliability-lab ch11-java-coding ch12-system-design ch13-hld-order-invoice ch14-dsa; do
   mvn -B -ntp -f "examples/$project/pom.xml" verify || exit 1
 done
 ```
