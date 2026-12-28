@@ -29,4 +29,14 @@ class Q246Test {
     assertEquals("A,B,C",Stream.of("A","B","C").collect(joined()));
     assertEquals("A,B,C",Stream.of("A","B","C").parallel().collect(joined()));
   }
+
+  @Test void preservesEmptyElementsSequentialAndParallel() {
+    var inputs=List.of("A","","B");
+    assertEquals("A,,B",inputs.stream().collect(joined()));
+    assertEquals("A,,B",inputs.parallelStream().collect(joined()));
+    assertEquals(",,",List.of("","","").parallelStream().collect(joined()));
+    assertEquals("",List.<String>of().stream().collect(joined()));
+    assertEquals(",A,",List.of("","A","").parallelStream().collect(joined()));
+  }
+
 }
