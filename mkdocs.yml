@@ -1,5 +1,5 @@
 site_name: Java SDE II Interview Handbook
-site_description: 438 Java, DSA, Spring Boot and system design interview questions with 17 design patterns, 120 coding problems, and HLD diagrams.
+site_description: 486 Java, Spring Boot, DSA and system-design interview questions covering annotations, 17 design patterns, 120 coding problems and HLD diagrams.
 site_url: https://srinjay-hack.github.io/handbook/
 repo_url: https://github.com/Srinjay-hack/handbook
 repo_name: Srinjay-hack/handbook
@@ -53,7 +53,7 @@ markdown_extensions:
       alternate_style: true
 nav:
   - Home: index.md
-  - All 438 Questions: QUESTIONS.md
+  - All 486 Questions: QUESTIONS.md
   - 8-Week Roadmap: ROADMAP.md
   - Java & Backend:
       - "01 · OOP and Polymorphism": chapters/01-oop-polymorphism.md
@@ -85,6 +85,16 @@ nav:
       - "13 · Dynamic Programming": chapters/14-dsa/13-dynamic-programming.md
       - "14 · Greedy and Backtracking": chapters/14-dsa/14-greedy-backtracking.md
       - "15 · Bit Manipulation": chapters/14-dsa/15-bit-manipulation.md
+  - Spring Boot Deep Dive:
+      - "Start Here · 48 Q&A and Annotations": chapters/16-spring-boot-deep-dive/README.md
+      - "01 · Startup and Lifecycle": chapters/16-spring-boot-deep-dive/01-bootstrap-and-lifecycle.md
+      - "02 · IoC and Dependency Injection": chapters/16-spring-boot-deep-dive/02-dependency-injection-and-beans.md
+      - "03 · Auto-Configuration and Properties": chapters/16-spring-boot-deep-dive/03-auto-configuration-properties.md
+      - "04 · Spring MVC and Validation": chapters/16-spring-boot-deep-dive/04-spring-mvc-rest-validation.md
+      - "05 · JPA and Transactions": chapters/16-spring-boot-deep-dive/05-jpa-transactions.md
+      - "06 · AOP, Async, Cache and Events": chapters/16-spring-boot-deep-dive/06-aop-async-events.md
+      - "07 · Security, OAuth2 and JWT": chapters/16-spring-boot-deep-dive/07-security-oauth.md
+      - "08 · Testing and Production Diagnostics": chapters/16-spring-boot-deep-dive/08-testing-observability-performance.md
   - Java Design Patterns & SOLID:
       - "Start Here · 40 Interview Q&A": chapters/15-design-patterns/README.md
       - "Spring Boot Order/Invoice Walkthrough": chapters/15-design-patterns/spring-boot-walkthrough.md
@@ -131,6 +141,7 @@ nav:
       - Order / Invoice HLD: examples/ch13-hld-order-invoice/README.md
       - Java DSA 120-Problem Lab: examples/ch14-dsa/README.md
       - Design Patterns Java/JUnit Lab: examples/ch15-design-patterns/README.md
+      - Spring Boot Deep Dive Lab: examples/ch16-spring-boot-deep-dive/README.md
   - SOLID & ACID: SOLID_ACID_ARCHITECTURE.md
   - CI Guide: CI.md
   - Discoverability: DISCOVERABILITY.md
