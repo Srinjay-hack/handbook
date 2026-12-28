@@ -29,7 +29,7 @@ flowchart LR
   Gov --> Reconcile[Status lookup] --> DB
 ```
 
-**Responsibility map.** WAF/API + signed upload → Object storage for 5 MB payloads → Spring Boot validation service → PostgreSQL + ACID inbox/outbox → Kafka invoice events → ActiveMQ Artemis large-message adapter → Country gateway worker pool → DLQ + reconciliation UI. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
+**Architecture walkthrough:** An invoice's binary payload stays in object storage. SQL owns idempotency, status and audit, Kafka drives internal work, and Artemis is an optional adapter for B2B inbound messages; government timeouts require an UNKNOWN/reconcile state.
 
 ### Detailed end-to-end request sequence
 
