@@ -1,6 +1,6 @@
 # 10. Granular SDE II Java interview question bank
 
-398 numbered questions and exercises across 14 chapters (278 original Java/LLD/HLD + 120 DSA). Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
+438 numbered questions and exercises across 15 chapters (278 original Java/LLD/HLD + 120 DSA + 40 design patterns). Start with P0; mark a question complete only after answering aloud, explaining internals and handling a follow-up. P1 modern Java questions are useful for version-specific roles. Use the existing eight-week roadmap to sequence the work; do not treat every item as equally urgent.
 
 ## Core Java: OOP and dispatch (P0)
 
@@ -891,4 +891,90 @@ Original questions Q001–Q263 are supplemented by 15 HLD deep dives. Follow the
 - [ ] Q397. Solve Subset masks in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
 
 - [ ] Q398. Solve Sum without plus in Java: brute-force alternative, optimized implementation, complexity, dry run and edge cases. [Solution](chapters/14-dsa/15-bit-manipulation.md)
+
+
+
+## Chapter 15 — Java Design Patterns and SOLID (P0/P1)
+
+**Q399–Q438:** 40 detailed pattern Q&A with Java 17 examples, UML/sequence diagrams, SOLID mapping, Spring Boot contexts and tradeoffs. [Full Chapter 15](chapters/15-design-patterns/README.md).
+
+- [ ] Q399. How does an enum Singleton remain safe under concurrent initialization? [Answer and UML](chapters/15-design-patterns/01-singleton.md)
+
+- [ ] Q400. Is a Spring @Scope("singleton") bean the same as the GoF Singleton? [Answer and UML](chapters/15-design-patterns/01-singleton.md)
+
+- [ ] Q401. When should you avoid Singleton? [Answer and UML](chapters/15-design-patterns/01-singleton.md)
+
+- [ ] Q402. Explain Factory Method vs a simple static factory. [Answer and UML](chapters/15-design-patterns/02-factory-method.md)
+
+- [ ] Q403. How does the pattern satisfy Open/Closed Principle? [Answer and UML](chapters/15-design-patterns/02-factory-method.md)
+
+- [ ] Q404. When would dependency injection make a factory unnecessary? [Answer and UML](chapters/15-design-patterns/02-factory-method.md)
+
+- [ ] Q405. How do Builder and Factory Method differ? [Answer and UML](chapters/15-design-patterns/03-builder.md)
+
+- [ ] Q406. Does using a record automatically create a deeply immutable object? [Answer and UML](chapters/15-design-patterns/03-builder.md)
+
+- [ ] Q407. Where should validation live: builder or constructed object? [Answer and UML](chapters/15-design-patterns/03-builder.md)
+
+- [ ] Q408. Factory Method vs Abstract Factory: what differs? [Answer and UML](chapters/15-design-patterns/04-abstract-factory.md)
+
+- [ ] Q409. How does Abstract Factory help with government API integrations? [Answer and UML](chapters/15-design-patterns/04-abstract-factory.md)
+
+- [ ] Q410. When is the pattern overengineering? [Answer and UML](chapters/15-design-patterns/04-abstract-factory.md)
+
+- [ ] Q411. What is shallow copy vs deep copy? [Answer and UML](chapters/15-design-patterns/05-prototype.md)
+
+- [ ] Q412. Why not use Java Object.clone()? [Answer and UML](chapters/15-design-patterns/05-prototype.md)
+
+- [ ] Q413. How would you copy a complex onboarding template safely between tenants? [Answer and UML](chapters/15-design-patterns/05-prototype.md)
+
+- [ ] Q414. What problem does Adapter solve in Java integration code? [Answer and UML](chapters/15-design-patterns/06-adapter.md)
+
+- [ ] Q415. Adapter vs Facade: which changes an interface? [Answer and UML](chapters/15-design-patterns/06-adapter.md)
+
+- [ ] Q416. How should Adapter handle external API timeout and idempotency? [Answer and UML](chapters/15-design-patterns/06-adapter.md)
+
+- [ ] Q417. How is Decorator different from inheritance? [Answer and UML](chapters/15-design-patterns/07-decorator.md)
+
+- [ ] Q418. Decorator vs Proxy and Spring AOP? [Answer and UML](chapters/15-design-patterns/07-decorator.md)
+
+- [ ] Q419. Why can @Transactional fail on a self-invoked Spring method? [Answer and UML](chapters/15-design-patterns/08-proxy.md)
+
+- [ ] Q420. Proxy vs Adapter vs Decorator? [Answer and UML](chapters/15-design-patterns/08-proxy.md)
+
+- [ ] Q421. Why is Facade useful for Spring Boot controllers? [Answer and UML](chapters/15-design-patterns/09-facade.md)
+
+- [ ] Q422. How does a Facade differ from a distributed Saga orchestrator? [Answer and UML](chapters/15-design-patterns/09-facade.md)
+
+- [ ] Q423. Where is Composite useful beyond a file system? [Answer and UML](chapters/15-design-patterns/10-composite.md)
+
+- [ ] Q424. What LSP and performance traps occur in Composite? [Answer and UML](chapters/15-design-patterns/10-composite.md)
+
+- [ ] Q425. Strategy vs State: why do both use polymorphism? [Answer and UML](chapters/15-design-patterns/11-strategy.md)
+
+- [ ] Q426. How do you implement Strategy selection in Spring Boot? [Answer and UML](chapters/15-design-patterns/11-strategy.md)
+
+- [ ] Q427. Observer vs Kafka publish/subscribe? [Answer and UML](chapters/15-design-patterns/12-observer.md)
+
+- [ ] Q428. How should you handle an observer throwing an exception? [Answer and UML](chapters/15-design-patterns/12-observer.md)
+
+- [ ] Q429. State vs Strategy in an invoice workflow? [Answer and UML](chapters/15-design-patterns/13-state.md)
+
+- [ ] Q430. Why is checking enum.ordinal() incorrect for workflow ordering? [Answer and UML](chapters/15-design-patterns/13-state.md)
+
+- [ ] Q431. Command vs Strategy vs Observer? [Answer and UML](chapters/15-design-patterns/14-command.md)
+
+- [ ] Q432. Can a Command guarantee exactly-once invoice submission? [Answer and UML](chapters/15-design-patterns/14-command.md)
+
+- [ ] Q433. Template Method vs Strategy: inheritance or composition? [Answer and UML](chapters/15-design-patterns/15-template-method.md)
+
+- [ ] Q434. What are dangerous Template Method hooks? [Answer and UML](chapters/15-design-patterns/15-template-method.md)
+
+- [ ] Q435. Where does Chain of Responsibility appear in Spring Boot? [Answer and UML](chapters/15-design-patterns/16-chain-of-responsibility.md)
+
+- [ ] Q436. What ordering pitfalls exist with security filters? [Answer and UML](chapters/15-design-patterns/16-chain-of-responsibility.md)
+
+- [ ] Q437. How does Iterator differ from Stream and paging? [Answer and UML](chapters/15-design-patterns/17-iterator.md)
+
+- [ ] Q438. What happens if a collection changes while iterating? [Answer and UML](chapters/15-design-patterns/17-iterator.md)
 
