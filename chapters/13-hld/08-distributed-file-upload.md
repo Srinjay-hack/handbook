@@ -12,40 +12,52 @@
 
 **Explicit illustrative sizing — not observed traffic:** 200,000 daily active clients × 10 *writes or primary actions per client per day* = **2,000,000 actions/day**. Mean ingress = 23.1 writes/s; peak multiplier 12× gives **277.8 peak writes/s**. Assumed per-record payload = 5,242,880 bytes → **9765.63 GiB/day raw ingress**, **3827.30 TB raw over 365 days** before replication, indexes, protocol overhead, compression, backups and deletion. Illustrative read-to-write ratio 4:1 → **1111.1 peak reads/s** if traffic spikes together. Recalculate all assumptions with interviewer; storage numbers for file/document cases must distinguish objects from metadata and event payloads.
 
-## High-level architecture
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Client[Clients] --> Edge[Edge or WAF and load balancer]
-  Edge --> API[Stateless Spring Boot API replicas]
-  API --> Cache[(Redis or CDN cache)]
-  API --> Store[(Primary database)]
-  Store --> Relay[Transactional outbox relay]
-  Relay --> Kafka[(Kafka or Artemis broker)]
-  Kafka --> Workers[Bounded async worker replicas]
-  Workers --> External[External service or processing]
-  Workers --> Store
-  Store --> Replica[(Read replica / backup)]
+  Client --> Session[Upload session API]
+  Session --> Meta[(Upload session SQL)]
+  Session --> Parts[Signed multipart URLs]
+  Parts --> Object[(Object storage multipart)]
+  Client --> Object
+  Client --> Complete[Complete upload API]
+  Complete --> Verify[Checksum + manifest validation]
+  Verify --> Meta
+  Meta --> Outbox[Scan requested outbox]
+  Outbox --> Queue[(Document jobs)]
+  Queue --> Scanner[AV scan workers]
+  Scanner --> Transform[Extract / transform]
+  Transform --> Ready[(Ready document metadata)]
+  Download[Download API] --> Ready
+  Download --> CDN[Authorized signed download]
 ```
 
 **Responsibility map.** Auth/WAF → Spring upload coordinator → Object storage multipart upload → Metadata PostgreSQL → Kafka scan/transform events → Antivirus+document workers → CDN authorized download. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
 
-### Command-to-event sequence
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
   participant C as Client
-  participant G as Gateway
-  participant S as Spring Service
-  participant DB as SQL / KV
-  participant B as Async Broker
-  C->>G: Authenticated command
-  G->>S: Validated request and request ID
-  S->>DB: Local transaction / conditional write
-  DB-->>S: Commit / conflict
-  S-->>C: 2xx / conflict with stable ID
-  S-->>B: Publish via outbox relay
-  B-->>S: Redelivery possible; dedupe on consume
+  participant A as Upload coordinator
+  participant O as Object storage
+  participant D as Metadata DB
+  participant S as Scanner
+  C->>A: Initiate multipart 5 GB upload
+  A->>D: Create PENDING session
+  A-->>C: Signed part URLs
+  loop Each chunk
+    C->>O: Upload part and checksum
+    O-->>C: ETag
+  end
+  C->>A: Complete with part ETags
+  A->>O: Complete multipart and verify hash
+  A->>D: Commit SCANNING and outbox
+  A-->>C: 202 scanning
+  D-->>S: Scan event
+  S->>O: Stream immutable object
+  S->>D: READY or QUARANTINED
 ```
 
 ### API design, validation and versioning
@@ -56,6 +68,33 @@ sequenceDiagram
 - `GET /v1/documents/{id}/download → time-bound signed URL`
 
 Use tenant-scoped identity, stable `Idempotency-Key` on mutating requests, a correlation ID, API versioning, bounded payload sizes, and an explicit 400/401/403/404/409/429/5xx error contract. Return **202 Accepted** only after durable acceptance when processing is asynchronous; a 202 does not mean the downstream task completed.
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  TENANT ||--o{ UPLOAD_SESSION : starts
+  UPLOAD_SESSION ||--o{ UPLOAD_PART : contains
+  UPLOAD_SESSION ||--o| DOCUMENT : produces
+  DOCUMENT ||--o{ SCAN_RESULT : receives
+  UPLOAD_SESSION {
+    string upload_id PK
+    string checksum
+    string state
+  }
+  UPLOAD_PART {
+    string upload_id FK
+    int part_no PK
+    string etag
+  }
+  DOCUMENT {
+    string document_id PK
+    string object_key
+    string scan_state
+  }
+```
+
+**Interpretation:** The authoritative records and their relationships are shown separately from the component architecture; define uniqueness and retention on the chosen storage engine.
 
 ### Data model and indexing
 
@@ -78,6 +117,24 @@ Issue bounded signed part URLs, validate final object checksum/size, transition 
 **Partition / shard key.** Object-store keys prefixed by tenant/hash rather than filename. Partition processing events by documentId, bound large-file worker concurrency. Use stable routing and a migration plan for re-sharding; inspect hot keys, cross-shard queries, tenant isolation and replication lag before adding shards.
 
 **Cache behavior.** CDN caches immutable sanitized downloads with signed access and suitable TTL. Never cache unscanned content to public endpoints. Track hit rate, staleness budget, negative caching and stampede protection. Cache state is never a replacement for a DB uniqueness invariant.
+
+### Failure and recovery diagram
+
+```mermaid
+stateDiagram-v2
+  [*] --> INITIATED
+  INITIATED --> PARTS_UPLOADING: signed URLs issued
+  PARTS_UPLOADING --> ASSEMBLED: object storage complete
+  ASSEMBLED --> VALIDATING: verify checksum
+  VALIDATING --> SCANNING: valid and committed
+  VALIDATING --> REJECTED: hash mismatch
+  SCANNING --> READY: clean
+  SCANNING --> QUARANTINED: malware detected
+  PARTS_UPLOADING --> ABANDONED: TTL expiry
+  ABANDONED --> CLEANED: orphan sweep
+```
+
+**Recovery walkthrough:** Clients upload bytes directly to object storage, not through the Spring service; only scanned objects become downloadable. Orphan multipart sessions require lifecycle cleanup.
 
 ## Availability, fault tolerance and disaster recovery
 
