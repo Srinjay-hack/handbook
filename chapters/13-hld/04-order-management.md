@@ -12,40 +12,46 @@
 
 **Explicit illustrative sizing — not observed traffic:** 200,000 daily active clients × 35 *writes or primary actions per client per day* = **7,000,000 actions/day**. Mean ingress = 81.0 writes/s; peak multiplier 8× gives **648.1 peak writes/s**. Assumed per-record payload = 2,500 bytes → **16.30 GiB/day raw ingress**, **44.71 TB raw over 2555 days** before replication, indexes, protocol overhead, compression, backups and deletion. Illustrative read-to-write ratio 6:1 → **3888.9 peak reads/s** if traffic spikes together. Recalculate all assumptions with interviewer; storage numbers for file/document cases must distinguish objects from metadata and event payloads.
 
-## High-level architecture
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Client[Clients] --> Edge[Edge or WAF and load balancer]
-  Edge --> API[Stateless Spring Boot API replicas]
-  API --> Cache[(Redis or CDN cache)]
-  API --> Store[(Primary database)]
-  Store --> Relay[Transactional outbox relay]
-  Relay --> Kafka[(Kafka or Artemis broker)]
-  Kafka --> Workers[Bounded async worker replicas]
-  Workers --> External[External service or processing]
-  Workers --> Store
-  Store --> Replica[(Read replica / backup)]
+  Buyer --> Gateway --> Order[Order command service]
+  Order --> Approval[Approval and version policy]
+  Order --> SQL[(PO and lines SQL)]
+  SQL --> Outbox[(Outbox)]
+  Outbox --> Relay --> Kafka[(Order events keyed orderId)]
+  Kafka --> Adapter[Supplier adapter]
+  Adapter --> Artemis[(Artemis supplier queue)]
+  Artemis --> Supplier[Supplier connector]
+  Supplier --> POR[POR or POC acknowledgment]
+  POR --> Order
+  Kafka --> Projection[Search projection]
 ```
 
 **Responsibility map.** WAF/API Gateway → Order Spring Boot command service → SQL primary + read replicas → Outbox relay → Kafka order.events keyed orderId → Supplier adapter/ActiveMQ integration → Search projection + audit store. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
 
-### Command-to-event sequence
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
-  participant C as Client
-  participant G as Gateway
-  participant S as Spring Service
-  participant DB as SQL / KV
-  participant B as Async Broker
-  C->>G: Authenticated command
-  G->>S: Validated request and request ID
-  S->>DB: Local transaction / conditional write
-  DB-->>S: Commit / conflict
-  S-->>C: 2xx / conflict with stable ID
-  S-->>B: Publish via outbox relay
-  B-->>S: Redelivery possible; dedupe on consume
+  participant B as Buyer
+  participant O as Order API
+  participant D as Orders DB
+  participant K as Kafka
+  participant S as Supplier
+  B->>O: Create PO with key
+  O->>D: TX order lines event outbox
+  D-->>O: Commit version 1
+  O-->>B: 202 pending supplier
+  D-->>K: Outbox relay
+  K->>S: Keyed order event
+  alt Partner ACK
+    S-->>O: POR with correlation
+    O->>D: Idempotent ACK transition
+  else Timeout
+    S-->>O: Retry or reconcile
+  end
 ```
 
 ### API design, validation and versioning
@@ -56,6 +62,28 @@ sequenceDiagram
 - `GET /v1/orders/{id}/history → paginated events`
 
 Use tenant-scoped identity, stable `Idempotency-Key` on mutating requests, a correlation ID, API versioning, bounded payload sizes, and an explicit 400/401/403/404/409/429/5xx error contract. Return **202 Accepted** only after durable acceptance when processing is asynchronous; a 202 does not mean the downstream task completed.
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  TENANT ||--o{ PURCHASE_ORDER : owns
+  PURCHASE_ORDER ||--|{ ORDER_LINE : contains
+  PURCHASE_ORDER ||--o{ ORDER_EVENT : records
+  PURCHASE_ORDER ||--o{ SUPPLIER_ACK : receives
+  PURCHASE_ORDER {
+    string order_id PK
+    int version
+    string status
+  }
+  ORDER_LINE {
+    string order_id FK
+    int line_no PK
+    int quantity
+  }
+```
+
+**Interpretation:** The authoritative record and its child records have explicit relationships; enforce unique business keys with the database, not only application checks.
 
 ### Data model and indexing
 
@@ -79,6 +107,23 @@ One transaction validates version and writes order lines+event+outbox; supplier 
 **Partition / shard key.** Partition broker by orderId for per-order ordering; tenantId+orderId hashing for DB distribution after single primary saturates; watch hot buyers. Use stable routing and a migration plan for re-sharding; inspect hot keys, cross-shard queries, tenant isolation and replication lag before adding shards.
 
 **Cache behavior.** Cache supplier catalog and read-model summaries; orders with mutable financial status read authoritative DB/version, invalidate on events. Track hit rate, staleness budget, negative caching and stampede protection. Cache state is never a replacement for a DB uniqueness invariant.
+
+### Failure handling and state evolution
+
+```mermaid
+stateDiagram-v2
+  [*] --> DRAFT
+  DRAFT --> APPROVAL_PENDING: submit
+  APPROVAL_PENDING --> ACCEPTED: approve
+  ACCEPTED --> SUPPLIER_PENDING: outbox delivered
+  SUPPLIER_PENDING --> ACKNOWLEDGED: POR
+  SUPPLIER_PENDING --> RETRY_PENDING: timeout
+  RETRY_PENDING --> SUPPLIER_PENDING: replay
+  ACKNOWLEDGED --> CHANGE_PENDING: POC
+  CHANGE_PENDING --> ACKNOWLEDGED: amendment accepted
+```
+
+**Recovery walkthrough:** Kafka preserves per-order ordering within a keyed partition while Artemis supports the partner-specific queue; SQL version checks remain authoritative for concurrent amendments.
 
 ## Availability, fault tolerance and disaster recovery
 
