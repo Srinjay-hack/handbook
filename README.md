@@ -8,6 +8,16 @@ Covering **Core Java 8–25, OOP, Java Collections, Streams, multithreading, JVM
 
 > **Status:** 278/278 interview answers have been authored across 13 chapters (263 original Java/LLD + 15 HLD system designs). Runnable Maven projects cover Chapters 08–13; [GitHub Actions](.github/workflows/maven-ci.yml) checks sample builds on Java 17, 21, and 25. The handbook's standalone Markdown snippets and distributed integration scenarios are not all compiled or production-tested.
 
+## Documentation website
+
+The handbook includes a **searchable documentation website** built with Material for MkDocs and deployed through GitHub Pages. It features full-text search, mobile navigation, light/dark themes, Java syntax highlighting, and rendered Mermaid diagrams for the 15 HLD systems.
+
+- [Website setup and local preview instructions](site/README.md)
+- [GitHub Pages publishing workflow](.github/workflows/publish-site.yml)
+- [Check publishing status](https://github.com/Srinjay-hack/handbook/actions/workflows/publish-site.yml)
+
+**Expected site URL after GitHub Pages is enabled and the deploy job succeeds:** `https://srinjay-hack.github.io/handbook/`. The presence of this configuration does not by itself prove the public URL is live. The owner may need to select **Settings → Pages → Build and deployment → GitHub Actions** once.
+
 ## Who should use this Java interview handbook?
 
 This is a structured learning resource for developers preparing for **Java developer interviews (3–5 years experience)**, **Spring Boot microservices interviews**, or **SDE 2 backend interviews**. Each chapter emphasizes *why the feature exists*, *how it works internally*, *what breaks in production*, and *how to explain trade-offs in an interview*.
