@@ -1,0 +1,78 @@
+name: Publish Handbook Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'QUESTIONS.md'
+      - 'ROADMAP.md'
+      - 'SOLID_ACID_ARCHITECTURE.md'
+      - 'CI.md'
+      - 'DISCOVERABILITY.md'
+      - 'chapters/**'
+      - 'examples/**'
+      - 'site/**'
+      - 'mkdocs.yml'
+      - '.github/workflows/publish-site.yml'
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'QUESTIONS.md'
+      - 'ROADMAP.md'
+      - 'SOLID_ACID_ARCHITECTURE.md'
+      - 'CI.md'
+      - 'DISCOVERABILITY.md'
+      - 'chapters/**'
+      - 'examples/**'
+      - 'site/**'
+      - 'mkdocs.yml'
+      - '.github/workflows/publish-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build searchable documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+      - name: Install docs dependencies
+        run: python -m pip install -r site/requirements.txt
+      - name: Stage handbook files
+        run: python site/prepare_docs.py
+      - name: Check and build documentation
+        run: mkdocs build --strict
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .site-out
+
+  deploy:
+    name: Deploy GitHub Pages website
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish docs to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
