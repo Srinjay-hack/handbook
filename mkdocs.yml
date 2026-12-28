@@ -1,5 +1,5 @@
 site_name: Java SDE II Interview Handbook
-site_description: 278 Java, Spring Boot, Kafka, LLD and HLD interview questions with 60 diagrams and practical projects.
+site_description: 398 Java, DSA, Spring Boot, Kafka, LLD and HLD interview questions with 120 Java coding problems and 60 design diagrams.
 site_url: https://srinjay-hack.github.io/handbook/
 repo_url: https://github.com/Srinjay-hack/handbook
 repo_name: Srinjay-hack/handbook
@@ -51,7 +51,7 @@ markdown_extensions:
       alternate_style: true
 nav:
   - Home: index.md
-  - All 278 Questions: QUESTIONS.md
+  - All 398 Questions: QUESTIONS.md
   - 8-Week Roadmap: ROADMAP.md
   - Java & Backend:
       - "01 · OOP and Polymorphism": chapters/01-oop-polymorphism.md
@@ -66,6 +66,23 @@ nav:
       - "10 · Kafka, ActiveMQ, Security": chapters/10-messaging-distributed-security.md
       - "11 · Coding and Output Drills": chapters/11-java-coding-output-drills.md
       - "12 · Low-Level Design": chapters/12-low-level-system-design.md
+  - Java DSA · 120 Problems:
+      - Start Here · Patterns and Study Plan: chapters/14-dsa/README.md
+      - "01 · Arrays": chapters/14-dsa/01-arrays.md
+      - "02 · Strings": chapters/14-dsa/02-strings.md
+      - "03 · Hashing": chapters/14-dsa/03-hashing.md
+      - "04 · Sliding Window": chapters/14-dsa/04-sliding-window.md
+      - "05 · Two Pointers": chapters/14-dsa/05-two-pointers.md
+      - "06 · Binary Search": chapters/14-dsa/06-binary-search.md
+      - "07 · Stacks and Queues": chapters/14-dsa/07-stacks-queues.md
+      - "08 · Linked Lists": chapters/14-dsa/08-linked-lists.md
+      - "09 · Trees": chapters/14-dsa/09-trees.md
+      - "10 · Heaps": chapters/14-dsa/10-heaps.md
+      - "11 · Tries": chapters/14-dsa/11-tries.md
+      - "12 · Graphs BFS/DFS": chapters/14-dsa/12-graphs.md
+      - "13 · Dynamic Programming": chapters/14-dsa/13-dynamic-programming.md
+      - "14 · Greedy and Backtracking": chapters/14-dsa/14-greedy-backtracking.md
+      - "15 · Bit Manipulation": chapters/14-dsa/15-bit-manipulation.md
   - HLD · 15 System Designs:
       - Start Here · Diagram Guide: chapters/13-hld/README.md
       - "01 · URL Shortener": chapters/13-hld/01-url-shortener.md
@@ -90,6 +107,7 @@ nav:
       - Coding Lab: examples/ch11-java-coding/README.md
       - LLD Lab: examples/ch12-system-design/README.md
       - Order / Invoice HLD: examples/ch13-hld-order-invoice/README.md
+      - Java DSA 120-Problem Lab: examples/ch14-dsa/README.md
   - SOLID & ACID: SOLID_ACID_ARCHITECTURE.md
   - CI Guide: CI.md
   - Discoverability: DISCOVERABILITY.md
