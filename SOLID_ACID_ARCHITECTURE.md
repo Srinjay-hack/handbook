@@ -114,3 +114,21 @@ Each has a corresponding `Q249Test`–`Q262Test` and a `Q263Test` for invariant 
 Run all five Maven projects with [GitHub Actions CI](.github/workflows/maven-ci.yml) (Java 17, 21 and 25). Open the **latest** run to establish whether the refactor passes, not an earlier commit's build results.
 
 This organization is an **educational foundation** and not a claim that every exercise has production-grade transactional semantics, security, high availability, or comprehensive integration coverage. Follow up with PostgreSQL Testcontainers, Kafka/Artemis, fault injection, and an explicit architecture decision record for each cross-service consistency choice.
+
+
+## Chapter 13 — SOLID HLD Order/Invoice example
+
+[Open the runnable Spring Boot project](examples/ch13-hld-order-invoice/README.md) and [HLD chapter](chapters/13-hld/README.md).
+
+```text
+api/           OrderController, OrderRequest, OrderReceipt
+application/   OrderApplicationService (@Transactional; use-case orchestration)
+domain/        OrderAccepted (validated immutable command)
+port/          OrderPersistencePort (single atomic persistence capability)
+persistence/   JpaOrderPersistenceAdapter, 3 JpaRepository interfaces,
+               OrderRow, InvoiceRow, OutboxRow (separate entities)
+```
+
+**ACID demonstration:** The database transaction inserts order + invoice + outbox row. JUnit checks atomic commit and injected failure rollback. A composite UNIQUE constraint on tenant/request key enforces idempotency admission, subject to error handling and request hash validation in real services. H2 is only a local integration database and doesn't establish production durability, cross-node correctness or Kafka exactly-once effects. Adapter substitution must preserve the port's all-or-nothing contract.
+
+This is a reference design for HLD04 Order Management and HLD05 Invoice Processing, not an entire production system. A real outbox relay, Kafka/ActiveMQ adapter, country-specific government HTTP integration, and PostgreSQL Testcontainers tests are intentionally not present.
