@@ -1,6 +1,9 @@
 package dev.handbook.reliability;
 
 import org.junit.jupiter.api.Test;
+import dev.handbook.reliability.inbox.Inbox;
+import dev.handbook.reliability.retry.*;
+import dev.handbook.reliability.bulkhead.Bulkhead;
 import java.util.*;
 import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -8,13 +11,13 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class ReliabilityTest {
   @Test void duplicateAndConflictingPayload() {
-    var inbox=new Reliability.Inbox();
+    var inbox=new Inbox();
     assertTrue(inbox.accept("E1","hash1"));
     assertFalse(inbox.accept("E1","hash1"));
     assertThrows(IllegalArgumentException.class,()->inbox.accept("E1","different"));
   }
   @Test void concurrentEventHasSingleWinner() throws Exception {
-    var inbox=new Reliability.Inbox();
+    var inbox=new Inbox();
     ExecutorService pool=Executors.newFixedThreadPool(8);
     try {
       List<Future<Boolean>> futures=new ArrayList<>();
@@ -25,18 +28,18 @@ class ReliabilityTest {
   }
   @Test void boundedRetryDoesNotRetryPermanentFailure() {
     AtomicInteger n=new AtomicInteger();
-    assertEquals("ok",Reliability.retry(()->{
-      if(n.incrementAndGet()<3)throw new Reliability.TransientFailure("retry");
+    assertEquals("ok",RetryPolicy.execute(()->{
+      if(n.incrementAndGet()<3)throw new TransientFailure("retry");
       return "ok";
     },3));assertEquals(3,n.get());
     AtomicInteger permanent=new AtomicInteger();
-    assertThrows(IllegalArgumentException.class,()->Reliability.retry(()->{
+    assertThrows(IllegalArgumentException.class,()->RetryPolicy.execute(()->{
       permanent.incrementAndGet();throw new IllegalArgumentException("invalid");
     },5));
     assertEquals(1,permanent.get());
   }
   @Test void bulkheadRejectsAndReleases() throws Exception {
-    var b=new Reliability.Bulkhead(1);
+    var b=new Bulkhead(1);
     CountDownLatch acquired=new CountDownLatch(1),release=new CountDownLatch(1);
     ExecutorService pool=Executors.newSingleThreadExecutor();
     try {
