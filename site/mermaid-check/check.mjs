@@ -8,7 +8,6 @@ import { JSDOM } from "jsdom";
 const browser = new JSDOM("<!doctype html><html><body></body></html>");
 globalThis.window = browser.window;
 globalThis.document = browser.window.document;
-globalThis.navigator = browser.window.navigator;
 globalThis.Element = browser.window.Element;
 const { default: mermaid } = await import("mermaid");
 
