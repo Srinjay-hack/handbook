@@ -41,3 +41,14 @@ curl -i http://localhost:8080/actuator/health/readiness
 This demo stores invoices in a **process-local ConcurrentHashMap**; it is NOT durable, transactional, cluster-wide idempotency or a substitute for DB unique constraints. The conditional Spring integration examples in the chapter (Testcontainers, JPA, WebFlux, Spring Security and production metrics) are **conceptual** until corresponding dependencies and tests are added. Actuator exposes only health and info in the sample. Do not expose diagnostics and secrets publicly.
 
 The code is authored as a runnable sample but **has not been compiled in CI or run in this environment**. Treat the tests as intended checks rather than claiming successful execution.
+
+
+## SOLID package structure
+
+- `api/` — request/response DTOs, HTTP controller and exception mapping (presentation only).
+- `service/` — business operation with constructor injection of repository abstraction (SRP and DIP).
+- `repository/` — `InvoiceRepository` contract and replaceable `InMemoryInvoiceRepository` adapter (ISP and OCP).
+- `domain/` — duplicate business error.
+- `config/` — typed configuration and readiness event.
+
+**Important:** the in-memory adapter is for MVC learning, not ACID persistence or distributed idempotency. For ACID use Chapter 09 JPA entities, DB constraints and `@Transactional` on the service boundary.
