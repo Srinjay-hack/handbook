@@ -1,11 +1,11 @@
 # Searchable Java SDE II Handbook Website
 
-The site uses **Material for MkDocs** and deploys through GitHub Pages. The original 278 question answers, chapters, HLD diagrams and Java examples remain the single source of truth.
+The site uses **Material for MkDocs** and deploys through GitHub Pages. The original 398 question answers, chapters, HLD diagrams and Java examples remain the single source of truth.
 
 ## Features
 
 - Built-in full-text search, highlighted results and searchable questions.
-- Navigation through 13 chapters and 15 HLD systems.
+- Navigation through 14 chapters and 15 HLD systems.
 - Rendering of Mermaid architecture, sequence, ER and failure/state diagrams (60 in HLD alone).
 - Responsive layout, light/dark themes, syntax highlighting and code-copy tools.
 - GitHub source/edit links, descriptive titles, sitemap and Java project reading guides.
