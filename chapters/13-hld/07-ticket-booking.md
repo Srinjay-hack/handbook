@@ -29,7 +29,7 @@ flowchart LR
   Expiry[Hold expiry workers] --> DB
 ```
 
-**Responsibility map.** CDN cached show pages → Queue-it admission / gateway → Booking service → Seat inventory SQL primary → Redis availability read projection → Payment adapter → Kafka expiry/reconciliation jobs. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
+**Architecture walkthrough:** Seat availability is a read projection, not an allocation authority. A conditional DB write decides who owns a hold, and the payment Saga must handle expiration and late confirmations without selling the same seat twice.
 
 ### Detailed end-to-end request sequence
 
