@@ -229,3 +229,12 @@ Based on the recent conversation summaries: Java Interview Handbook (19 Dec 2026
 The [15 detailed HLD problems](chapters/13-hld/README.md) extend the original 263 questions to **278 authored prompts**. Use the same eight-week study schedule: in Week 6 do Order Management and Ticket Booking; in Week 8 do Invoice Processing and Distributed Job Scheduler as 45-minute mocks. Then rotate the remaining designs based on target roles.
 
 For every mock, derive traffic assumptions, read/write RPS, storage, SLO/RPO/RTO, choose an authoritative data store, state the sharding key, explain cache invalidation, draw a Mermaid architecture, and walk through **crash-after-commit** and **duplicate event** scenarios. Code follow-up: [segregated Spring Boot Order/Invoice sample](examples/ch13-hld-order-invoice/README.md) uses port/adapter layering and transactional outbox intent, with local tests.
+
+
+## Chapter 14 — 120-Problem Java DSA Track (P0)
+
+[**Full 120-problem study index**](chapters/14-dsa/README.md) · [Runnable Maven/JUnit lab](examples/ch14-dsa/README.md)
+
+Keep the original eight-week Java backend curriculum, but dedicate the bulk of live-coding time to **two new DSA problems on weekdays and a timed mixed set on weekends**. Suggested topic progression: Weeks 1–2 Arrays/Strings/Hashing/Sliding Window/Two Pointers/Binary Search; Weeks 3–4 Stacks/Queues/Linked Lists/Trees/Heaps; Weeks 5–6 Tries/Graphs/DP; Weeks 7–8 Greedy/Backtracking/Bit Manipulation and mocks. Record failures and redo missed problems without looking at solutions. Read Chapter 14's baseline and optimized explanations, then rewrite from a blank file and run edge-case tests.
+
+**Counting:** 278 original Java/LLD/HLD prompts plus 120 newly authored DSA coding problems = **398 interview prompts across 14 chapters**. The 120 listed code methods and JUnit tests are educational references. Their presence is not proof of passing tests until CI completes.
