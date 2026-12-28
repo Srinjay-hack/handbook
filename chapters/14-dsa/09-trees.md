@@ -13,7 +13,9 @@ All eight solutions are Java 17 code in the linked source. Linked-list and tree 
 **Optimized implementation:**
 
 ```java
-public static int maxDepth(Node r){return r==null?0:1+Math.max(maxDepth(r.left),maxDepth(r.right));}
+public static int maxDepth(Node r) {
+    return r==null?0:1+Math.max(maxDepth(r.left),maxDepth(r.right));
+}
 ```
 
 **Dry run and invariant:** Root 3 → levels {3}, {9,20}, {15,7} → depth 3.
@@ -37,7 +39,21 @@ public static int maxDepth(Node r){return r==null?0:1+Math.max(maxDepth(r.left),
 **Optimized implementation:**
 
 ```java
-public static List<Integer> inorder(Node root){List<Integer> out=new ArrayList<>();Deque<Node> stack=new ArrayDeque<>();Node cur=root;while(cur!=null||!stack.isEmpty()){while(cur!=null){stack.push(cur);cur=cur.left;}cur=stack.pop();out.add(cur.val);cur=cur.right;}return out;}
+public static List<Integer> inorder(Node root) {
+    List<Integer> out=new ArrayList<>();
+    Deque<Node> stack=new ArrayDeque<>();
+    Node cur=root;
+    while(cur!=null||!stack.isEmpty()) {
+        while(cur!=null) {
+            stack.push(cur);
+            cur=cur.left;
+        }
+        cur=stack.pop();
+        out.add(cur.val);
+        cur=cur.right;
+    }
+    return out;
+}
 ```
 
 **Dry run and invariant:** Push left path to 9, visit 9 then 3 then right subtree.
@@ -61,7 +77,24 @@ public static List<Integer> inorder(Node root){List<Integer> out=new ArrayList<>
 **Optimized implementation:**
 
 ```java
-public static List<List<Integer>> levels(Node root){if(root==null)return List.of();List<List<Integer>> out=new ArrayList<>();Queue<Node> q=new ArrayDeque<>();q.add(root);while(!q.isEmpty()){int n=q.size();List<Integer> level=new ArrayList<>();for(int i=0;i<n;i++){Node x=q.remove();level.add(x.val);if(x.left!=null)q.add(x.left);if(x.right!=null)q.add(x.right);}out.add(level);}return out;}
+public static List<List<Integer>> levels(Node root) {
+    if(root==null)return List.of();
+    List<List<Integer>> out=new ArrayList<>();
+    Queue<Node> q=new ArrayDeque<>();
+    q.add(root);
+    while(!q.isEmpty()) {
+        int n=q.size();
+        List<Integer> level=new ArrayList<>();
+        for(int i=0;i<n;i++) {
+            Node x=q.remove();
+            level.add(x.val);
+            if(x.left!=null)q.add(x.left);
+            if(x.right!=null)q.add(x.right);
+        }
+        out.add(level);
+    }
+    return out;
+}
 ```
 
 **Dry run and invariant:** Queue 3, then 9/20, then 15/7, process per level length.
@@ -85,7 +118,12 @@ public static List<List<Integer>> levels(Node root){if(root==null)return List.of
 **Optimized implementation:**
 
 ```java
-public static boolean validBst(Node root){return check(root,Long.MIN_VALUE,Long.MAX_VALUE);}private static boolean check(Node r,long low,long high){return r==null||((long)r.val>low&&r.val<high&&check(r.left,low,r.val)&&check(r.right,r.val,high));}
+public static boolean validBst(Node root) {
+    return check(root,Long.MIN_VALUE,Long.MAX_VALUE);
+}
+private static boolean check(Node r,long low,long high) {
+    return r==null||((long)r.val>low&&r.val<high&&check(r.left,low,r.val)&&check(r.right,r.val,high));
+}
 ```
 
 **Dry run and invariant:** Every left descendant must be below all ancestor upper bounds.
@@ -109,7 +147,14 @@ public static boolean validBst(Node root){return check(root,Long.MIN_VALUE,Long.
 **Optimized implementation:**
 
 ```java
-public static Node lcaBst(Node root,int a,int b){while(root!=null){if(a<root.val&&b<root.val)root=root.left;else if(a>root.val&&b>root.val)root=root.right;else return root;}return null;}
+public static Node lcaBst(Node root,int a,int b) {
+    while(root!=null) {
+        if(a<root.val&&b<root.val)root=root.left;
+        else if(a>root.val&&b>root.val)root=root.right;
+        else return root;
+    }
+    return null;
+}
 ```
 
 **Dry run and invariant:** 2 and 8 fall on opposite sides of BST root 6 → LCA 6.
@@ -133,7 +178,19 @@ public static Node lcaBst(Node root,int a,int b){while(root!=null){if(a<root.val
 **Optimized implementation:**
 
 ```java
-public static int diameter(Node root){int[] best={0};height(root,best);return best[0];}private static int height(Node r,int[] best){if(r==null)return 0;int a=height(r.left,best),b=height(r.right,best);best[0]=Math.max(best[0],a+b);return 1+Math.max(a,b);}
+public static int diameter(Node root) {
+    int[] best= {
+        0
+    };
+    height(root,best);
+    return best[0];
+}
+private static int height(Node r,int[] best) {
+    if(r==null)return 0;
+    int a=height(r.left,best),b=height(r.right,best);
+    best[0]=Math.max(best[0],a+b);
+    return 1+Math.max(a,b);
+}
 ```
 
 **Dry run and invariant:** For sample tree path 9→3→20→15 has three edges.
@@ -157,7 +214,13 @@ public static int diameter(Node root){int[] best={0};height(root,best);return be
 **Optimized implementation:**
 
 ```java
-public static Node invert(Node r){if(r==null)return null;Node t=r.left;r.left=invert(r.right);r.right=invert(t);return r;}
+public static Node invert(Node r) {
+    if(r==null)return null;
+    Node t=r.left;
+    r.left=invert(r.right);
+    r.right=invert(t);
+    return r;
+}
 ```
 
 **Dry run and invariant:** Swap left and right at each node recursively.
@@ -181,7 +244,11 @@ public static Node invert(Node r){if(r==null)return null;Node t=r.left;r.left=in
 **Optimized implementation:**
 
 ```java
-public static boolean pathSum(Node r,int sum){if(r==null)return false;if(r.left==null&&r.right==null)return sum==r.val;return pathSum(r.left,sum-r.val)||pathSum(r.right,sum-r.val);}
+public static boolean pathSum(Node r,int sum) {
+    if(r==null)return false;
+    if(r.left==null&&r.right==null)return sum==r.val;
+    return pathSum(r.left,sum-r.val)||pathSum(r.right,sum-r.val);
+}
 ```
 
 **Dry run and invariant:** 3→20→7 sums 30, so true.
