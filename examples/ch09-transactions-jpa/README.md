@@ -16,9 +16,10 @@ The tests are designed to demonstrate:
 - A checked IOException rolling back when `rollbackFor` is specified.
 - Dirty checking on a managed entity.
 - A database unique constraint rejecting a duplicate idempotency key.
+- **ACID atomicity**: an invoice row plus outbox event commit together or both roll back after an injected exception (`AcidTransactionTest`).
 - Optimistic version conflict for a detached stale entity.
 
-**Accuracy and limits:** The project was authored but **has not been compiled or executed in this environment**. Its tests are intended examples, not verified passing CI results. H2 is not PostgreSQL or Oracle: its MVCC, locking, constraint timing and SQL dialect may differ. Don't claim PostgreSQL-specific row locks, savepoints, isolation phenomena or `ON CONFLICT` behavior are covered by H2 tests. For vendor-realistic concurrency tests, add Testcontainers PostgreSQL (or an authorized Oracle test environment).
+**Accuracy and limits:** Build results depend on the [latest GitHub Actions workflow run](../../.github/workflows/maven-ci.yml); the current refactor must be verified independently. Its tests are intended examples, not verified passing CI results. H2 is not PostgreSQL or Oracle: its MVCC, locking, constraint timing and SQL dialect may differ. Don't claim PostgreSQL-specific row locks, savepoints, isolation phenomena or `ON CONFLICT` behavior are covered by H2 tests. For vendor-realistic concurrency tests, add Testcontainers PostgreSQL (or an authorized Oracle test environment).
 
 ## SQL reference
 
