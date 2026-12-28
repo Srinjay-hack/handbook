@@ -13,7 +13,17 @@
 **Optimized solution (compilable method from the linked HashingProblems.java):**
 
 ```java
-public static int[] twoSum(int[] a,int target){Map<Integer,Integer> seen=new HashMap<>();for(int i=0;i<a.length;i++){Integer j=seen.get(target-a[i]);if(j!=null)return new int[]{j,i};seen.putIfAbsent(a[i],i);}return new int[0];}
+public static int[] twoSum(int[] a,int target) {
+    Map<Integer,Integer> seen=new HashMap<>();
+    for(int i=0;i<a.length;i++) {
+        Integer j=seen.get(target-a[i]);
+        if(j!=null)return new int[] {
+            j,i
+        };
+        seen.putIfAbsent(a[i],i);
+    }
+    return new int[0];
+}
 ```
 
 **Why it works:** 2 at index 0 stored; at 7 search target−7=2 → [0,1]. The method maintains the relevant invariant at each iteration and updates the answer only after processing the current item.
@@ -39,7 +49,19 @@ public static int[] twoSum(int[] a,int target){Map<Integer,Integer> seen=new Has
 **Optimized solution (compilable method from the linked HashingProblems.java):**
 
 ```java
-public static boolean anagram(String a,String b){int[] x=a.codePoints().toArray(),y=b.codePoints().toArray();if(x.length!=y.length)return false;Map<Integer,Integer> m=new HashMap<>();for(int c:x)m.merge(c,1,Integer::sum);for(int c:y){Integer n=m.get(c);if(n==null)return false;if(n==1)m.remove(c);else m.put(c,n-1);}return m.isEmpty();}
+public static boolean anagram(String a,String b) {
+    int[] x=a.codePoints().toArray(),y=b.codePoints().toArray();
+    if(x.length!=y.length)return false;
+    Map<Integer,Integer> m=new HashMap<>();
+    for(int c:x)m.merge(c,1,Integer::sum);
+    for(int c:y) {
+        Integer n=m.get(c);
+        if(n==null)return false;
+        if(n==1)m.remove(c);
+        else m.put(c,n-1);
+    }
+    return m.isEmpty();
+}
 ```
 
 **Why it works:** listen and silent share exactly the same code point frequencies. The method maintains the relevant invariant at each iteration and updates the answer only after processing the current item.
@@ -65,7 +87,15 @@ public static boolean anagram(String a,String b){int[] x=a.codePoints().toArray(
 **Optimized solution (compilable method from the linked HashingProblems.java):**
 
 ```java
-public static List<List<String>> groupAnagrams(String[] words){Map<String,List<String>> map=new LinkedHashMap<>();for(String w:words){int[] cp=w.codePoints().sorted().toArray();String key=Arrays.toString(cp);map.computeIfAbsent(key,z->new ArrayList<>()).add(w);}return new ArrayList<>(map.values());}
+public static List<List<String>> groupAnagrams(String[] words) {
+    Map<String,List<String>> map=new LinkedHashMap<>();
+    for(String w:words) {
+        int[] cp=w.codePoints().sorted().toArray();
+        String key=Arrays.toString(cp);
+        map.computeIfAbsent(key,z->new ArrayList<>()).add(w);
+    }
+    return new ArrayList<>(map.values());
+}
 ```
 
 **Why it works:** eat/tea/ate → sorted [a,e,t] ⇒ same bucket; tan separate. The method maintains the relevant invariant at each iteration and updates the answer only after processing the current item.
@@ -91,7 +121,21 @@ public static List<List<String>> groupAnagrams(String[] words){Map<String,List<S
 **Optimized solution (compilable method from the linked HashingProblems.java):**
 
 ```java
-public static int longestConsecutive(int[] a){Set<Integer> set=new HashSet<>();for(int n:a)set.add(n);int best=0;for(int x:set){if(x!=Integer.MIN_VALUE&&set.contains(x-1))continue;int n=x,len=1;while(n<Integer.MAX_VALUE&&set.contains(n+1)){n++;len++;}best=Math.max(best,len);}return best;}
+public static int longestConsecutive(int[] a) {
+    Set<Integer> set=new HashSet<>();
+    for(int n:a)set.add(n);
+    int best=0;
+    for(int x:set) {
+        if(x!=Integer.MIN_VALUE&&set.contains(x-1))continue;
+        int n=x,len=1;
+        while(n<Integer.MAX_VALUE&&set.contains(n+1)) {
+            n++;
+            len++;
+        }
+        best=Math.max(best,len);
+    }
+    return best;
+}
 ```
 
 **Why it works:** 1,2,3,4 form a run length 4 despite shuffled input. The method maintains the relevant invariant at each iteration and updates the answer only after processing the current item.
@@ -117,7 +161,17 @@ public static int longestConsecutive(int[] a){Set<Integer> set=new HashSet<>();f
 **Optimized solution (compilable method from the linked HashingProblems.java):**
 
 ```java
-public static long countSumK(int[] a,int k){Map<Long,Long> freq=new HashMap<>();freq.put(0L,1L);long prefix=0,ans=0;for(int x:a){prefix+=x;ans+=freq.getOrDefault(prefix-k,0L);freq.merge(prefix,1L,Long::sum);}return ans;}
+public static long countSumK(int[] a,int k) {
+    Map<Long,Long> freq=new HashMap<>();
+    freq.put(0L,1L);
+    long prefix=0,ans=0;
+    for(int x:a) {
+        prefix+=x;
+        ans+=freq.getOrDefault(prefix-k,0L);
+        freq.merge(prefix,1L,Long::sum);
+    }
+    return ans;
+}
 ```
 
 **Why it works:** 1,1,1 with k=2: prefix 2 sees earlier 0; prefix 3 sees earlier 1 → 2. The method maintains the relevant invariant at each iteration and updates the answer only after processing the current item.
@@ -143,7 +197,13 @@ public static long countSumK(int[] a,int k){Map<Long,Long> freq=new HashMap<>();
 **Optimized solution (compilable method from the linked HashingProblems.java):**
 
 ```java
-public static int firstUniqueIndex(String s){int[] a=s.codePoints().toArray();Map<Integer,Integer> count=new HashMap<>();for(int c:a)count.merge(c,1,Integer::sum);for(int i=0;i<a.length;i++)if(count.get(a[i])==1)return i;return -1;}
+public static int firstUniqueIndex(String s) {
+    int[] a=s.codePoints().toArray();
+    Map<Integer,Integer> count=new HashMap<>();
+    for(int c:a)count.merge(c,1,Integer::sum);
+    for(int i=0;i<a.length;i++)if(count.get(a[i])==1)return i;
+    return -1;
+}
 ```
 
 **Why it works:** leetcode: l occurs once; first code point index is 0. The method maintains the relevant invariant at each iteration and updates the answer only after processing the current item.
@@ -169,7 +229,15 @@ public static int firstUniqueIndex(String s){int[] a=s.codePoints().toArray();Ma
 **Optimized solution (compilable method from the linked HashingProblems.java):**
 
 ```java
-public static boolean nearbyDuplicate(int[] a,int k){if(k<0)return false;Map<Integer,Integer> last=new HashMap<>();for(int i=0;i<a.length;i++){Integer old=last.put(a[i],i);if(old!=null&&i-old<=k)return true;}return false;}
+public static boolean nearbyDuplicate(int[] a,int k) {
+    if(k<0)return false;
+    Map<Integer,Integer> last=new HashMap<>();
+    for(int i=0;i<a.length;i++) {
+        Integer old=last.put(a[i],i);
+        if(old!=null&&i-old<=k)return true;
+    }
+    return false;
+}
 ```
 
 **Why it works:** 1 at indices 0 and 3 → distance 3, so true for k=3. The method maintains the relevant invariant at each iteration and updates the answer only after processing the current item.
@@ -195,7 +263,12 @@ public static boolean nearbyDuplicate(int[] a,int k){if(k<0)return false;Map<Int
 **Optimized solution (compilable method from the linked HashingProblems.java):**
 
 ```java
-public static int[] intersection(int[] a,int[] b){Set<Integer> left=new HashSet<>(),matches=new TreeSet<>();for(int x:a)left.add(x);for(int y:b)if(left.contains(y))matches.add(y);return matches.stream().mapToInt(Integer::intValue).toArray();}
+public static int[] intersection(int[] a,int[] b) {
+    Set<Integer> left=new HashSet<>(),matches=new TreeSet<>();
+    for(int x:a)left.add(x);
+    for(int y:b)if(left.contains(y))matches.add(y);
+    return matches.stream().mapToInt(Integer::intValue).toArray();
+}
 ```
 
 **Why it works:** Duplicates collapse, and intersecting 2 and 4 return sorted [2,4]. The method maintains the relevant invariant at each iteration and updates the answer only after processing the current item.
