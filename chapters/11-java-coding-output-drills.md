@@ -379,8 +379,43 @@ A linked list demonstrates ownership of nodes, positional traversal, generics an
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q239LinkedList.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q239LinkedList.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-How would you add a tail pointer or reverse list in place?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q239. */
+public final class Q239LinkedList {
+  private Q239LinkedList(){}
+public static final class Linked<T> {
+    private static final class Node<T>{T value;Node<T> next;Node(T v,Node<T> n){value=v;next=n;}}
+    private Node<T> head;private int size;
+    public int size(){return size;}
+    public void insert(int index,T value){
+      if(index<0||index>size)throw new IndexOutOfBoundsException(index);
+      if(index==0)head=new Node<>(value,head);
+      else{Node<T> previous=node(index-1);previous.next=new Node<>(value,previous.next);}
+      size++;
+    }
+    public T delete(int index){
+      if(index<0||index>=size)throw new IndexOutOfBoundsException(index);
+      T deleted;
+      if(index==0){deleted=head.value;head=head.next;}
+      else{Node<T> prev=node(index-1);deleted=prev.next.value;prev.next=prev.next.next;}
+      size--;return deleted;
+    }
+    public T get(int index){return node(index).value;}
+    private Node<T> node(int i){
+      if(i<0||i>=size)throw new IndexOutOfBoundsException(i);
+      Node<T> n=head;while(i-->0)n=n.next;return n;
+    }
+  }
+}
 ```
 
 ### Dry run / trace
@@ -393,7 +428,7 @@ Insert/delete at head O(1), arbitrary index O(n), get O(n), space O(n) nodes.
 Linked lists are rarely faster than ArrayList for random positional edits: finding a node dominates.
 
 ### Follow-up question
-Watch index==size for insert, last-element deletion, null values and generic array prohibition.
+How would a tail pointer change append performance, and how would you reverse the list in place?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
@@ -410,8 +445,27 @@ Thread-safe sharing of inbound invoice data prevents accidental corruption by an
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q240ImmutableDto.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q240ImmutableDto.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-What if each line contains byte[] attachments?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q240. */
+public final class Q240ImmutableDto {
+  private Q240ImmutableDto(){}
+public record Line(String sku,long cents){}
+  public record InvoiceDto(String id,List<Line> lines){
+    public InvoiceDto{
+      Objects.requireNonNull(id);if(id.isBlank())throw new IllegalArgumentException("id");
+      lines=List.copyOf(lines);
+    }
+  }
+}
 ```
 
 ### Dry run / trace
@@ -424,7 +478,7 @@ Construction O(n) for list copy; reads O(1) list reference and no synchronizatio
 Cache an invoice snapshot across threads without subsequent request mutations altering its contents.
 
 ### Follow-up question
-List.copyOf rejects nulls and copies the list, not mutable elements.
+How would you make the DTO deeply immutable if a line contained a mutable byte array?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
@@ -441,8 +495,40 @@ A cache needs defined expiration, stale-read policy, max capacity and failure ha
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q241TtlCache.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q241TtlCache.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-How would you avoid cache stampede and enforce maximum weighted size?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q241. */
+public final class Q241TtlCache {
+  private Q241TtlCache(){}
+public static final class TtlCache<K,V> {
+    private record Entry<V>(V value,long deadline){}
+    private final ConcurrentHashMap<K,Entry<V>> map=new ConcurrentHashMap<>();
+    private final long ttlNanos;
+    public TtlCache(Duration ttl){
+      Objects.requireNonNull(ttl);
+      if(ttl.isZero()||ttl.isNegative()||ttl.compareTo(Duration.ofDays(1))>0)
+        throw new IllegalArgumentException("ttl must be >0 and <=1 day");
+      ttlNanos=ttl.toNanos();
+    }
+    public void put(K key,V value){map.put(Objects.requireNonNull(key),
+      new Entry<>(Objects.requireNonNull(value),System.nanoTime()+ttlNanos));}
+    public V get(K key){
+      Entry<V> v=map.computeIfPresent(key,(k,old)->
+        System.nanoTime()-old.deadline>=0?null:old);
+      return v==null?null:v.value;
+    }
+    public void cleanup(){map.entrySet().removeIf(e->System.nanoTime()-e.getValue().deadline>=0);}
+    public int size(){return map.size();}
+  }
+}
 ```
 
 ### Dry run / trace
@@ -455,7 +541,7 @@ Get usually O(1); compute serializes same-key work. Full cleanup O(n), scheduled
 Metadata cache for invoice config expires entries without a data race between competing lookups.
 
 ### Follow-up question
-System.currentTimeMillis is wall clock and subject to jumps; TTL without cleanup can retain unused entries indefinitely.
+How would you prevent a cache stampede and bound cache memory without synchronizing all loads?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
@@ -472,8 +558,39 @@ The problem tests coordination, spurious wakeups, missed signals and termination
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q242Alternation.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q242Alternation.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-How would you implement with two Semaphores?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q242. */
+public final class Q242Alternation {
+  private Q242Alternation(){}
+public static List<Integer> alternating(int max) throws InterruptedException {
+    if(max<0)throw new IllegalArgumentException();
+    Object lock=new Object();int[] next={1};List<Integer> result=new ArrayList<>();
+    Thread odd=new Thread(()->printParity(lock,next,result,max,1));
+    Thread even=new Thread(()->printParity(lock,next,result,max,0));
+    odd.start();even.start();odd.join();even.join();return result;
+  }
+  private static void printParity(Object lock,int[] next,List<Integer> out,int max,int parity){
+    synchronized(lock){
+      while(true){
+        while(next[0]<=max&&next[0]%2!=parity)
+          try{lock.wait();}catch(InterruptedException e){
+            Thread.currentThread().interrupt();lock.notifyAll();return;
+          }
+        if(next[0]>max){lock.notifyAll();return;}
+        out.add(next[0]++);lock.notifyAll();
+      }
+    }
+  }
+}
 ```
 
 ### Dry run / trace
@@ -486,7 +603,7 @@ Each value incurs O(1) lock handoff; total O(n) work, O(n) captured output, O(1)
 Use clear condition protocols instead of sleep-based polling in worker scheduling.
 
 ### Follow-up question
-Without notifyAll on terminal path, waiting thread may hang; never use if instead of while.
+How would you implement odd/even coordination using two semaphores instead of wait/notify?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
@@ -503,8 +620,35 @@ Bounded storage applies backpressure; graceful shutdown must not silently discar
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q243ProducerConsumer.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q243ProducerConsumer.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-How would you shut down N consumers without losing in-flight items?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q243. */
+public final class Q243ProducerConsumer {
+  private Q243ProducerConsumer(){}
+public static List<Integer> producerConsumer(List<Integer> values) throws InterruptedException {
+    BlockingQueue<Integer> queue=new ArrayBlockingQueue<>(2);
+    int poison=Integer.MIN_VALUE;
+    if(values.contains(poison))throw new IllegalArgumentException("sentinel reserved");
+    List<Integer> output=new ArrayList<>();
+    Thread producer=new Thread(()->{
+      try {for(int value:values)queue.put(value);queue.put(poison);}
+      catch(InterruptedException e){Thread.currentThread().interrupt();}
+    });
+    Thread consumer=new Thread(()->{
+      try {while(true){int value=queue.take();if(value==poison)return;output.add(value);}}
+      catch(InterruptedException e){Thread.currentThread().interrupt();}
+    });
+    consumer.start();producer.start();producer.join();consumer.join();return output;
+  }
+}
 ```
 
 ### Dry run / trace
@@ -517,7 +661,7 @@ put/take O(1) amortized; blocking can lower throughput under backpressure but ca
 A document pipeline must stop consuming new invoices while finishing accepted ones and acknowledging only after durable persistence.
 
 ### Follow-up question
-A poison pill is still data in the queue; a producer blocked on full queue can delay shutdown. Interrupted threads require explicit policy.
+How do you shut down N consumers without dropping any accepted in-flight items?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
@@ -534,8 +678,30 @@ Concurrent requests must not reserve more stock than exists.
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q244Inventory.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q244Inventory.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-How would you atomically reserve 3 units across multiple warehouses?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q244. */
+public final class Q244Inventory {
+  private Q244Inventory(){}
+public static final class Inventory {
+    private final AtomicInteger remaining;
+    public Inventory(int quantity){if(quantity<0)throw new IllegalArgumentException();
+      remaining=new AtomicInteger(quantity);}
+    public boolean reserve(){
+      while(true){int old=remaining.get();if(old==0)return false;
+        if(remaining.compareAndSet(old,old-1))return true;}
+    }
+    public int remaining(){return remaining.get();}
+  }
+}
 ```
 
 ### Dry run / trace
@@ -548,7 +714,7 @@ CAS expected O(1) under low contention, retries under contention; row locks seri
 Multiple request handlers reserve final invoice-related inventory unit; only one succeeds.
 
 ### Follow-up question
-AtomicInteger only protects one JVM; it does not coordinate other pods.
+How can you atomically reserve quantities across warehouses or replicas using a database?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
@@ -565,8 +731,45 @@ These test stable encounter order, downstream collectors and distinction between
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q245Streams.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q245Streams.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-How would you compute second distinct salary in O(n) one pass without sorting?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q245. */
+public final class Q245Streams {
+  private Q245Streams(){}
+public record Employee(String dept,int salary){}
+  public static OptionalInt firstUnique(String text) {
+    Map<Integer,Long> frequencies=text.codePoints().boxed().collect(
+      Collectors.groupingBy(Function.identity(),LinkedHashMap::new,Collectors.counting()));
+    return frequencies.entrySet().stream().filter(e->e.getValue()==1)
+      .mapToInt(Map.Entry::getKey).findFirst();
+  }
+  public static Map<String,Long> byDept(List<Employee> employees) {
+    return employees.stream().collect(Collectors.groupingBy(Employee::dept,Collectors.counting()));
+  }
+  public static OptionalInt secondDistinctSalary(List<Employee> employees) {
+    return employees.stream().mapToInt(Employee::salary).distinct().boxed()
+      .sorted(Comparator.reverseOrder()).skip(1).mapToInt(Integer::intValue).findFirst();
+  }
+  public static OptionalInt secondDistinctSalaryLinear(List<Employee> employees){
+    Integer first=null,second=null;
+    for(Employee e:employees){
+      int s=e.salary();
+      if(first==null||s>first){
+        if(first!=null&&!first.equals(s))second=first;
+        first=s;
+      }else if(s!=first&&(second==null||s>second))second=s;
+    }
+    return second==null?OptionalInt.empty():OptionalInt.of(second);
+  }
+}
 ```
 
 ### Dry run / trace
@@ -579,7 +782,7 @@ First unique O(n) time O(k) chars; grouping O(n) expected; salary sorting O(n lo
 Aggregate employee costs by department while avoiding duplicate salary tie mistakes.
 
 ### Follow-up question
-`String.chars()` iterates UTF-16 code units, not Unicode code points; code-point-aware approach uses codePoints().
+Can you compute the second distinct salary in one pass while supporting Unicode code points?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
@@ -596,8 +799,26 @@ Parallel collection correctness depends on the combiner and absence of shared mu
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q246Collector.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q246Collector.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-How do Collector.Characteristics.IDENTITY_FINISH and CONCURRENT affect behavior?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q246. */
+public final class Q246Collector {
+  private Q246Collector(){}
+public static Collector<String,StringBuilder,String> joined(){
+    return Collector.of(StringBuilder::new,
+      (a,s)->{if(a.length()>0)a.append(",");a.append(s);},
+      (a,b)->{if(b.length()>0){if(a.length()>0)a.append(",");a.append(b);}return a;},
+      StringBuilder::toString);
+  }
+}
 ```
 
 ### Dry run / trace
@@ -610,7 +831,7 @@ O(n) aggregate characters and expected O(n) total work in typical sequential use
 Aggregate validation errors from many invoices without mutating external state during stream processing.
 
 ### Follow-up question
-Never label a StringBuilder collector CONCURRENT; a broken combiner can drop values in parallel.
+Which Collector characteristics are safe for a mutable StringBuilder accumulator and why?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
@@ -627,9 +848,38 @@ Separating HTTP contracts, domain logic and failures makes the API testable and 
 
 ### Algorithm / implementation
 
+These are two **separate files** from the [Spring Boot Chapter 08 project](../examples/ch08-spring-boot/README.md); they depend on `InvoiceService`, `InvoiceResponse` and Spring dependencies in that project.
+
+**`CreateInvoice.java`**
+
 ```java
-How do you test JSON validation without starting Tomcat, and how do you test persistence semantics?
+package dev.handbook.invoice.api;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
+public record CreateInvoice(@NotBlank String id,@Positive long amount) {}
 ```
+
+**`InvoiceController.java`**
+
+```java
+package dev.handbook.invoice.api;
+import dev.handbook.invoice.service.InvoiceService;
+import jakarta.validation.Valid;
+import org.springframework.http.*;
+import org.springframework.web.bind.annotation.*;
+@RestController
+@RequestMapping("/api/invoices")
+public class InvoiceController {
+  private final InvoiceService service;
+  public InvoiceController(InvoiceService service){this.service=service;}
+  @PostMapping
+  public ResponseEntity<InvoiceResponse> create(@Valid @RequestBody CreateInvoice request){
+    return ResponseEntity.status(HttpStatus.CREATED).body(service.create(request));
+  }
+}
+```
+
+For exception mapping and MVC integration tests, see the linked Chapter 08 project.
 
 ### Dry run / trace
 Spring DispatcherServlet selects controller, Jackson constructs record, Jakarta Bean Validation applies @NotBlank/@Positive, controller calls service, @RestControllerAdvice maps known domain failures to safe ProblemDetail.
@@ -641,7 +891,7 @@ MVC request processing can block on database or outbound calls; measure p95 and 
 Invoice acceptance endpoint should return 201 with safe receipt and 409 on duplicate idempotency key.
 
 ### Follow-up question
-@Valid alone does nothing without constraints and validation provider; a ConcurrentHashMap sample is not durable idempotency.
+How would you test validation, HTTP 409 mapping and persistence separately using MockMvc and integration tests?
 
 ### Practical test
 See the already-published [Spring Boot Chapter 08 MVC project](../examples/ch08-spring-boot/README.md), including MockMvc validation and 201/400/409 tests.
@@ -658,8 +908,29 @@ At-least-once brokers redeliver after crashes, offset failures and timeouts.
 
 ### Algorithm / implementation
 
+The complete Java 17 implementation is from [`Q248Inbox.java`](../examples/ch11-java-coding/src/main/java/dev/handbook/coding/Q248Inbox.java) (run in the [Chapter 11 Maven lab](../examples/ch11-java-coding/README.md)).
+
 ```java
-How do you inject crash between DB commit and broker ACK in Testcontainers?
+package dev.handbook.coding;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.*;
+import java.util.stream.*;
+/** Independent coding exercise Q248. */
+public final class Q248Inbox {
+  private Q248Inbox(){}
+public static final class IdempotentInbox {
+    private final ConcurrentHashMap<String,String> seen=new ConcurrentHashMap<>();
+    public boolean process(String id,String payloadHash) {
+      Objects.requireNonNull(id);Objects.requireNonNull(payloadHash);
+      String old=seen.putIfAbsent(id,payloadHash);
+      if(old!=null&&!old.equals(payloadHash))throw new IllegalArgumentException("conflicting payload");
+      return old==null;
+    }
+  }
+}
 ```
 
 ### Dry run / trace
@@ -672,7 +943,7 @@ DB unique-index work trades throughput for crash-safe correctness; consider hash
 One government invoice callback may be delivered twice; state advances once even across replicas.
 
 ### Follow-up question
-A process-local ConcurrentHashMap test cannot prove distributed persistence guarantees.
+How would you inject a crash between DB commit and Kafka ACK to verify durable deduplication?
 
 ### Practical test
 See the [Chapter 11 JUnit project](../examples/ch11-java-coding/README.md) for executable tests of this behavior or its implementation.
