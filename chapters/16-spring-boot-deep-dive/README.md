@@ -54,7 +54,7 @@ flowchart LR
  User[HTTP client] --> Security[Servlet filters + security]
  Security --> Servlet[DispatcherServlet]
  Servlet --> Controller[InvoiceController + @Valid]
- Controller --> Proxy[@Transactional proxy]
+ Controller --> Proxy["@Transactional proxy"]
  Proxy --> Service[InvoiceApplicationService]
  Service --> Repo[JpaRepository / EntityManager]
  Repo --> DB[(H2 in lab; PostgreSQL in production)]
