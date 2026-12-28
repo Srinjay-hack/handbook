@@ -1,6 +1,8 @@
 # HLD 03 — Notification Platform (Email / SMS / Push)
 
-[Chapter 13 overview](../README.md) · [Full handbook](../../../README.md)
+**Interview question Q266 of 278.**
+
+[Chapter 13 overview](README.md) · [Complete handbook](../../README.md)
 
 ## Interview scope and assumptions
 
