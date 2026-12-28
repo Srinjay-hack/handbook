@@ -34,6 +34,7 @@ jobs:
           - ch10-reliability-lab
           - ch11-java-coding
           - ch12-system-design
+          - ch13-hld-order-invoice
     defaults:
       run:
         shell: bash
