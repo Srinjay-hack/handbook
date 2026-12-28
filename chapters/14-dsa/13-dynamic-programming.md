@@ -13,7 +13,17 @@ Each method is Java 17 source; the baseline describes a different algorithm or s
 **Optimized runnable implementation:**
 
 ```java
-public static long stairs(int n){if(n<0)throw new IllegalArgumentException();if(n<=1)return 1;long a=1,b=1;for(int i=2;i<=n;i++){long c=Math.addExact(a,b);a=b;b=c;}return b;}
+public static long stairs(int n) {
+    if(n<0)throw new IllegalArgumentException();
+    if(n<=1)return 1;
+    long a=1,b=1;
+    for(int i=2;i<=n;i++) {
+        long c=Math.addExact(a,b);
+        a=b;
+        b=c;
+    }
+    return b;
+}
 ```
 
 **Invariant and dry run:** For n=4: ways 1,1,2,3,5.
@@ -37,7 +47,15 @@ public static long stairs(int n){if(n<0)throw new IllegalArgumentException();if(
 **Optimized runnable implementation:**
 
 ```java
-public static long rob(int[] a){long prev2=0,prev1=0;for(int x:a){long next=Math.max(prev1,prev2+x);prev2=prev1;prev1=next;}return prev1;}
+public static long rob(int[] a) {
+    long prev2=0,prev1=0;
+    for(int x:a) {
+        long next=Math.max(prev1,prev2+x);
+        prev2=prev1;
+        prev1=next;
+    }
+    return prev1;
+}
 ```
 
 **Invariant and dry run:** [2,7,9,3,1] → choose 2+9+1=12.
@@ -61,7 +79,17 @@ public static long rob(int[] a){long prev2=0,prev1=0;for(int x:a){long next=Math
 **Optimized runnable implementation:**
 
 ```java
-public static int minCoins(int[] coins,int amount){if(amount<0)throw new IllegalArgumentException();int[] dp=new int[amount+1];Arrays.fill(dp,amount+1);dp[0]=0;for(int v=1;v<=amount;v++)for(int coin:coins){if(coin<=0)throw new IllegalArgumentException();if(coin<=v)dp[v]=Math.min(dp[v],dp[v-coin]+1);}return dp[amount]>amount?-1:dp[amount];}
+public static int minCoins(int[] coins,int amount) {
+    if(amount<0)throw new IllegalArgumentException();
+    int[] dp=new int[amount+1];
+    Arrays.fill(dp,amount+1);
+    dp[0]=0;
+    for(int v=1;v<=amount;v++)for(int coin:coins) {
+        if(coin<=0)throw new IllegalArgumentException();
+        if(coin<=v)dp[v]=Math.min(dp[v],dp[v-coin]+1);
+    }
+    return dp[amount]>amount?-1:dp[amount];
+}
 ```
 
 **Invariant and dry run:** 11 = 5+5+1 → three coins.
@@ -85,7 +113,21 @@ public static int minCoins(int[] coins,int amount){if(amount<0)throw new Illegal
 **Optimized runnable implementation:**
 
 ```java
-public static int lis(int[] a){int[] tails=new int[a.length];int size=0;for(int x:a){int l=0,r=size;while(l<r){int m=l+(r-l)/2;if(tails[m]<x)l=m+1;else r=m;}tails[l]=x;if(l==size)size++;}return size;}
+public static int lis(int[] a) {
+    int[] tails=new int[a.length];
+    int size=0;
+    for(int x:a) {
+        int l=0,r=size;
+        while(l<r) {
+            int m=l+(r-l)/2;
+            if(tails[m]<x)l=m+1;
+            else r=m;
+        }
+        tails[l]=x;
+        if(l==size)size++;
+    }
+    return size;
+}
 ```
 
 **Invariant and dry run:** [2,3,7,18] yields length 4; tails store minimal ending values, not necessarily a valid final subsequence.
@@ -109,7 +151,15 @@ public static int lis(int[] a){int[] tails=new int[a.length];int size=0;for(int 
 **Optimized runnable implementation:**
 
 ```java
-public static int lcs(String a,String b){int[] prev=new int[b.length()+1];for(int i=1;i<=a.length();i++){int[] cur=new int[b.length()+1];for(int j=1;j<=b.length();j++)cur[j]=a.charAt(i-1)==b.charAt(j-1)?prev[j-1]+1:Math.max(prev[j],cur[j-1]);prev=cur;}return prev[b.length()];}
+public static int lcs(String a,String b) {
+    int[] prev=new int[b.length()+1];
+    for(int i=1;i<=a.length();i++) {
+        int[] cur=new int[b.length()+1];
+        for(int j=1;j<=b.length();j++)cur[j]=a.charAt(i-1)==b.charAt(j-1)?prev[j-1]+1:Math.max(prev[j],cur[j-1]);
+        prev=cur;
+    }
+    return prev[b.length()];
+}
 ```
 
 **Invariant and dry run:** abcde vs ace → match a,c,e gives length 3.
@@ -133,7 +183,13 @@ public static int lcs(String a,String b){int[] prev=new int[b.length()+1];for(in
 **Optimized runnable implementation:**
 
 ```java
-public static long uniquePaths(int rows,int cols){if(rows<1||cols<1)return 0;long[] dp=new long[cols];Arrays.fill(dp,1);for(int r=1;r<rows;r++)for(int c=1;c<cols;c++)dp[c]=Math.addExact(dp[c],dp[c-1]);return dp[cols-1];}
+public static long uniquePaths(int rows,int cols) {
+    if(rows<1||cols<1)return 0;
+    long[] dp=new long[cols];
+    Arrays.fill(dp,1);
+    for(int r=1;r<rows;r++)for(int c=1;c<cols;c++)dp[c]=Math.addExact(dp[c],dp[c-1]);
+    return dp[cols-1];
+}
 ```
 
 **Invariant and dry run:** Paths to each cell = paths above + paths left; 3x7 → 28.
@@ -157,7 +213,16 @@ public static long uniquePaths(int rows,int cols){if(rows<1||cols<1)return 0;lon
 **Optimized runnable implementation:**
 
 ```java
-public static int knapsack(int[] weights,int[] values,int capacity){if(weights.length!=values.length||capacity<0)throw new IllegalArgumentException();int[] dp=new int[capacity+1];for(int i=0;i<weights.length;i++){int w=weights[i],v=values[i];if(w<0)throw new IllegalArgumentException();for(int c=capacity;c>=w;c--)dp[c]=Math.max(dp[c],dp[c-w]+v);}return dp[capacity];}
+public static int knapsack(int[] weights,int[] values,int capacity) {
+    if(weights.length!=values.length||capacity<0)throw new IllegalArgumentException();
+    int[] dp=new int[capacity+1];
+    for(int i=0;i<weights.length;i++) {
+        int w=weights[i],v=values[i];
+        if(w<0)throw new IllegalArgumentException();
+        for(int c=capacity;c>=w;c--)dp[c]=Math.max(dp[c],dp[c-w]+v);
+    }
+    return dp[capacity];
+}
 ```
 
 **Invariant and dry run:** Choose item weight1 value15 and weight3 value20 → value35.
@@ -181,7 +246,17 @@ public static int knapsack(int[] weights,int[] values,int capacity){if(weights.l
 **Optimized runnable implementation:**
 
 ```java
-public static int editDistance(String a,String b){int[] prev=new int[b.length()+1];for(int j=0;j<=b.length();j++)prev[j]=j;for(int i=1;i<=a.length();i++){int[] cur=new int[b.length()+1];cur[0]=i;for(int j=1;j<=b.length();j++)cur[j]=a.charAt(i-1)==b.charAt(j-1)?prev[j-1]:1+Math.min(prev[j-1],Math.min(prev[j],cur[j-1]));prev=cur;}return prev[b.length()];}
+public static int editDistance(String a,String b) {
+    int[] prev=new int[b.length()+1];
+    for(int j=0;j<=b.length();j++)prev[j]=j;
+    for(int i=1;i<=a.length();i++) {
+        int[] cur=new int[b.length()+1];
+        cur[0]=i;
+        for(int j=1;j<=b.length();j++)cur[j]=a.charAt(i-1)==b.charAt(j-1)?prev[j-1]:1+Math.min(prev[j-1],Math.min(prev[j],cur[j-1]));
+        prev=cur;
+    }
+    return prev[b.length()];
+}
 ```
 
 **Invariant and dry run:** horse → ros needs delete h, replace r, delete e (three edits).
