@@ -58,6 +58,7 @@ def main() -> None:
         copy_doc(ROOT / name, DEST / name, Path(name))
     # Do not stage a second root README.md: MkDocs excludes it as an index collision.
     copy_doc(ROOT / "README.md", DEST / "index.md", Path("index.md"))
+    copy_doc(ROOT / "site/README.md", DEST / "site/README.md", Path("site/README.md"))
     copied = 0
     for folder in ("chapters", "examples"):
         base = ROOT / folder
