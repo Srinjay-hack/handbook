@@ -12,40 +12,49 @@
 
 **Explicit illustrative sizing — not observed traffic:** 1,500,000 daily active clients × 3 *writes or primary actions per client per day* = **4,500,000 actions/day**. Mean ingress = 52.1 writes/s; peak multiplier 12× gives **625.0 peak writes/s**. Assumed per-record payload = 850 bytes → **3.56 GiB/day raw ingress**, **0.34 TB raw over 90 days** before replication, indexes, protocol overhead, compression, backups and deletion. Illustrative read-to-write ratio 2:1 → **1250.0 peak reads/s** if traffic spikes together. Recalculate all assumptions with interviewer; storage numbers for file/document cases must distinguish objects from metadata and event payloads.
 
-## High-level architecture
+## Domain-specific component architecture
 
 ```mermaid
 flowchart LR
-  Client[Clients] --> Edge[Edge or WAF and load balancer]
-  Edge --> API[Stateless Spring Boot API replicas]
-  API --> Cache[(Redis or CDN cache)]
-  API --> Store[(Primary database)]
-  Store --> Relay[Transactional outbox relay]
-  Relay --> Kafka[(Kafka or Artemis broker)]
-  Kafka --> Workers[Bounded async worker replicas]
-  Workers --> External[External service or processing]
-  Workers --> Store
-  Store --> Replica[(Read replica / backup)]
+  API --> Consent[(Preferences DB)]
+  API --> DB[(Notifications and outbox)]
+  DB --> Relay --> Kafka[(Priority topics)]
+  Kafka --> Router[Worker channel strategy]
+  Router --> Email[Email provider]
+  Router --> SMS[SMS provider]
+  Router --> Push[Push provider]
+  Router --> Retry[(Delayed retry)]
+  Retry --> Router
+  Router --> DLQ[(Dead letter)]
+  Router --> Attempts[(Attempt status)]
 ```
 
 **Responsibility map.** API gateway → Notification command service → PostgreSQL + outbox → Kafka priority topics → Channel worker pools → Email/SMS/Push adapters → DLQ + metrics. The diagram is a baseline pattern; the responsibility map and decisions below define the domain-specific deployment. Not every box is necessary at the initial scale.
 
-### Command-to-event sequence
+### Detailed end-to-end request sequence
 
 ```mermaid
 sequenceDiagram
   participant C as Client
-  participant G as Gateway
-  participant S as Spring Service
-  participant DB as SQL / KV
-  participant B as Async Broker
-  C->>G: Authenticated command
-  G->>S: Validated request and request ID
-  S->>DB: Local transaction / conditional write
-  DB-->>S: Commit / conflict
-  S-->>C: 2xx / conflict with stable ID
-  S-->>B: Publish via outbox relay
-  B-->>S: Redelivery possible; dedupe on consume
+  participant S as Notification service
+  participant D as SQL and outbox
+  participant K as Priority stream
+  participant W as Worker
+  participant P as Provider
+  C->>S: Submit notification with key
+  S->>D: Commit intent and outbox
+  S-->>C: 202 accepted
+  D-->>K: Relay event
+  K->>W: Deliver
+  W->>P: Send via channel adapter
+  alt Accepted
+    P-->>W: Provider receipt
+    W->>D: Persist delivered
+  else Transient 503
+    P-->>W: Error
+    W->>D: Record retry time
+    W-->>K: Delay retry or DLQ
+  end
 ```
 
 ### API design, validation and versioning
@@ -55,6 +64,27 @@ sequenceDiagram
 - `POST /v1/notifications/{id}/cancel → 202 (if unsent)`
 
 Use tenant-scoped identity, stable `Idempotency-Key` on mutating requests, a correlation ID, API versioning, bounded payload sizes, and an explicit 400/401/403/404/409/429/5xx error contract. Return **202 Accepted** only after durable acceptance when processing is asynchronous; a 202 does not mean the downstream task completed.
+
+### Data relationship diagram
+
+```mermaid
+erDiagram
+  RECIPIENT ||--o{ CONSENT : configures
+  RECIPIENT ||--o{ NOTIFICATION : receives
+  NOTIFICATION ||--o{ DELIVERY_ATTEMPT : has
+  NOTIFICATION {
+    string id PK
+    string recipient_id FK
+    string state
+  }
+  DELIVERY_ATTEMPT {
+    string id PK
+    string notification_id FK
+    string result
+  }
+```
+
+**Interpretation:** The authoritative record and its child records have explicit relationships; enforce unique business keys with the database, not only application checks.
 
 ### Data model and indexing
 
@@ -77,6 +107,22 @@ Accept+outbox in one DB transaction; channel worker tracks attempt and provider 
 **Partition / shard key.** Partition Kafka by notificationId or recipientId; latter enables per-user ordering but risks heavy recipients; dedicate priority partitions/pools. Use stable routing and a migration plan for re-sharding; inspect hot keys, cross-shard queries, tenant isolation and replication lag before adding shards.
 
 **Cache behavior.** Cache template/version and preference lookups briefly; consent revocation must override stale cache for regulated channels. Track hit rate, staleness budget, negative caching and stampede protection. Cache state is never a replacement for a DB uniqueness invariant.
+
+### Failure handling and state evolution
+
+```mermaid
+flowchart TD
+  Send --> Result{Provider outcome}
+  Result -->|Success| Done[Record receipt]
+  Result -->|Permanent invalid| Stop[Fail without retry]
+  Result -->|Timeout or 503| Budget{Attempt budget left?}
+  Budget -->|Yes| Backoff[Jittered delayed retry]
+  Backoff --> Send
+  Budget -->|No| DLQ[Redacted DLQ and alert]
+  Done --> Dedupe[Replay deduplication]
+```
+
+**Recovery walkthrough:** Durable acceptance is separate from delivery. Prioritized Kafka topics, independently limited channel adapters and a retry lane avoid a provider outage blocking all notifications.
 
 ## Availability, fault tolerance and disaster recovery
 
