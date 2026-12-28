@@ -27,7 +27,7 @@ public static boolean validOneRemoval(String s){int l=0,r=s.length()-1;while(l<r
 
 // Q318: Squares of sorted array
 public static int[] sortedSquares(int[] a){int[] out=new int[a.length];int l=0,r=a.length-1;for(int w=a.length-1;w>=0;w--){long lv=(long)a[l]*a[l],rv=(long)a[r]*a[r];out[w]=(int)Math.max(lv,rv);if(lv>rv)l++;else r--;}return out;}
-private static boolean dedupCheck(int[] a){int n=removeDuplicates(a);return n==3&&Arrays.equals(Arrays.copyOf(a,n),new int[]{1,2,3});}
-private static boolean sortColorsCheck(int[] a){sortColors(a);return Arrays.equals(a,new int[]{0,0,1,1,2,2});}
+public static boolean dedupCheck(int[] a){int n=removeDuplicates(a);return n==3&&Arrays.equals(Arrays.copyOf(a,n),new int[]{1,2,3});}
+public static boolean sortColorsCheck(int[] a){sortColors(a);return Arrays.equals(a,new int[]{0,0,1,1,2,2});}
 
 }
