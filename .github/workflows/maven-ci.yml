@@ -1,0 +1,73 @@
+name: Java Maven CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/maven-ci.yml'
+      - 'examples/**'
+  pull_request:
+    paths:
+      - '.github/workflows/maven-ci.yml'
+      - 'examples/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: java-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  maven-tests:
+    name: ${{ matrix.project }} / JDK ${{ matrix.java }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ['17', '21', '25']
+        project:
+          - ch08-spring-boot
+          - ch09-transactions-jpa
+          - ch10-reliability-lab
+          - ch11-java-coding
+          - ch12-system-design
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Temurin JDK ${{ matrix.java }} and Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+          cache-dependency-path: examples/${{ matrix.project }}/pom.xml
+
+      - name: Verify JDK and Maven versions
+        run: |
+          java -version
+          mvn -version
+          test -f "examples/${{ matrix.project }}/pom.xml"
+
+      - name: Compile, test and package
+        run: |
+          mvn --batch-mode --no-transfer-progress \
+            -f "examples/${{ matrix.project }}/pom.xml" \
+            -DtrimStackTrace=false \
+            verify
+
+      - name: Upload Surefire reports (including failures)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-${{ matrix.project }}-jdk${{ matrix.java }}
+          path: examples/${{ matrix.project }}/target/surefire-reports/
+          if-no-files-found: ignore
+          retention-days: 14
