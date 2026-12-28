@@ -6,7 +6,7 @@
 
 ## Scope and engineering honesty
 
-This is the **final authored Q&A chapter**. Each design includes requirements, invariants, a Mermaid architecture diagram and class diagram, Java reference implementation pointers, scaling/concurrency/failure analysis, follow-up and test cases. The diagrams show illustrative **conceptual** interfaces; the exact runnable signatures and classes are defined in [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java).
+This is the **final authored Q&A chapter**. Each design includes requirements, invariants, a Mermaid architecture diagram and class diagram, Java reference implementation pointers, scaling/concurrency/failure analysis, follow-up and test cases. The diagrams show illustrative **conceptual** interfaces; the exact runnable signatures and classes are defined in [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design).
 
 The sample is deliberately **single-JVM**. Synchronized maps, semaphores and in-memory logs do **not** provide database durability, global inventory consistency, broker replay guarantees, distributed lease fencing or exactly-once external payment. Production implementations require transactions and constraints, durable outbox/inbox, distributed quotas and failure-injection integration tests. Java source and JUnit tests are authored but **not yet run in this environment**.
 
@@ -79,11 +79,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **PaymentRegistry** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [PaymentDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/payment/PaymentDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q249Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **PaymentRegistry** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.PaymentRegistry
+// Reference model: PaymentDesign.PaymentRegistry
 // Use a provider interface, immutable map and orchestrator. External SDK adapter owns network semantics; business service supplies stable idempotency key.
 ```
 
@@ -150,11 +153,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **ParkingLot** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [ParkingDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/parking/ParkingDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q250Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **ParkingLot** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.ParkingLot
+// Reference model: ParkingDesign.ParkingLot
 // Choose smallest compatible spot; allocation and occupancy update occur atomically per lot. Pricing is injected.
 ```
 
@@ -221,11 +227,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **Workflow** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [WorkflowDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/workflow/WorkflowDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q251Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **Workflow** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.Workflow
+// Reference model: WorkflowDesign.Workflow
 // Validate graph, build dependency futures, then schedule each task when all prerequisites complete. Persist attempts and output in real engine.
 ```
 
@@ -292,11 +301,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **SnapshotStore** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [SnapshotDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/snapshot/SnapshotDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q252Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **SnapshotStore** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.SnapshotStore
+// Reference model: SnapshotDesign.SnapshotStore
 // Maintain revisioned per-key NavigableMap and floorEntry; serialize revision assignment.
 ```
 
@@ -363,11 +375,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **JobScheduler** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [SchedulerDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/scheduler/SchedulerDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q253Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **JobScheduler** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.JobScheduler
+// Reference model: SchedulerDesign.JobScheduler
 // Schedule due job, execute in worker, enforce timeout via Future.cancel and remove completion state.
 ```
 
@@ -434,11 +449,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **ReadQuota** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [ReadQuotaDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/quota/ReadQuotaDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q254Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **ReadQuota** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.ReadQuota
+// Reference model: ReadQuotaDesign.ReadQuota
 // Semaphore.tryAcquire, query, finally release; reject overload explicitly.
 ```
 
@@ -505,11 +523,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **TicketBooking** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [BookingDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/booking/BookingDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q255Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **TicketBooking** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.TicketBooking
+// Reference model: BookingDesign.TicketBooking
 // Use synchronized local map for demo; production enforce conditional UPDATE or UNIQUE active hold, expiry token and payment Saga.
 ```
 
@@ -576,11 +597,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **FoodInventory** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [InventoryDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/inventory/InventoryDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q256Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **FoodInventory** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.FoodInventory
+// Reference model: InventoryDesign.FoodInventory
 // Validate all requested quantities before subtracting; DB conditional updates and transaction per store.
 ```
 
@@ -647,11 +671,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **Notifications** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [NotificationDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/notification/NotificationDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q257Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **Notifications** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.Notifications
+// Reference model: NotificationDesign.Notifications
 // Channel map routes to email/SMS/push; classify exceptions, backoff with jitter, retain durable attempt state.
 ```
 
@@ -718,11 +745,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **MusicPlayer** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [MusicDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/music/MusicDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q258Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **MusicPlayer** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.MusicPlayer
+// Reference model: MusicDesign.MusicPlayer
 // Randomly shuffle a permutation and iterate; record history, define next-after-previous semantics.
 ```
 
@@ -789,11 +819,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **PubSub** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [PubSubDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/pubsub/PubSubDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q259Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **PubSub** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.PubSub
+// Reference model: PubSubDesign.PubSub
 // Publish to log, poll at cursor, acknowledge next offset; production partitioned replicated log with retention.
 ```
 
@@ -860,11 +893,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **InvoicePipeline** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [InvoiceDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/invoice/InvoiceDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q260Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **InvoicePipeline** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.InvoicePipeline
+// Reference model: InvoiceDesign.InvoicePipeline
 // Local map + audit reference; production DB UNIQUE key and invoice+outbox+audit in a local transaction.
 ```
 
@@ -931,11 +967,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **RateLimiter** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [RateLimitDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/ratelimit/RateLimitDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q261Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **RateLimiter** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.RateLimiter
+// Reference model: RateLimitDesign.RateLimiter
 // Track window start and count per tenant; token bucket or Redis Lua script for distributed enforcement.
 ```
 
@@ -1002,11 +1041,14 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **LruTtlCache** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+
+**Runnable model:** [CacheDesign.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/cache/CacheDesign.java); [JUnit test](../examples/ch12-system-design/src/test/java/dev/handbook/design/Q262Test.java).
+
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **LruTtlCache** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
-// Reference model: DesignLab.LruTtlCache
+// Reference model: CacheDesign.LruTtlCache
 // LinkedHashMap(accessOrder=true) and explicit lock around get/put; lazy TTL check with monotonic clock.
 ```
 
@@ -1073,7 +1115,7 @@ classDiagram
 ```
 
 ### Data model and implementation
-The [DesignLab.java](../examples/ch12-system-design/src/main/java/dev/handbook/design/DesignLab.java) contains the Java 17 **DesignChecklist** reference implementation, with matching [JUnit cases](../examples/ch12-system-design/src/test/java/dev/handbook/design/DesignLabTest.java). This version models one JVM; use the production design notes before deploying.
+The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/dev/handbook/design) contains the Java 17 **DesignChecklist** reference implementation, with matching [Q-numbered JUnit tests](../examples/ch12-system-design/src/test/java/dev/handbook/design). This version models one JVM; use the production design notes before deploying.
 
 ```java
 // Focused Java 17 API sketch
