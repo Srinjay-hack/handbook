@@ -245,3 +245,12 @@ Keep the original eight-week Java backend curriculum, but dedicate the bulk of l
 [**17 patterns / 40 interview Q&A**](chapters/15-design-patterns/README.md) · [Runnable Java 17/JUnit patterns lab](examples/ch15-design-patterns/README.md)
 
 **Study sequence:** Week 1–2: Singleton, Factory Method, Builder, Strategy; Week 3–4: Adapter, Proxy, Decorator, Abstract Factory; Week 5–6: Chain of Responsibility, State, Observer, Command; Week 7–8: Template Method, Facade, Composite, Prototype, Iterator, and mock LLD rounds. For each answer draw the UML diagram, explain when *not* to use the pattern, and connect it to an invoice/order/payment scenario. Add Java tests for invalid inputs and concurrency. This expands the handbook from 398 to **438 authored interview prompts across 15 chapters**. The examples model local Java behavior; broker, database and external API guarantees need separate integration testing.
+
+
+## Chapter 16 — Spring Boot Annotations, Internals and Production Deep Dive (P0)
+
+[**48 deep interview Q&A**](chapters/16-spring-boot-deep-dive/README.md) · [Spring Boot/JPA/MockMvc Maven lab](examples/ch16-spring-boot-deep-dive/README.md)
+
+Study in this sequence over four focused rounds: **(1)** bean registration, IoC, annotation semantics and lifecycle; **(2)** auto-configuration, typed properties, profiles, DispatcherServlet and Bean Validation; **(3)** JPA/Hibernate, rollback, propagation, optimistic locks, Spring AOP proxies, cache/async and events; **(4)** OAuth2/JWT resource server, test slices, Testcontainers, Actuator, metrics and performance incidents. For each annotation identify the infrastructure that interprets it and prove a failure behavior with a test. In a mock interview, trace an Order/Invoice request from servlet filter to database, then simulate a Kafka redelivery and ambiguous government API timeout.
+
+**Coverage count:** 438 previously authored prompts + 48 new Spring Boot interviews = **486 numbered prompts across 16 chapters**. The illustrative lab targets Boot 3.5.0 on Java 17; Bootstrap 4 migration implications are discussed separately and do not imply the lab itself runs Boot 4.
