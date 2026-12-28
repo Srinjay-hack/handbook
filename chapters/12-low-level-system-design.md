@@ -114,7 +114,7 @@ Happy path; invalid input; state transition and duplicate ID; concurrent request
 ## Q250. Design a parking lot with extensible allocation and pricing.
 
 ### Functional requirements and API
-Choose smallest compatible spot; allocation and occupancy update occur atomically per lot. Pricing is injected.
+Choose the smallest compatible spot; allocation and occupancy update occur atomically per lot. Compute the injected price **before** removing occupancy, so a pricing exception does not lose the active ticket.
 
 ### Non-functional requirements
 Correct under concurrent access, observable failures, explicit timeouts/admission control, versioned contract, and a documented recovery path. Production SLIs: p95/p99, error rate, throughput, queue depth and data consistency violations.
@@ -239,7 +239,7 @@ The [topic-specific Java packages](../examples/ch12-system-design/src/main/java/
 ```
 
 ### Concurrency and consistency boundary
-Task side effects are not rolled back on sibling failure; add compensation and idempotency.
+Validate the complete DAG before running any tasks. Once execution starts, side effects are not rolled back on sibling failure; add compensation and idempotency.
 
 ### Complexity, scaling and trade-offs
 Critical-path latency bounds runtime; fan-out must be bounded to protect downstream services.
@@ -336,13 +336,13 @@ Happy path; invalid input; state transition and duplicate ID; concurrent request
 ## Q253. Design a job scheduler with timeout and eviction.
 
 ### Functional requirements and API
-Schedule due job, execute in worker, enforce timeout via Future.cancel and remove completion state.
+Register the job ID before zero-delay dispatch, run work outside the scheduler timer thread, request timeout cancellation, and release the ID only when work returns.
 
 ### Non-functional requirements
 Correct under concurrent access, observable failures, explicit timeouts/admission control, versioned contract, and a documented recovery path. Production SLIs: p95/p99, error rate, throughput, queue depth and data consistency violations.
 
 ### Core invariant
-One job ID not simultaneously active, and expired jobs must not run forever.
+A job ID remains reserved while its task is actually running; timeout requests cooperative cancellation. Java cannot forcibly stop code that ignores interrupts.
 
 ### Design patterns
 Priority queue, Executor, Leases.
@@ -484,7 +484,7 @@ Happy path; invalid input; state transition and duplicate ID; concurrent request
 ## Q255. Design a ticket booking service that prevents double booking.
 
 ### Functional requirements and API
-Use synchronized local map for demo; production enforce conditional UPDATE or UNIQUE active hold, expiry token and payment Saga.
+Use a typed `(showId, seatId)` composite key in the synchronized single-JVM demo. Production requires a conditional UPDATE or UNIQUE active-hold constraint, expiry token and payment Saga.
 
 ### Non-functional requirements
 Correct under concurrent access, observable failures, explicit timeouts/admission control, versioned contract, and a documented recovery path. Production SLIs: p95/p99, error rate, throughput, queue depth and data consistency violations.
@@ -854,7 +854,7 @@ Happy path; invalid input; state transition and duplicate ID; concurrent request
 ## Q260. Design an invoice submission pipeline with audit history and deduplication.
 
 ### Functional requirements and API
-Local map + audit reference; production DB UNIQUE key and invoice+outbox+audit in a local transaction.
+Single-JVM demo uses explicit allowed status transitions and an in-memory audit trail. Production requires DB UNIQUE keys and invoice+outbox+audit in one local transaction.
 
 ### Non-functional requirements
 Correct under concurrent access, observable failures, explicit timeouts/admission control, versioned contract, and a documented recovery path. Production SLIs: p95/p99, error rate, throughput, queue depth and data consistency violations.
