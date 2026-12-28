@@ -4,7 +4,7 @@ A practical Java backend interview preparation repository for developers with ab
 
 **Scope:** Java 8–25, OOP, polymorphism, collections internals, generics, streams, concurrency, JVM/GC, Spring and Spring Boot, transactions, JPA/SQL, Kafka, distributed systems, coding and low-level design.
 
-> **Progress:** 35 of 263 questions have detailed answers (Chapters 1–2). The remaining 228 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
+> **Progress:** 59 of 263 questions have detailed answers (Chapters 1–3). The remaining 204 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
 
 ## Start here
 
@@ -12,6 +12,7 @@ A practical Java backend interview preparation repository for developers with ab
 2. [Complete 263-question bank](QUESTIONS.md) — each question has an unchecked tracking box.
 3. [Chapter 01: OOP, overriding and runtime polymorphism — Q001–Q015](chapters/01-oop-polymorphism.md) — detailed explanations and examples.
 4. [Chapter 02: Object model, strings, exceptions and generics — Q016–Q035](chapters/02-core-java-object-model-strings-exceptions-generics.md) — what, why, internal execution, runnable code, production scenarios and interview follow-ups.
+5. [Chapter 03: Java Collections internals — Q036–Q059](chapters/03-java-collections-internals.md) — hashing, collision trees, iterator semantics, concurrent maps, LRU and complexity trade-offs.
 
 ## Chapter roadmap
 
@@ -19,7 +20,7 @@ A practical Java backend interview preparation repository for developers with ab
 | --- | --- | --- | ---: |
 | 01 | OOP and dispatch | Q001–Q015 | 15/15 |
 | 02 | [Object model, strings, exceptions, generics](chapters/02-core-java-object-model-strings-exceptions-generics.md) | Q016–Q035 | 20/20 |
-| 03 | Collections internals | Q036–Q059 | 0/24 |
+| 03 | [Collections internals](chapters/03-java-collections-internals.md) | Q036–Q059 | 24/24 |
 | 04 | Java 8 functional programming | Q060–Q079 | 0/20 |
 | 05 | Concurrency and Java Memory Model | Q080–Q114 | 0/35 |
 | 06 | JVM and GC performance | Q115–Q134 | 0/20 |
