@@ -1,6 +1,8 @@
 # HLD 10 — Distributed Cache (Redis-like)
 
-[Chapter 13 overview](../README.md) · [Complete handbook](../../../README.md)
+**Interview question Q273 of 278.**
+
+[Chapter 13 overview](README.md) · [Complete handbook](../../README.md)
 
 ## Functional and non-functional requirements
 
