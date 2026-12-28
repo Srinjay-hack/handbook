@@ -30,6 +30,10 @@ A pattern is a reusable *design decision*, not a library to memorize. Start by d
 | 16 | [Chain of Responsibility](16-chain-of-responsibility.md) | Behavioral | Q435–Q436 | Authentication/tenant filter pipeline |
 | 17 | [Iterator](17-iterator.md) | Behavioral | Q437–Q438 | Invoice batch traversal |
 
+## End-to-end Spring Boot project walkthrough
+
+[**Apply the patterns in an Order → Invoice → Government API architecture**](spring-boot-walkthrough.md). This includes a domain-specific architecture diagram, Kafka/Artemis reconciliation sequence, sample Java/Spring interfaces, a local SQL `@Transactional`/outbox boundary, a Spring Security proxy example and a realistic integration-test checklist. The snippets are illustrative: the separate Java 17 pattern lab is the runnable code.
+
 ## Common interview comparisons
 
 | Pair | What changes? | When to choose |
