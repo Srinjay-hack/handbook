@@ -4,7 +4,7 @@ A practical Java backend interview preparation repository for developers with ab
 
 **Scope:** Java 8–25, OOP, polymorphism, collections internals, generics, streams, concurrency, JVM/GC, Spring and Spring Boot, transactions, JPA/SQL, Kafka, distributed systems, coding and low-level design.
 
-> **Progress:** 79 of 263 questions have detailed answers (Chapters 1–4). The remaining 184 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
+> **Progress:** 114 of 263 questions have detailed answers (Chapters 1–5). The remaining 149 are questions awaiting full answers. This is a work in progress, not a completed 263-answer handbook.
 
 ## Start here
 
@@ -14,6 +14,7 @@ A practical Java backend interview preparation repository for developers with ab
 4. [Chapter 02: Object model, strings, exceptions and generics — Q016–Q035](chapters/02-core-java-object-model-strings-exceptions-generics.md) — what, why, internal execution, runnable code, production scenarios and interview follow-ups.
 5. [Chapter 03: Java Collections internals — Q036–Q059](chapters/03-java-collections-internals.md) — hashing, collision trees, iterator semantics, concurrent maps, LRU and complexity trade-offs.
 6. [Chapter 04: Java Functional Programming & Streams — Q060–Q079](chapters/04-java-functional-programming-streams.md) — lambdas, pipeline internals, collectors, reductions and parallel stream traps.
+7. [Chapter 05: Multithreading, concurrency and JMM — Q080–Q114](chapters/05-java-concurrency-memory-model.md) — happens-before, locks, atomic classes, thread pools, CompletableFuture and virtual threads.
 
 ## Chapter roadmap
 
@@ -23,7 +24,7 @@ A practical Java backend interview preparation repository for developers with ab
 | 02 | [Object model, strings, exceptions, generics](chapters/02-core-java-object-model-strings-exceptions-generics.md) | Q016–Q035 | 20/20 |
 | 03 | [Collections internals](chapters/03-java-collections-internals.md) | Q036–Q059 | 24/24 |
 | 04 | [Java 8 functional programming & streams](chapters/04-java-functional-programming-streams.md) | Q060–Q079 | 20/20 |
-| 05 | Concurrency and Java Memory Model | Q080–Q114 | 0/35 |
+| 05 | [Concurrency and Java Memory Model](chapters/05-java-concurrency-memory-model.md) | Q080–Q114 | 35/35 |
 | 06 | JVM and GC performance | Q115–Q134 | 0/20 |
 | 07 | Modern Java 9–25 | Q135–Q158 | 0/24 |
 | 08 | Spring Core and Spring Boot | Q159–Q187 | 0/29 |
