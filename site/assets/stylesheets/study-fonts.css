@@ -1,0 +1,133 @@
+/*
+ * Readable interview study notes.
+ * Inter: navigation/headings; Source Sans 3: explanations;
+ * JetBrains Mono: Java code and inline identifiers.
+ * Font files are loaded by the browser from Google Fonts, not committed.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --handbook-heading-font: "Inter", "Segoe UI", Arial, sans-serif;
+  --handbook-reading-font: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --handbook-code-font: "JetBrains Mono", Consolas, Menlo, monospace;
+}
+
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-text-font: var(--handbook-reading-font);
+  --md-code-font: var(--handbook-code-font);
+}
+
+/* Reading notes: 17–18px at Material's 20px root size. */
+.md-typeset {
+  font-family: var(--handbook-reading-font);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+
+.md-typeset > p,
+.md-typeset > ul,
+.md-typeset > ol {
+  max-width: 75ch;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-nav,
+.md-header,
+.md-tabs {
+  font-family: var(--handbook-heading-font);
+}
+
+.md-typeset h1 {
+  font-weight: 800;
+  font-size: 1.85rem;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.md-typeset h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 2em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 1.65em;
+}
+
+.md-typeset h2[id^="q"],
+.md-typeset h3[id^="q"] {
+  padding-left: 0.7em;
+  border-left: 3px solid var(--md-accent-fg-color);
+  border-bottom: none;
+  scroll-margin-top: 5rem;
+}
+
+.md-typeset li { margin-bottom: 0.35em; }
+
+.md-typeset :not(pre) > code,
+.md-typeset pre,
+.md-typeset pre > code,
+.md-typeset .highlight {
+  font-family: var(--handbook-code-font);
+}
+
+.md-typeset :not(pre) > code {
+  font-size: 0.79em;
+}
+
+.md-typeset pre > code,
+.md-typeset .highlight pre {
+  font-size: 0.7rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+.md-typeset .highlight {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.8rem;
+  line-height: 1.55;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: 0.7em 1em;
+}
+
+.md-nav__link { line-height: 1.5; }
+
+/* Keep Mermaid rendering independent of technical-note fonts. */
+.md-typeset .mermaid { font-family: var(--handbook-heading-font); }
+
+@media screen and (min-width: 76.25em) {
+  .md-content__inner { max-width: 57rem; }
+}
+
+@media screen and (max-width: 44.99em) {
+  .md-typeset { font-size: 0.85rem; line-height: 1.68; }
+  .md-typeset h1 { font-size: 1.55rem; }
+  .md-typeset h2 { font-size: 1.18rem; }
+  .md-typeset h3 { font-size: 1rem; }
+  .md-typeset pre > code,
+  .md-typeset .highlight pre { font-size: 0.68rem; }
+}
+
+@media print {
+  .md-typeset { font-size: 11pt; line-height: 1.5; }
+  .md-typeset h2, .md-typeset h3 { break-after: avoid; }
+  .md-typeset pre, .md-typeset table { break-inside: avoid; }
+}
