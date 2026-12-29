@@ -32,6 +32,7 @@ theme:
         name: Switch to light mode
 extra_css:
   - assets/stylesheets/code.css
+  - assets/stylesheets/study-fonts.css
 plugins:
   - search
 markdown_extensions:
