@@ -1,11 +1,15 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Kalam:wght@400;700&display=swap");
+
 /*
  * Study-first typography for the Java SDE II Handbook.
- * System font stacks avoid downloading third-party font files.
+ * Handwritten study-note font (Kalam) with Caveat headings; fallback fonts
+ * remain available when Google Fonts cannot load.
  * Keep prose, code, navigation, tables and Mermaid labels distinct.
  */
 :root {
-  --handbook-reading-font: Inter, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --handbook-reading-font: "Kalam", "Comic Sans MS", "Segoe Print", cursive;
+  --handbook-heading-font: "Caveat", "Kalam", "Segoe Print", cursive;
+  --handbook-ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
   --handbook-code-font: "SFMono-Regular", Consolas, "Liberation Mono",
     Menlo, monospace;
 }
@@ -20,8 +24,8 @@
 
 .md-typeset {
   font-family: var(--handbook-reading-font);
-  font-size: 0.86rem;
-  line-height: 1.78;
+  font-size: 0.95rem;
+  line-height: 1.82;
   letter-spacing: 0.005em;
   -webkit-font-smoothing: antialiased;
 }
@@ -41,21 +45,21 @@
 .md-typeset h2,
 .md-typeset h3,
 .md-typeset h4 {
-  font-family: var(--handbook-reading-font);
+  font-family: var(--handbook-heading-font);
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.28;
   letter-spacing: -0.018em;
   text-wrap: pretty;
 }
 
 .md-typeset h1 {
-  font-size: clamp(1.65rem, 2vw, 2.05rem);
+  font-size: clamp(2rem, 2.6vw, 2.55rem);
   margin-bottom: 0.85em;
   letter-spacing: -0.028em;
 }
 
 .md-typeset h2 {
-  font-size: 1.28rem;
+  font-size: 1.75rem;
   margin-top: 2.3em;
   margin-bottom: 0.85em;
   padding-bottom: 0.38em;
@@ -63,7 +67,7 @@
 }
 
 .md-typeset h3 {
-  font-size: 1.07rem;
+  font-size: 1.48rem;
   margin-top: 1.7em;
   margin-bottom: 0.68em;
   font-weight: 700;
@@ -140,7 +144,7 @@
 .md-nav,
 .md-header,
 .md-tabs {
-  font-family: var(--handbook-reading-font);
+  font-family: var(--handbook-ui-font);
 }
 .md-nav__link {
   line-height: 1.5;
@@ -154,18 +158,18 @@
 }
 @media screen and (max-width: 44.99em) {
   .md-typeset {
-    font-size: 0.83rem;
-    line-height: 1.7;
+    font-size: 0.89rem;
+    line-height: 1.72;
   }
   .md-typeset h1 {
-    font-size: 1.58rem;
+    font-size: 2.05rem;
   }
   .md-typeset h2 {
-    font-size: 1.17rem;
+    font-size: 1.64rem;
     margin-top: 1.9em;
   }
   .md-typeset h3 {
-    font-size: 1rem;
+    font-size: 1.37rem;
   }
   .md-typeset .highlight pre,
   .md-typeset pre > code {
@@ -176,7 +180,7 @@
 /* Printer-friendly, long-form interview notes. */
 @media print {
   .md-typeset {
-    font-size: 11pt;
+    font-size: 12pt;
     line-height: 1.55;
   }
   .md-typeset h2,
@@ -188,4 +192,11 @@
   .md-typeset table {
     break-inside: avoid;
   }
+}
+
+/* Keep technical tables and Mermaid rendering crisp; only the notes have handwriting. */
+.md-typeset .mermaid,
+.md-typeset .mermaid svg,
+.md-typeset table:not([class]) code {
+  font-family: var(--handbook-ui-font);
 }
