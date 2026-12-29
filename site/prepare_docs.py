@@ -77,6 +77,7 @@ def main() -> None:
     copy_doc(ROOT / "README.md", DEST / "index.md", Path("index.md"))
     copy_doc(ROOT / "site/README.md", DEST / "site/README.md", Path("site/README.md"))
     copy_doc(ROOT / "site/assets/stylesheets/code.css", DEST / "assets/stylesheets/code.css", Path("assets/stylesheets/code.css"))
+    copy_doc(ROOT / "site/assets/stylesheets/typography.css", DEST / "assets/stylesheets/typography.css", Path("assets/stylesheets/typography.css"))
     copied = 0
     for folder in ("chapters", "examples"):
         base = ROOT / folder
