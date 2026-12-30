@@ -2,7 +2,7 @@
 
 Use this page to **continue where you left off** instead of restarting the handbook. Your statuses are **Not Started**, **In Progress**, and **Completed**. Mark a question from its chapter heading or from the dashboard below. Every topic has an overall completion bar.
 
-**Progress is saved automatically in this browser**. It works without an account. For cross-device, authenticated storage, the site owner can enable the optional Supabase integration described in [Secure account setup](../site/AUTH_SETUP.md). A static GitHub Pages website cannot securely store passwords or implement a private login database on its own.
+**Progress is saved automatically in this browser**. It works without an account. For cross-device, authenticated storage, the site owner can enable the optional Supabase integration described in [Secure account setup](site/AUTH_SETUP.md). A static GitHub Pages website cannot securely store passwords or implement a private login database on its own.
 
 <div id="handbook-progress-dashboard" aria-live="polite">
   <p>Loading question progress tracker…</p>
