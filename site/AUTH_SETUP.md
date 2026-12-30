@@ -4,7 +4,7 @@ The handbook is a **public GitHub Pages website**. Its 486 interview questions r
 
 ## What works immediately
 
-Visit [My Study Progress](../site/study-progress.md). Mark any interview question **Not Started**, **In Progress** or **Completed**. A completion bar, topic progress, resume link and JSON backup work in your current browser without a login. No progress data is committed into GitHub. The state lives in localStorage under `handbook-study-v1`, so it is **not shared across browsers/devices** and clearing site data will erase it. You can export a JSON backup.
+Visit [My Study Progress](../study-progress.md). Mark any interview question **Not Started**, **In Progress** or **Completed**. A completion bar, topic progress, resume link and JSON backup work in your current browser without a login. No progress data is committed into GitHub. The state lives in localStorage under `handbook-study-v1`, so it is **not shared across browsers/devices** and clearing site data will erase it. You can export a JSON backup.
 
 ## Enable optional account sign-in and cross-device sync
 
