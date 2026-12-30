@@ -94,6 +94,17 @@
   }
   function decorateChapter(){
     const main=document.querySelector(".md-content__inner");if(!main)return;
+    // HLD case studies each have one Q264–Q278, but use design titles
+    // rather than numbered Markdown headings. Add an accessible Q anchor.
+    const relative=location.pathname.startsWith(base.pathname)
+      ? location.pathname.slice(base.pathname.length) : "";
+    const hld=questions.find(q=>q.id>=264&&q.id<=278&&q.path===relative);
+    if(hld&&!main.querySelector("#q"+hld.id)){
+      const h2=node("h2","","Q"+hld.id+". "+hld.title.split(":")[0]);
+      h2.id="q"+hld.id;
+      const first=main.querySelector("h1");
+      if(first)first.insertAdjacentElement("afterend",h2);
+    }
     const headings=[...main.querySelectorAll("h2,h3,h4")];
     const tracked=[];
     for(const h of headings){
