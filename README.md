@@ -1,5 +1,7 @@
 # Java Interview Questions and Answers — SDE 2 / Java DSA, Backend and System Design Handbook
 
+[**Track your learning progress**](https://srinjay-hack.github.io/handbook/study-progress/) — mark Q001–Q486 **Not Started / In Progress / Completed**, follow a live progress bar, and **resume from the last question** without rereading the handbook from the beginning. Progress is stored in your browser by default; optional authenticated cross-device sync requires [site-owner configuration](site/AUTH_SETUP.md).
+
 **486 Java, DSA, Spring Boot and system design interview questions with detailed answers, architecture diagrams and practical labs** for software engineers with **3–5 years of experience** preparing for **SDE 2 / SDE II, Java backend developer, and senior software engineer interviews**.
 
 Covering **Core Java 8–25, OOP, Collections, Streams, multithreading, JVM/GC, Spring Boot, Spring transactions, Hibernate/JPA, SQL, Kafka, ActiveMQ, microservices, low-level design (LLD), high-level design (HLD), and Java design patterns with SOLID**.
