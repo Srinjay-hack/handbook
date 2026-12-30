@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BANK = re.compile(r"(?m)^\s*- \[ \] Q(\d{3})\. (.+)$")
 HEADING = re.compile(r"(?m)^#{2,4}\s+Q0*(\d{1,3})\.\s+(.+?)\s*(?:\{#[^}]+\})?\s*$")
+TOC_QUESTION = re.compile(r"\[[^\]\n]*?\bQ0*(\d{1,3})\b[^\]\n]*\]\(#([a-z0-9-]+)\)")
 LINK_SUFFIX = re.compile(r"\s*\[[^\]]+\]\([^)]+\)\s*$")
 CATEGORIES = [
     (1, 35, "Java OOP & Core", "Java Foundations"),
@@ -49,6 +50,7 @@ def main():
     index = {}
     for path in sorted((ROOT / "chapters").rglob("*.md")):
         content = path.read_text(encoding="utf-8")
+        authored_anchors = {int(m.group(1)): m.group(2) for m in TOC_QUESTION.finditer(content)}
         for match in HEADING.finditer(content):
             id_ = int(match.group(1))
             if not 1 <= id_ <= 486:
@@ -57,7 +59,7 @@ def main():
             question = f"Q{match.group(1)}. {match.group(2)}".strip()
             index.setdefault(id_, {
                 "path": get_path(path),
-                "anchor": slugify_heading(question),
+                "anchor": authored_anchors.get(id_, slugify_heading(question)),
             })
     questions = []
     bank_items = BANK.findall((ROOT / "QUESTIONS.md").read_text(encoding="utf-8"))
