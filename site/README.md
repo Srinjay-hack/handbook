@@ -5,6 +5,8 @@ The site uses **Material for MkDocs** and deploys through GitHub Pages. The orig
 ## Features
 
 - Built-in full-text search, highlighted results and searchable questions.
+- [My Study Progress](study-progress.md): per-question **Not Started / In Progress / Completed**, topic and overall progress, last-question resume, JSON backup and restore.
+- Optional [secure account setup](AUTH_SETUP.md): Supabase email magic-link authentication and per-user PostgreSQL RLS; cross-device syncing is disabled until configured by the owner.
 - Navigation through 16 chapters and 15 HLD systems.
 - Rendering of Mermaid architecture, sequence, ER and failure/state diagrams (60 in HLD alone).
 - Responsive layout, light/dark themes, syntax highlighting and code-copy tools.
