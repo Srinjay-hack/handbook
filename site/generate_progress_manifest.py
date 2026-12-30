@@ -64,6 +64,12 @@ def main():
     for raw_id, raw_title in bank_items:
         id_ = int(raw_id)
         title = LINK_SUFFIX.sub("", raw_title).strip()
+        if id_ not in index and 264 <= id_ <= 278:
+            # HLD designs are separate documents and have a numbered index
+            # entry rather than an h2 Qxxx heading in their source.
+            source_link = re.search(r"\[Full design\]\((chapters/13-hld/[^)]+\.md)\)", raw_title)
+            if source_link:
+                index[id_] = {"path": get_path(ROOT / source_link.group(1)), "anchor": "q" + str(id_)}
         if id_ not in index:
             raise ValueError(f"No authored chapter heading found for Q{id_:03}")
         label = next((name for first, last, name, group in CATEGORIES if first <= id_ <= last), None)
