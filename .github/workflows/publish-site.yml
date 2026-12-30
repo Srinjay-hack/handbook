@@ -53,6 +53,11 @@ jobs:
         run: python -m pip install -r site/requirements.txt
       - name: Test Java snippet formatter
         run: python -m unittest discover -s site -p 'test_*.py' -v
+      - name: Verify study-progress browser scripts
+        run: |
+          node --check site/assets/javascripts/progress-config.js
+          node --check site/assets/javascripts/progress.js
+          node --check site/assets/javascripts/progress-auth.js
       - name: Stage handbook files
         run: python site/prepare_docs.py
       - name: Validate Mermaid diagrams against browser parser v11.17.2
