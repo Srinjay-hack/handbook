@@ -8,7 +8,7 @@
   const key = "handbook-study-v1";
   const url = new URL("assets/data/questions.json",base);
   const dashboardUrl = new URL("study-progress/",base).href;
-  const saved = (() => {try{return JSON.parse(localStorage.getItem(key)||"{}");}catch(e){return {};}})();
+  function readLocal(){try{return JSON.parse(localStorage.getItem(key)||"{}");}catch(e){return {};}}
   let questions=[], lookup=new Map(), statuses={}, resume=null, adapter=null, account=null;
   let warning="";
   function valid(v){return Object.hasOwn(labels,v)?v:"not_started";}
@@ -166,7 +166,7 @@
       const importBtn=node("button","hb-btn hb-secondary","Import browser progress into account");
       importBtn.addEventListener("click",async()=>{
         if(!confirm("Merge your local study statuses into this account? Matching cloud questions will be overwritten."))return;
-        try{await adapter.importLocal(saved.entries||{});await setAccount(adapter,account);tell("Browser progress imported.");}
+        try{await adapter.importLocal(readLocal().entries||{});await setAccount(adapter,account);tell("Browser progress imported.");}
         catch(e){tell("Import failed: "+e.message);}
       });
       area.append(signout,importBtn);
@@ -238,12 +238,12 @@
         resume=getResume(remote.resume&&{id:remote.resume.question_id,anchor:remote.resume.last_anchor});
       }catch(e){tell("Private cloud progress unavailable: "+e.message);}
     }else{
-      statuses={...((saved.entries&&typeof saved.entries==="object")?saved.entries:{})};
-      resume=getResume(saved.resume);
+      const local=readLocal();
+      statuses={...((local.entries&&typeof local.entries==="object")?local.entries:{})};
+      resume=getResume(local.resume);
     }
     mount();
   }
-  window.HBStudyProgress={setAccount:setAccount,refresh:mount,getLocal:()=>saved};
   async function start(){
     try{
       const response=await fetch(url,{cache:"no-cache"});if(!response.ok)throw Error("Missing progress question index");
@@ -251,6 +251,7 @@
       if(!Array.isArray(manifest.questions)||manifest.questions.length!==486)throw Error("Expected 486 questions");
       questions=manifest.questions;lookup=new Map(questions.map(q=>[q.id,q]));
       await setAccount(null,null);
+      window.HBStudyProgress={setAccount:setAccount,refresh:mount,getLocal:readLocal};
       if(window.document$&&typeof window.document$.subscribe==="function")window.document$.subscribe(mount);
       window.dispatchEvent(new CustomEvent("hb-progress-ready"));
     }catch(e){
