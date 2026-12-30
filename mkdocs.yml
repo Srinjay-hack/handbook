@@ -33,6 +33,11 @@ theme:
 extra_css:
   - assets/stylesheets/code.css
   - assets/stylesheets/study-fonts.css
+  - assets/stylesheets/progress.css
+extra_javascript:
+  - assets/javascripts/progress-config.js
+  - assets/javascripts/progress.js
+  - assets/javascripts/progress-auth.js
 plugins:
   - search
 markdown_extensions:
@@ -54,6 +59,7 @@ markdown_extensions:
       alternate_style: true
 nav:
   - Home: index.md
+  - My Study Progress: study-progress.md
   - All 486 Questions: QUESTIONS.md
   - 8-Week Roadmap: ROADMAP.md
   - Java & Backend:
