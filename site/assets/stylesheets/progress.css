@@ -1,0 +1,94 @@
+/* Interactive study tracking, compatible with Material for MkDocs themes. */
+.hb-page-summary,.hb-overview,.hb-auth {
+  padding: .85rem 1rem;
+  margin: 1rem 0 1.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .55rem;
+  background: var(--md-code-bg-color);
+}
+.hb-page-summary {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; align-items: center;
+  font-family: var(--handbook-heading-font, sans-serif);
+  font-size: .7rem;
+}
+.hb-page-summary strong { color: var(--md-primary-fg-color); }
+.hb-page-summary a { font-weight: 600; }
+.md-typeset h2 .hb-question-controls,
+.md-typeset h3 .hb-question-controls,
+.md-typeset h4 .hb-question-controls {
+  display: inline-flex; vertical-align: middle; gap: .35rem;
+  align-items: center; margin: .35rem 0 .35rem .65rem;
+  font-family: var(--handbook-heading-font, sans-serif);
+  letter-spacing: normal; font-size: .63rem; font-weight: 400;
+}
+.hb-small-label { font-size: .65rem; color: var(--md-default-fg-color--light); }
+.hb-status,.hb-filter,.hb-search,.hb-email,.hb-backup-input {
+  font-family: var(--handbook-heading-font, sans-serif);
+  font-size: .69rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .32rem; padding: .4rem .55rem;
+  max-width: 100%;
+}
+.hb-status { min-width: 8rem; cursor: pointer; }
+.hb-status:focus-visible,.hb-filter:focus-visible,.hb-search:focus-visible,
+.hb-email:focus-visible,.hb-btn:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color); outline-offset: 2px;
+}
+.hb-progress-overview,.hb-overview { margin-top: 1rem; }
+.hb-overview h2 { margin-top: .25rem; }
+.hb-overview-counts { font-weight: 600; }
+.hb-meter { display: flex; gap: .65rem; align-items: center; margin: .5rem 0; }
+.hb-meter-track {
+  flex: 1; min-width: 4rem; height: .6rem; border-radius: 100px;
+  background: var(--md-default-fg-color--lightest); overflow: hidden;
+}
+.hb-meter-fill { height: 100%; background: var(--md-accent-fg-color); border-radius: inherit; transition: width .2s; }
+.hb-meter-label {
+  min-width: 3.2rem; font-family: var(--handbook-heading-font, sans-serif);
+  font-size: .68rem; font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.hb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: 1rem 0 .1rem; }
+.md-typeset .hb-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--handbook-heading-font, sans-serif);
+  font-size: .68rem; font-weight: 600; line-height: 1.4;
+  padding: .55rem .75rem; border: 1px solid var(--md-primary-fg-color);
+  border-radius: .3rem; color: var(--md-primary-bg-color);
+  background: var(--md-primary-fg-color); cursor: pointer;
+  text-decoration: none;
+}
+.md-typeset .hb-btn:hover { opacity: .86; }
+.md-typeset .hb-secondary { color: var(--md-primary-fg-color); background: transparent; }
+.hb-auth p { margin: .5rem 0; }
+.hb-auth .hb-btn { margin: .35rem .45rem .35rem 0; }
+.hb-email { min-width: 13rem; margin-right: .4rem; }
+.hb-notice { min-height: 1.2em; font-size: .68rem; }
+.hb-filters { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0; }
+.hb-search { flex: 1; min-width: 12rem; }
+.hb-topic {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .4rem; margin: .7rem 0; padding: .45rem .85rem;
+}
+.hb-topic > summary {
+  font-family: var(--handbook-heading-font, sans-serif);
+  font-size: .76rem; font-weight: 700; padding: .4rem .2rem; cursor: pointer;
+}
+.hb-topic-meter { margin-bottom: .55rem; }
+.hb-rows { max-height: 38rem; overflow: auto; }
+.hb-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .75rem; padding: .5rem .1rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset .hb-q-link { flex: 1; min-width: 0; font-size: .72rem; line-height: 1.5; }
+.hb-row .hb-status { min-width: 8rem; flex: 0 0 auto; }
+@media(max-width: 600px){
+  .hb-row { align-items: flex-start; flex-direction: column; gap: .35rem; }
+  .hb-row .hb-status { width: 100%; }
+  .hb-page-summary { gap: .4rem .75rem; }
+  .md-typeset h2 .hb-question-controls,.md-typeset h3 .hb-question-controls {
+    display: flex; margin-left: 0; }
+}
