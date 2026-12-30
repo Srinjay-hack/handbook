@@ -64,6 +64,7 @@ jobs:
         run: |
           npm install --prefix site/mermaid-check --no-save --no-package-lock --ignore-scripts mermaid@11.17.2 jsdom@26.1.0
           node site/mermaid-check/check.mjs .site-docs
+          node site/mermaid-check/test-progress.mjs .site-docs
       - name: Check and build documentation
         run: mkdocs build --strict
       - name: Upload GitHub Pages artifact
