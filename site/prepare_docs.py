@@ -78,6 +78,14 @@ def main() -> None:
     copy_doc(ROOT / "site/README.md", DEST / "site/README.md", Path("site/README.md"))
     copy_doc(ROOT / "site/assets/stylesheets/code.css", DEST / "assets/stylesheets/code.css", Path("assets/stylesheets/code.css"))
     copy_doc(ROOT / "site/assets/stylesheets/study-fonts.css", DEST / "assets/stylesheets/study-fonts.css", Path("assets/stylesheets/study-fonts.css"))
+    copy_doc(ROOT / "site/assets/stylesheets/progress.css", DEST / "assets/stylesheets/progress.css", Path("assets/stylesheets/progress.css"))
+    for name in ("progress-config.js", "progress.js", "progress-auth.js"):
+        copy_doc(ROOT / "site/assets/javascripts" / name, DEST / "assets/javascripts" / name, Path("assets/javascripts") / name)
+    copy_doc(ROOT / "site/study-progress.md", DEST / "study-progress.md", Path("study-progress.md"))
+    copy_doc(ROOT / "site/AUTH_SETUP.md", DEST / "site/AUTH_SETUP.md", Path("site/AUTH_SETUP.md"))
+    copy_doc(ROOT / "site/sql/study_progress.sql", DEST / "site/sql/study_progress.sql", Path("site/sql/study_progress.sql"))
+    from generate_progress_manifest import main as generate_progress_manifest
+    generate_progress_manifest()
     copied = 0
     for folder in ("chapters", "examples"):
         base = ROOT / folder
