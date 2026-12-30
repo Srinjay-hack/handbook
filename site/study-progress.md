@@ -4,7 +4,7 @@ Use this page to **continue where you left off** instead of restarting the handb
 
 **Progress is saved automatically in this browser**. It works without an account. For cross-device, authenticated storage, the site owner can enable the optional Supabase integration described in [Secure account setup](site/AUTH_SETUP.md). A static GitHub Pages website cannot securely store passwords or implement a private login database on its own.
 
-<div id="handbook-progress-dashboard" aria-live="polite">
+<div id="hb-progress-dashboard" aria-live="polite">
   <p>Loading question progress tracker…</p>
 </div>
 
